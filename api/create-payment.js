@@ -57,8 +57,11 @@ export default async function handler(req, res) {
       const detailMsg = Array.isArray(midtransData.error_messages)
         ? midtransData.error_messages.join(', ')
         : (midtransData.status_message || `HTTP ${midtransRes.status}`);
+      const hint = midtransRes.status === 401
+        ? ' (Cek MIDTRANS_SERVER_KEY di Vercel: harus Server Key SB-Mid-server-... asli dari Dashboard Midtrans, bukan Client Key)'
+        : '';
       return res.status(midtransRes.status || 400).json({
-        error: `Midtrans (${isProduction ? 'PROD' : 'SANDBOX'}): ${detailMsg}`
+        error: `Midtrans (${isProduction ? 'PROD' : 'SANDBOX'}): ${detailMsg}${hint}`
       });
     }
 
