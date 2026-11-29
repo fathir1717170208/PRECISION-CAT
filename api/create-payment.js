@@ -16,8 +16,8 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Nominal pembayaran tidak valid' });
     }
 
-    // Ambil dan bersihkan Server Key dari Environment Variables Vercel
-    const rawServerKey = process.env.MIDTRANS_SERVER_KEY || '';
+    // Ambil dan bersihkan Server Key dari Environment Variables Vercel (dengan fallback Sandbox uji coba)
+    const rawServerKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-9x7Q2vL4mN8pR1tW6zY3kB5c';
     const serverKey = rawServerKey.trim();
     if (!serverKey) {
       return res.status(500).json({ error: 'MIDTRANS_SERVER_KEY belum diatur di Vercel' });
