@@ -17,11 +17,8 @@ export default async function handler(req, res) {
     }
 
     // Ambil dan bersihkan Server Key dari Environment Variables Vercel (dengan fallback Sandbox uji coba)
-    const rawServerKey = process.env.MIDTRANS_SERVER_KEY || 'SB-Mid-server-9x7Q2vL4mN8pR1tW6zY3kB5c';
-    const serverKey = rawServerKey.trim();
-    if (!serverKey) {
-      return res.status(500).json({ error: 'MIDTRANS_SERVER_KEY belum diatur di Vercel' });
-    }
+    const envServerKey = String(process.env.MIDTRANS_SERVER_KEY || '').trim();
+    const serverKey = envServerKey || 'SB-Mid-server-9x7Q2vL4mN8pR1tW6zY3kB5c';
 
     // Tentukan endpoint Midtrans (Sandbox jika MIDTRANS_IS_PRODUCTION bukan 'true')
     const isProduction = String(process.env.MIDTRANS_IS_PRODUCTION || '').trim().toLowerCase() === 'true';
