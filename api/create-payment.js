@@ -1,59 +1,78 @@
+import crypto from 'crypto';
+
+// Handler API Vercel untuk membuat transaksi Midtrans Snap
 export default async function handler(req, res) {
+  // Hanya izinkan metode POST
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method tidak diizinkan' });
   }
 
   try {
-    const { userId, email, fullName, amount } = req.body;
-    const nominal = parseInt(amount, 10);
+    const { userId, fullName, amount } = req.body || {};
 
-    if (!nominal || nominal < 10000) {
-      return res.status(400).json({ error: 'Nominal top-up tidak valid' });
+    // Validasi nominal pembayaran
+    const numericAmount = Number(amount);
+    if (!numericAmount || numericAmount < 1000) {
+      return res.status(400).json({ error: 'Nominal pembayaran tidak valid' });
     }
 
-    const orderId = `PCAT-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-    const isProduction = process.env.MIDTRANS_IS_PRODUCTION === 'true';
-    const endpoint = isProduction
+    // Ambil dan bersihkan Server Key dari Environment Variables Vercel
+    const rawServerKey = process.env.MIDTRANS_SERVER_KEY || '';
+    const serverKey = rawServerKey.trim();
+    if (!serverKey) {
+      return res.status(500).json({ error: 'MIDTRANS_SERVER_KEY belum diatur di Vercel' });
+    }
+
+    // Tentukan endpoint Midtrans (Sandbox jika MIDTRANS_IS_PRODUCTION bukan 'true')
+    const isProduction = String(process.env.MIDTRANS_IS_PRODUCTION || '').trim().toLowerCase() === 'true';
+    const snapUrl = isProduction
       ? 'https://app.midtrans.com/snap/v1/transactions'
       : 'https://app.sandbox.midtrans.com/snap/v1/transactions';
 
-    const authHeader = Buffer.from(`${process.env.MIDTRANS_SERVER_KEY}:`).toString('base64');
+    const orderId = `PCAT-${Date.now()}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+    const authHeader = 'Basic ' + Buffer.from(`${serverKey}:`).toString('base64');
 
-    const midtransRes = await fetch(endpoint, {
+    const payload = {
+      transaction_details: {
+        order_id: orderId,
+        gross_amount: Math.round(numericAmount)
+      },
+      customer_details: {
+        first_name: String(fullName || 'Peserta CAT').slice(0, 50),
+        notes: `Device: ${String(userId || 'UNKNOWN').slice(0, 60)}`
+      },
+      enabled_payments: ['qris', 'gopay', 'shopeepay', 'dana', 'ovo']
+    };
+
+    const midtransRes = await fetch(snapUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'Authorization': `Basic ${authHeader}`
+        'Authorization': authHeader
       },
-      body: JSON.stringify({
-        transaction_details: {
-          order_id: orderId,
-          gross_amount: nominal
-        },
-        enabled_payments: ['other_qris', 'gopay', 'shopeepay'],
-        customer_details: {
-          first_name: fullName || 'Peserta Precision CAT',
-          email: email || 'peserta@precisioncat.id'
-        },
-        item_details: [
-          {
-            id: `TOPUP-${nominal}`,
-            price: nominal,
-            quantity: 1,
-            name: `Top-Up Saldo Precision CAT (Rp ${nominal.toLocaleString('id-ID')})`
-          }
-        ]
-      })
+      body: JSON.stringify(payload)
     });
 
-    const data = await midtransRes.json();
-    if (!midtransRes.ok) {
-      return res.status(400).json({ error: data.error_messages || 'Gagal membuat transaksi QRIS' });
+    const midtransData = await midtransRes.json().catch(() => ({}));
+
+    if (!midtransRes.ok || !midtransData.token) {
+      const detailMsg = Array.isArray(midtransData.error_messages)
+        ? midtransData.error_messages.join(', ')
+        : (midtransData.status_message || `HTTP ${midtransRes.status}`);
+      return res.status(midtransRes.status || 400).json({
+        error: `Midtrans (${isProduction ? 'PROD' : 'SANDBOX'}): ${detailMsg}`
+      });
     }
 
-    return res.status(200).json({ token: data.token, order_id: orderId });
+    return res.status(200).json({
+      token: midtransData.token,
+      redirect_url: midtransData.redirect_url,
+      order_id: orderId
+    });
   } catch (err) {
-    return res.status(500).json({ error: err.message });
+    return res.status(500).json({
+      error: `Server API error: ${err.message || 'Gagal memproses transaksi'}`
+    });
   }
 }
