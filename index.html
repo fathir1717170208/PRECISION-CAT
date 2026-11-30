@@ -38,25 +38,12 @@
         h1, h2, h3, h4, .font-heading {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-
-        .font-mono-code {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Pola titik presisi halus sebagai ciri khas instrumen CAT */
-        .bg-precision-grid {
-            background-image: radial-gradient(rgba(31, 26, 23, 0.065) 1px, transparent 1px);
-            background-size: 20px 20px;
-        }
-
-        /* Kartu & Permukaan Profesional dengan 3D Tilt & Motion */
+        /* Kartu & Permukaan Profesional dengan Motion Halus Tanpa Blur Rasterisasi */
         .pro-card {
             background-color: var(--card-white);
             border: 1px solid var(--border-warm);
             border-radius: 18px;
             box-shadow: 0 2px 12px rgba(30, 25, 22, 0.035);
-            transform-style: preserve-3d;
-            will-change: transform, box-shadow;
             transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
         }
 
@@ -64,6 +51,19 @@
             transform: translateY(-2px);
             box-shadow: 0 18px 32px -12px rgba(30, 25, 22, 0.16), 0 6px 14px -6px rgba(180, 83, 9, 0.14);
             border-color: rgba(180, 83, 9, 0.42);
+        }
+
+        .pro-card-flat {
+            background-color: var(--card-white);
+            border: 1px solid var(--border-warm);
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(30, 25, 22, 0.035);
+            transition: box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+
+        .pro-card-flat:hover {
+            box-shadow: 0 14px 28px -12px rgba(30, 25, 22, 0.12), 0 6px 14px -6px rgba(180, 83, 9, 0.10);
+            border-color: rgba(180, 83, 9, 0.38);
         }
 
         .pro-card-static {
@@ -460,6 +460,54 @@
             animation: logoReticleLock 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
 
+        /* ===================================================================== */
+        /* MOTION INTERACTIVE MIND MAPPING COACHING CLINIC                       */
+        /* ===================================================================== */
+        .mindmap-branch-path {
+            stroke-dasharray: 280;
+            stroke-dashoffset: 280;
+            animation: mindmapBranchDraw 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes mindmapBranchDraw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .mindmap-signal-flow {
+            stroke-dasharray: 12 36;
+            animation: mindmapSignalPulse 2.4s linear infinite;
+        }
+
+        @keyframes mindmapSignalPulse {
+            from { stroke-dashoffset: 96; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        .mindmap-core-orbit {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: mindmapCoreSpin 16s linear infinite;
+        }
+
+        @keyframes mindmapCoreSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mindmap-node-card {
+            -webkit-font-smoothing: antialiased;
+            backface-visibility: hidden;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+        }
+
+        .mindmap-node-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .mindmap-node-card:hover {
+            transform: translateY(-2px) scale(1.015);
+        }
+
         ::-webkit-scrollbar {
             width: 7px;
             height: 7px;
@@ -482,180 +530,207 @@
 <body class="min-h-screen flex flex-col bg-[#F9F7F3] bg-precision-grid text-[#1F1A17] selection:bg-[#B45309] selection:text-white">
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: LANDING & REGISTRASI PESERTA (1 DEVICE = 1 USERNAME LOCK)     -->
+    <!-- VIEW 1: LANDING & REGISTRASI PESERTA (MODERN COMPACT LIST EDITION)    -->
     <!-- ===================================================================== -->
-    <section id="view-landing" class="block min-h-screen flex flex-col justify-between">
-        <header class="bg-[#1E1916] text-white border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div id="landing-logo-slot"></div>
+    <section id="view-landing" class="block min-h-screen flex flex-col justify-between bg-[#FAF8F5] text-[#221A15]">
+        <header class="sticky top-0 z-30 bg-[#1F1C18] text-[#F4EFEA] border-b border-[#3D362F]">
+            <div class="max-w-[1200px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div class="inline-flex items-center px-2 py-1 rounded-xl bg-[#1F1C18] border border-[#E7B948]/40 shadow-[0_0_20px_rgba(231,185,72,0.16)]">
+                    <div id="landing-logo-slot"></div>
+                </div>
 
-                <div class="flex items-center gap-2.5">
-                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono-code text-stone-300">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                        <span id="landing-device-label">DEV-LOCK</span>
-                    </span>
-                    <button onclick="openAdminModal()" class="text-xs font-heading font-semibold px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-amber-200 border border-amber-400/25 transition flex items-center gap-1.5 cursor-pointer">
-                        <svg class="w-3.5 h-3.5 text-[#FBBF24]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2C2722] border border-[#3D362F]">
+                        <span class="w-2 h-2 rounded-full bg-[#3F6659] animate-pulse"></span>
+                        <span id="landing-device-label" class="font-mono-code text-xs text-[#F4EFEA] tracking-wide">DEV-LOCK</span>
+                    </div>
+
+                    <button type="button" onclick="openAdminModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#2C2722] text-[#E7B948] border border-[#3D362F] hover:bg-[#3D362F] text-xs sm:text-sm font-heading font-semibold transition cursor-pointer">
+                        <svg class="w-4 h-4 text-[#E7B948]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         <span>Admin</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex items-center">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
-                <div class="lg:col-span-7 space-y-6 fade-in">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-xs font-semibold text-[#92400E]">
-                        <span class="w-2 h-2 rounded-full bg-[#B45309]"></span>
-                        <span>Executive Psychometric CAT • Polri, TNI &amp; Sekolah Kedinasan</span>
-                    </div>
+        <main class="flex-1 flex items-center">
+            <div class="w-full max-w-[1200px] mx-auto px-4 sm:px-8 py-8 lg:py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-                    <h1 class="font-heading text-3xl sm:text-5xl lg:text-[50px] font-extrabold tracking-tight leading-[1.1] text-[#1F1A17]">
-                        Ukur Ketahanan Fokus, <span class="text-[#B45309]">Kecepatan Persepsi</span> &amp; Presisi Visual.
-                    </h1>
+                    <!-- Kolom Kiri: Headline & Unboxed Compact Divider List -->
+                    <div class="lg:col-span-6 flex flex-col gap-6 fade-in">
+                        <div class="flex flex-col items-start gap-4">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7EDE2] text-[#6E3208] border border-[#DED3C8]/70 text-xs font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#8C410C]"></span>
+                                <span>Executive Psychometric CAT • Polri, TNI &amp; Sekolah Kedinasan</span>
+                            </span>
 
-                    <p class="text-sm sm:text-base text-[#6E655D] max-w-2xl leading-relaxed">
-                        Simulasi Computer Assisted Test (CAT) standar <strong>10 kolom × 50 soal</strong> dengan rotasi mikro, pencerminan optik, telemetri rerata 5 percobaan, Coaching Clinic berbasis sains kognitif, serta skoring psikometrik skala <strong>1 – 80</strong>.
-                    </p>
+                            <h1 class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-[1.15] text-[#221A15]">
+                                Ukur Ketahanan Fokus, <span class="text-[#8C410C]">Kecepatan Persepsi</span> &amp; Presisi Visual.
+                            </h1>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-                        <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-2.5 icon-3d-badge">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                            </div>
-                            <h3 class="font-heading font-bold text-sm text-[#1F1A17]">1 Device = 1 Akun</h3>
-                            <p class="text-xs text-[#6E655D] mt-1">Terkunci username, daerah &amp; instansi serta 150 paket unik.</p>
-                        </div>
-                        <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center mb-2.5 icon-3d-badge">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/></svg>
-                            </div>
-                            <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Rerata 5 Percobaan</h3>
-                            <p class="text-xs text-[#6E655D] mt-1">Grafik tren skor, akurasi, dan kurva ketahanan kolom 1–10.</p>
-                        </div>
-                        <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center mb-2.5 icon-3d-badge">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-                            </div>
-                            <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Coaching Sains</h3>
-                            <p class="text-xs text-[#6E655D] mt-1">Rekomendasi neuropsikologi visual &amp; memori kerja otomatis.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 fade-in">
-                    <div class="pro-card-static p-6 sm:p-8 shadow-xl shadow-[#1E1916]/5">
-                        <div class="flex items-center justify-between border-b border-[#EAE4DA] pb-4 mb-5">
-                            <div>
-                                <h2 class="font-heading text-xl font-extrabold text-[#1F1A17]">Masuk ke Workspace CAT</h2>
-                                <p class="text-xs text-[#6E655D] mt-0.5">Proteksi 1 perangkat = 1 username aktif</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] text-xs font-bold">1× Demo Gratis</span>
-                        </div>
-
-                        <div id="device-bound-notice" class="hidden mb-4 p-3.5 rounded-xl bg-[#FEF3C7]/70 border border-[#FDE68A] text-xs text-[#92400E] space-y-1">
-                            <div class="font-heading font-bold flex items-center gap-1.5">
-                                <span>🔒 Perangkat Terkunci pada 1 Identitas</span>
-                            </div>
-                            <p id="device-bound-text" class="leading-relaxed">
-                                Perangkat ini telah terdaftar atas nama peserta tertentu.
+                            <p class="text-sm sm:text-base text-[#54433A] max-w-prose leading-relaxed">
+                                Simulasi Computer Assisted Test (CAT) standar <strong class="font-semibold text-[#221A15]">10 kolom × 50 soal</strong> dengan rotasi mikro, pencerminan optik, dan skoring psikometrik skala <strong class="font-semibold text-[#221A15]">1 – 80</strong>.
                             </p>
                         </div>
 
-                        <form id="registration-form" onsubmit="handleLogin(event)" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E655D] mb-1.5">Username / Nama Lengkap Peserta *</label>
-                                <input type="text" id="reg-fullname" required placeholder="Contoh: Pratama Wijaya" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-sm text-[#1F1A17] focus:outline-none focus:border-[#B45309] transition">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E655D] mb-1.5">Asal Wilayah *</label>
-                                    <select id="reg-region" required class="w-full px-4 py-3 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-sm text-[#1F1A17] focus:outline-none focus:border-[#B45309] transition">
-                                        <option value="" disabled selected>Pilih Provinsi Asal Wilayah...</option>
-                                        <optgroup label="Sumatera">
-                                            <option value="Aceh">Aceh</option>
-                                            <option value="Sumatera Utara">Sumatera Utara</option>
-                                            <option value="Sumatera Barat">Sumatera Barat</option>
-                                            <option value="Riau">Riau</option>
-                                            <option value="Kepulauan Riau">Kepulauan Riau</option>
-                                            <option value="Jambi">Jambi</option>
-                                            <option value="Sumatera Selatan">Sumatera Selatan</option>
-                                            <option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option>
-                                            <option value="Bengkulu">Bengkulu</option>
-                                            <option value="Lampung">Lampung</option>
-                                        </optgroup>
-                                        <optgroup label="Jawa">
-                                            <option value="DKI Jakarta">DKI Jakarta</option>
-                                            <option value="Jawa Barat">Jawa Barat</option>
-                                            <option value="Banten">Banten</option>
-                                            <option value="Jawa Tengah">Jawa Tengah</option>
-                                            <option value="DI Yogyakarta">DI Yogyakarta</option>
-                                            <option value="Jawa Timur">Jawa Timur</option>
-                                        </optgroup>
-                                        <optgroup label="Bali &amp; Nusa Tenggara">
-                                            <option value="Bali">Bali</option>
-                                            <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
-                                            <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
-                                        </optgroup>
-                                        <optgroup label="Kalimantan">
-                                            <option value="Kalimantan Barat">Kalimantan Barat</option>
-                                            <option value="Kalimantan Tengah">Kalimantan Tengah</option>
-                                            <option value="Kalimantan Selatan">Kalimantan Selatan</option>
-                                            <option value="Kalimantan Timur">Kalimantan Timur</option>
-                                            <option value="Kalimantan Utara">Kalimantan Utara</option>
-                                        </optgroup>
-                                        <optgroup label="Sulawesi">
-                                            <option value="Sulawesi Utara">Sulawesi Utara</option>
-                                            <option value="Gorontalo">Gorontalo</option>
-                                            <option value="Sulawesi Tengah">Sulawesi Tengah</option>
-                                            <option value="Sulawesi Barat">Sulawesi Barat</option>
-                                            <option value="Sulawesi Selatan">Sulawesi Selatan</option>
-                                            <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
-                                        </optgroup>
-                                        <optgroup label="Maluku">
-                                            <option value="Maluku">Maluku</option>
-                                            <option value="Maluku Utara">Maluku Utara</option>
-                                        </optgroup>
-                                        <optgroup label="Papua">
-                                            <option value="Papua">Papua</option>
-                                            <option value="Papua Barat">Papua Barat</option>
-                                            <option value="Papua Selatan">Papua Selatan</option>
-                                            <option value="Papua Tengah">Papua Tengah</option>
-                                            <option value="Papua Pegunungan">Papua Pegunungan</option>
-                                            <option value="Papua Barat Daya">Papua Barat Daya</option>
-                                        </optgroup>
-                                    </select>
+                        <!-- Clean Unboxed Divider List -->
+                        <div class="flex flex-col divide-y divide-[#DED3C8]/70 border-t border-b border-[#DED3C8]/70">
+                            <div class="py-4 flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-[#F7EDE2] text-[#6E3208] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                                 </div>
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#6E655D] mb-1.5">Target Instansi *</label>
-                                    <select id="reg-target" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-sm text-[#1F1A17] focus:outline-none focus:border-[#B45309] transition">
-                                        <option value="AKPOL / BINTARA POLRI">AKPOL / BINTARA POLRI</option>
-                                        <option value="AKMIL / TARUNA TNI">AKMIL / TARUNA TNI</option>
-                                        <option value="IPDN / SEKOLAH KEDINASAN">IPDN / KEDINASAN</option>
-                                        <option value="CPNS / BUMN">CPNS / BUMN</option>
-                                    </select>
+                                <div class="flex flex-col">
+                                    <h2 class="font-heading font-bold text-sm text-[#221A15]">1 Device = 1 Akun</h2>
+                                    <p class="text-xs sm:text-[13px] text-[#54433A] mt-0.5">Terkunci username, daerah &amp; instansi serta 150 paket unik.</p>
                                 </div>
                             </div>
 
-                            <div class="pt-2">
-                                <button type="submit" class="w-full btn-amber py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <div class="py-4 flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-[#E7F4EF] text-[#274E42] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/></svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h2 class="font-heading font-bold text-sm text-[#221A15]">Rerata 5 Percobaan</h2>
+                                    <p class="text-xs sm:text-[13px] text-[#54433A] mt-0.5">Grafik tren skor, akurasi, dan kurva ketahanan kolom 1–10.</p>
+                                </div>
+                            </div>
+
+                            <div class="py-4 flex items-center gap-4 group">
+                                <div class="w-10 h-10 rounded-full bg-[#F2EFEA] text-[#4F453F] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                                </div>
+                                <div class="flex flex-col">
+                                    <h2 class="font-heading font-bold text-sm text-[#221A15]">Coaching Sains</h2>
+                                    <p class="text-xs sm:text-[13px] text-[#54433A] mt-0.5">Rekomendasi neuropsikologi visual &amp; memori kerja otomatis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Streamlined Workspace Card -->
+                    <div class="lg:col-span-6 fade-in">
+                        <article class="bg-white border border-[#DED3C8]/80 rounded-2xl p-6 sm:p-8 shadow-[0_12px_36px_rgba(34,26,21,0.06)] flex flex-col gap-5">
+                            <header class="flex items-start justify-between gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="font-heading text-xl sm:text-[22px] font-extrabold text-[#221A15]">Masuk ke Workspace CAT</h2>
+                                    <p class="text-xs sm:text-[13px] text-[#54433A]">Proteksi 1 perangkat = 1 username aktif</p>
+                                </div>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7F4EF] text-[#274E42] border border-[#C1ECDB] text-xs font-semibold shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#3F6659]"></span>
+                                    <span>1× Demo Gratis</span>
+                                </span>
+                            </header>
+
+                            <!-- Compact Single-Line Device Lock Bar -->
+                            <div id="device-bound-notice" role="alert" class="hidden flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#F7EDE2] border border-[#DED3C8] text-[#6E3208]">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <svg class="w-4 h-4 text-[#8C410C] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                    <p id="device-bound-text" class="text-xs sm:text-[13px] text-[#6E3208] truncate">
+                                        Terkunci pada identitas terdaftar.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <form id="registration-form" onsubmit="handleLogin(event)" class="flex flex-col gap-4">
+                                <label class="flex flex-col gap-1.5 w-full">
+                                    <span class="text-xs font-semibold text-[#54433A] uppercase tracking-wider">Username / Nama Lengkap Peserta *</span>
+                                    <input type="text" id="reg-fullname" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F0EA] border border-[#DED3C8] text-sm text-[#221A15] placeholder:text-[#877368] focus:bg-white focus:border-[#8C410C] focus:ring-2 focus:ring-[#8C410C]/15 focus:outline-none transition">
+                                </label>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <label class="flex flex-col gap-1.5 w-full">
+                                        <span class="text-xs font-semibold text-[#54433A] uppercase tracking-wider">Asal Wilayah *</span>
+                                        <select id="reg-region" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F0EA] border border-[#DED3C8] text-sm text-[#221A15] focus:bg-white focus:border-[#8C410C] focus:ring-2 focus:ring-[#8C410C]/15 focus:outline-none transition">
+                                            <option value="" disabled selected>Pilih Provinsi Asal Wilayah...</option>
+                                            <optgroup label="Sumatera">
+                                                <option value="Aceh">Aceh</option>
+                                                <option value="Sumatera Utara">Sumatera Utara</option>
+                                                <option value="Sumatera Barat">Sumatera Barat</option>
+                                                <option value="Riau">Riau</option>
+                                                <option value="Kepulauan Riau">Kepulauan Riau</option>
+                                                <option value="Jambi">Jambi</option>
+                                                <option value="Sumatera Selatan">Sumatera Selatan</option>
+                                                <option value="Kepulauan Bangka Belitung">Kepulauan Bangka Belitung</option>
+                                                <option value="Bengkulu">Bengkulu</option>
+                                                <option value="Lampung">Lampung</option>
+                                            </optgroup>
+                                            <optgroup label="Jawa">
+                                                <option value="DKI Jakarta">DKI Jakarta</option>
+                                                <option value="Jawa Barat">Jawa Barat</option>
+                                                <option value="Banten">Banten</option>
+                                                <option value="Jawa Tengah">Jawa Tengah</option>
+                                                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                                                <option value="Jawa Timur">Jawa Timur</option>
+                                            </optgroup>
+                                            <optgroup label="Bali &amp; Nusa Tenggara">
+                                                <option value="Bali">Bali</option>
+                                                <option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option>
+                                                <option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option>
+                                            </optgroup>
+                                            <optgroup label="Kalimantan">
+                                                <option value="Kalimantan Barat">Kalimantan Barat</option>
+                                                <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                                                <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                                                <option value="Kalimantan Timur">Kalimantan Timur</option>
+                                                <option value="Kalimantan Utara">Kalimantan Utara</option>
+                                            </optgroup>
+                                            <optgroup label="Sulawesi">
+                                                <option value="Sulawesi Utara">Sulawesi Utara</option>
+                                                <option value="Gorontalo">Gorontalo</option>
+                                                <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                                                <option value="Sulawesi Barat">Sulawesi Barat</option>
+                                                <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                                                <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                                            </optgroup>
+                                            <optgroup label="Maluku">
+                                                <option value="Maluku">Maluku</option>
+                                                <option value="Maluku Utara">Maluku Utara</option>
+                                            </optgroup>
+                                            <optgroup label="Papua">
+                                                <option value="Papua">Papua</option>
+                                                <option value="Papua Barat">Papua Barat</option>
+                                                <option value="Papua Selatan">Papua Selatan</option>
+                                                <option value="Papua Tengah">Papua Tengah</option>
+                                                <option value="Papua Pegunungan">Papua Pegunungan</option>
+                                                <option value="Papua Barat Daya">Papua Barat Daya</option>
+                                            </optgroup>
+                                        </select>
+                                    </label>
+
+                                    <label class="flex flex-col gap-1.5 w-full">
+                                        <span class="text-xs font-semibold text-[#54433A] uppercase tracking-wider">Target Instansi *</span>
+                                        <select id="reg-target" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F5F0EA] border border-[#DED3C8] text-sm text-[#221A15] focus:bg-white focus:border-[#8C410C] focus:ring-2 focus:ring-[#8C410C]/15 focus:outline-none transition">
+                                            <option value="AKPOL / BINTARA POLRI">AKPOL / BINTARA POLRI</option>
+                                            <option value="AKMIL / TARUNA TNI">AKMIL / TARUNA TNI</option>
+                                            <option value="IPDN / SEKOLAH KEDINASAN">IPDN / KEDINASAN</option>
+                                            <option value="CPNS / BUMN">CPNS / BUMN</option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#8C410C] hover:bg-[#A35218] text-white font-heading font-bold text-sm shadow-sm transition cursor-pointer">
                                     <span>Masuk ke Dashboard Precision</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                 </button>
-                            </div>
+                            </form>
 
-                            <p class="text-[11px] text-center text-[#6E655D] pt-1">
+                            <p class="text-xs text-[#54433A] text-center leading-relaxed">
                                 Kebijakan anti-spam: 1 perangkat terkunci pada 1 username, daerah &amp; instansi agar saldo &amp; kuota tidak terpecah.
                             </p>
-                        </form>
+                        </article>
                     </div>
+
                 </div>
             </div>
         </main>
 
-        <footer class="border-t border-[#EAE4DA] py-4 bg-white/60 text-center text-xs text-[#6E655D]">
-            <strong class="text-[#1F1A17]">PRECISION</strong> • Executive Psychometric CAT Engine • Skoring Standar 1 – 80
+        <footer class="border-t border-[#DED3C8]/70 bg-white py-4 px-4 sm:px-8">
+            <div class="max-w-[1200px] mx-auto text-center">
+                <p class="text-xs text-[#54433A]">
+                    <strong class="font-semibold text-[#221A15]">PRECISION</strong> • Executive Psychometric CAT Engine • Skoring Standar <span class="font-mono-code">1 – 80</span>
+                </p>
+            </div>
         </footer>
     </section>
 
@@ -989,28 +1064,28 @@
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Kecepatan (45%)</span>
-                            <div id="res-sub-speed" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">31.5 / 36</div>
+                            <div id="res-sub-speed" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">0.00 / 100</div>
                         </div>
                         <span id="res-icon-speed" class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Ketelitian (35%)</span>
-                            <div id="res-sub-accuracy" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">24.8 / 28</div>
+                            <div id="res-sub-accuracy" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">0.00 / 100</div>
                         </div>
                         <span id="res-icon-acc" class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Ketahanan (20%)</span>
-                            <div id="res-sub-endurance" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">13.2 / 16</div>
+                            <div id="res-sub-endurance" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">0.00 / 100</div>
                         </div>
                         <span id="res-icon-endur" class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
-                            <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Total Benar / Salah</span>
-                            <div id="res-total-raw" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">392 B / 14 S</div>
+                            <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Benar / Salah / Kosong</span>
+                            <div id="res-total-raw" class="font-heading text-lg font-bold text-[#1F1A17] mt-0.5">0 B / 0 S / 500 K</div>
                         </div>
                         <span id="res-icon-raw" class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
@@ -1104,9 +1179,9 @@
                                 <th class="py-2.5 px-3">Kolom</th>
                                 <th class="py-2.5 px-3 text-right">Benar</th>
                                 <th class="py-2.5 px-3 text-right">Salah</th>
+                                <th class="py-2.5 px-3 text-right">Kosong</th>
                                 <th class="py-2.5 px-3 text-right">Akurasi</th>
                                 <th class="py-2.5 px-3 text-right">Rata-Rata Respon</th>
-                                <th class="py-2.5 px-3 text-right">Tercepat</th>
                                 <th class="py-2.5 px-3">Status Performa</th>
                             </tr>
                         </thead>
@@ -1308,6 +1383,46 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- MODAL POP-UP CONTOH SOAL KATALOG                                      -->
+    <!-- ===================================================================== -->
+    <div id="modal-sample-question" class="hidden fixed inset-0 z-50 bg-[#1E1916]/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="pro-card-static max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 border-t-4 border-[#B45309] fade-in">
+            <div class="flex items-start justify-between gap-3 border-b border-[#EAE4DA] pb-3">
+                <div>
+                    <span id="sample-modal-badge" class="inline-block text-[10px] font-mono-code font-bold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">CONTOH SOAL</span>
+                    <h3 id="sample-modal-title" class="font-heading text-lg font-extrabold text-[#1F1A17] mt-1">Contoh Soal Modul</h3>
+                </div>
+                <button type="button" onclick="closeSampleQuestionModal()" class="text-[#6E655D] hover:text-[#1F1A17] text-2xl font-bold leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2">
+                <div class="flex items-center justify-between text-[10.5px] font-mono-code font-bold text-[#6E655D]">
+                    <span>KUNCI ACUAN (A – E)</span>
+                    <span class="text-[#B45309]">5 Item Acuan</span>
+                </div>
+                <div id="sample-modal-ref-grid" class="grid grid-cols-5 gap-2"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#EAE4DA] space-y-3 text-center">
+                <div class="inline-block px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] text-[10px] font-mono-code font-bold">
+                    STIMULUS SOAL (1 ITEM DIHILANGKAN &amp; DIPUTAR)
+                </div>
+                <div id="sample-modal-stim-grid" class="grid grid-cols-4 gap-2.5 max-w-[290px] mx-auto"></div>
+                <div id="sample-modal-answer-bar" class="pt-1 flex items-center justify-center gap-2 text-xs"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="refreshSampleQuestionPreview()" class="px-4 py-2.5 rounded-xl border border-[#D6CCBE] bg-white hover:bg-[#FAF8F4] text-xs font-heading font-bold text-[#1F1A17] transition cursor-pointer">
+                    Acak Contoh Lain
+                </button>
+                <button type="button" onclick="closeSampleQuestionModal()" class="btn-amber px-5 py-2.5 rounded-xl text-xs font-heading font-bold cursor-pointer">
+                    Tutup Pratinjau
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- TOAST NOTIFIKASI                                                      -->
     <!-- ===================================================================== -->
     <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#1E1916]/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-xs font-medium flex items-center gap-2.5 fade-in">
@@ -1326,6 +1441,39 @@
         const STORAGE_KEY_LOGS = 'pcat_admin_logs_v6';
         const STORAGE_KEY_SETTINGS = 'pcat_sys_settings_v6';
         const STORAGE_KEY_DEVICE = 'pcat_device_lock_v6';
+
+        // Deklarasikan state global lebih dulu sebelum fungsi yang mengaksesnya dipanggil
+        let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
+            columnSeconds: 60,
+            customGlyphs: []
+        };
+
+        let userState = JSON.parse(localStorage.getItem(STORAGE_KEY_USER)) || null;
+        let participantLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS)) || [];
+
+        let selectedTopupAmount = 75000;
+        let lastEvaluationData = null;
+        let activeDashTab = 'overview';
+        let selectedAttemptIdx = 0;
+        let selectedColIdx = 0;
+        let selectedPentagonAxisIdx = 0;
+        let selectedCoachNodeIdx = 0;
+
+        let examSession = {
+            active: false,
+            typeKey: 'demo',
+            moduleName: '',
+            packetId: 1,
+            columnSets: [],
+            currentCol: 0,
+            currentQ: 0,
+            currentMissingIdx: 0,
+            colTimeLeft: 60,
+            timerInterval: null,
+            qStartTime: 0,
+            waitingNextCol: false,
+            stats: []
+        };
 
         function getSupabaseHeaders(extraHeaders = {}) {
             return {
@@ -1371,6 +1519,7 @@
         }
 
         let deviceLock = getOrCreateDeviceLock();
+        lastEvaluationData = deviceLock.lastEvaluation || null;
 
         function syncWalletToDeviceLock() {
             if (!deviceLock) return;
@@ -1716,37 +1865,6 @@
             ]
         };
 
-        let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
-            columnSeconds: 60,
-            customGlyphs: []
-        };
-
-        let userState = JSON.parse(localStorage.getItem(STORAGE_KEY_USER)) || null;
-        let participantLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS)) || [];
-
-        let selectedTopupAmount = 75000;
-        let lastEvaluationData = deviceLock.lastEvaluation || null;
-        let activeDashTab = 'overview';
-        let selectedAttemptIdx = 0;
-        let selectedColIdx = 0;
-        let selectedPentagonAxisIdx = 0;
-
-        let examSession = {
-            active: false,
-            typeKey: 'demo',
-            moduleName: '',
-            packetId: 1,
-            columnSets: [],
-            currentCol: 0,
-            currentQ: 0,
-            currentMissingIdx: 0,
-            colTimeLeft: 60,
-            timerInterval: null,
-            qStartTime: 0,
-            waitingNextCol: false,
-            stats: []
-        };
-
         const ICONS = {
             dashboard: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/></svg>`,
             latihan: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor"/></svg>`,
@@ -1911,17 +2029,17 @@
 
             if (deviceLock.boundUsername) {
                 notice.classList.remove('hidden');
-                const lockedInfo = [
-                    `username <strong>${deviceLock.boundUsername}</strong>`,
-                    deviceLock.boundRegion ? `daerah <strong>${deviceLock.boundRegion}</strong>` : null,
-                    deviceLock.boundTarget ? `instansi <strong>${deviceLock.boundTarget}</strong>` : null
-                ].filter(Boolean).join(', ');
-                noticeTxt.innerHTML = `Perangkat ini terkunci pada ${lockedInfo} (1 Device = 1 Username, Daerah &amp; Instansi).`;
+                const lockedSummary = [
+                    `<strong class="font-semibold">${deviceLock.boundUsername}</strong>`,
+                    deviceLock.boundRegion || null,
+                    deviceLock.boundTarget || null
+                ].filter(Boolean).join(' • ');
+                noticeTxt.innerHTML = `Terkunci: ${lockedSummary}`;
 
                 if (nameInput) {
                     nameInput.value = deviceLock.boundUsername;
                     nameInput.readOnly = true;
-                    nameInput.classList.add('opacity-80', 'cursor-not-allowed');
+                    nameInput.classList.add('opacity-85', 'cursor-not-allowed');
                 }
                 if (deviceLock.boundRegion && regionSelect) {
                     const hasOpt = Array.from(regionSelect.options).some(o => o.value === deviceLock.boundRegion);
@@ -2109,6 +2227,11 @@
             renderDashboardTabContent();
         }
 
+        function selectCoachMindmapNode(idx) {
+            selectedCoachNodeIdx = idx;
+            renderDashboardTabContent();
+        }
+
         function init3DTiltCards() {
             const cards = document.querySelectorAll('#dashboard-dynamic-body .pro-card');
             cards.forEach(card => {
@@ -2185,7 +2308,6 @@
         function updateDashboardUI() {
             if (!userState) return;
 
-            // Profil Person 3D di pojok kanan atas
             const hdrName = document.getElementById('hdr-profile-name');
             const hdrSub = document.getElementById('hdr-profile-sub');
             if (hdrName) hdrName.textContent = userState.name;
@@ -2272,36 +2394,37 @@
         function computePentagonDimensions(evalData) {
             if (!evalData) {
                 return [
-                    { key: 'speed', label: 'Kecepatan', score: 78, note: 'Kecepatan pengerjaan soal per menit.' },
-                    { key: 'accuracy', label: 'Ketelitian', score: 84, note: 'Rasio ketepatan jawaban tanpa salah klik.' },
-                    { key: 'endurance', label: 'Ketahanan', score: 74, note: 'Daya tahan fokus paruh akhir (Kolom 6–10).' },
-                    { key: 'consistency', label: 'Konsistensi', score: 76, note: 'Stabilitas ritme antar kolom 1 hingga 10.' },
-                    { key: 'reflex', label: 'Refleks Visual', score: 81, note: 'Kecepatan pemindaian simbol yang diputar/dicerminkan.' }
+                    { key: 'speed', label: 'Kecepatan', score: 0, note: 'Kecepatan pengerjaan soal per menit.' },
+                    { key: 'accuracy', label: 'Ketelitian', score: 0, note: 'Rasio ketepatan jawaban tanpa salah klik.' },
+                    { key: 'endurance', label: 'Ketahanan', score: 0, note: 'Daya tahan fokus paruh akhir (Kolom 6–10).' },
+                    { key: 'consistency', label: 'Konsistensi', score: 0, note: 'Stabilitas ritme antar kolom 1 hingga 10.' },
+                    { key: 'reflex', label: 'Refleks Visual', score: 0, note: 'Kecepatan pemindaian simbol yang diputar/dicerminkan.' }
                 ];
             }
 
-            const speedScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pSpeed) / 36) * 100)));
-            const accScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pAccuracy) / 28) * 100)));
-            const endScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pEndurance) / 16) * 100)));
+            const speedScore = Math.min(100, Math.max(0, Math.round(Number(evalData.pSpeed) || 0)));
+            const accScore = Math.min(100, Math.max(0, Math.round(Number(evalData.pAccuracy) || 0)));
+            const endScore = Math.min(100, Math.max(0, Math.round(Number(evalData.pEndurance) || 0)));
 
             const cols = evalData.colDetails || [];
             const activeCols = cols.filter(c => (c.correct + c.wrong) > 0);
-            let consistencyScore = endScore;
-            if (activeCols.length > 1) {
-                const meanC = activeCols.reduce((a, b) => a + b.correct, 0) / activeCols.length;
-                const sd = Math.sqrt(activeCols.reduce((a, b) => a + Math.pow(b.correct - meanC, 2), 0) / activeCols.length);
-                consistencyScore = Math.min(100, Math.max(15, Math.round((1 - sd / 16) * 100)));
+            let consistencyScore = 0;
+            if (activeCols.length >= 2) {
+                const meanC = cols.reduce((a, b) => a + b.correct, 0) / 10;
+                const sd = Math.sqrt(cols.reduce((a, b) => a + Math.pow(b.correct - meanC, 2), 0) / 10);
+                const activeRatio = activeCols.length / 10;
+                consistencyScore = Math.min(100, Math.max(0, Math.round((1 - sd / 18) * 100 * activeRatio)));
             }
 
             const reflexScore = evalData.avgRt > 0
-                ? Math.min(100, Math.max(15, Math.round(118 - evalData.avgRt * 32)))
-                : 15;
+                ? Math.min(100, Math.max(5, Math.round((118 - evalData.avgRt * 32) * Math.min(1, (evalData.totalCorrect || 0) / 150))))
+                : 0;
 
             return [
-                { key: 'speed', label: 'Kecepatan', score: speedScore, note: `Skor Kecepatan ${evalData.pSpeed}/36 (${evalData.totalCorrect} jawaban benar).` },
-                { key: 'accuracy', label: 'Ketelitian', score: accScore, note: `Skor Ketelitian ${evalData.pAccuracy}/28 (Akurasi ${evalData.overallAcc || 0}%, ${evalData.totalWrong} salah).` },
-                { key: 'endurance', label: 'Ketahanan', score: endScore, note: `Skor Ketahanan ${evalData.pEndurance}/16 — kestabilan performa hingga Kolom 10.` },
-                { key: 'consistency', label: 'Konsistensi', score: consistencyScore, note: `Stabilitas ritme antar-kolom mencapai ${consistencyScore}/100.` },
+                { key: 'speed', label: 'Kecepatan', score: speedScore, note: `Indeks Kecepatan ${evalData.pSpeed}/100 (${evalData.totalCorrect} jawaban benar dari 500 soal).` },
+                { key: 'accuracy', label: 'Ketelitian', score: accScore, note: `Indeks Ketelitian ${evalData.pAccuracy}/100 (Akurasi ${evalData.overallAcc || 0}%, ${evalData.totalWrong} salah, ${evalData.totalEmpty ?? (500 - (evalData.totalCorrect + evalData.totalWrong))} kosong).` },
+                { key: 'endurance', label: 'Ketahanan', score: endScore, note: `Indeks Ketahanan ${evalData.pEndurance}/100 — kestabilan performa hingga Kolom 10.` },
+                { key: 'consistency', label: 'Konsistensi', score: consistencyScore, note: `Stabilitas ritme antar-kolom mencapai ${consistencyScore}/100 (${activeCols.length}/10 kolom aktif).` },
                 { key: 'reflex', label: 'Refleks Visual', score: reflexScore, note: `Rata-rata respon ${evalData.avgRt} dtk/soal (Tercepat ${evalData.minRt}s).` }
             ];
         }
@@ -2800,7 +2923,7 @@
                         badge: 'UJI COBA GRATIS',
                         quotaLabel: isOwner ? 'VIP ∞' : (deviceLock.demoConsumed ? 'Terpakai (0×)' : 'Sisa: 1×'),
                         title: 'Paket Demo (Kombinasi)',
-                        desc: '1× kesempatan penuh 10 kolom × 50 soal untuk mengkalibrasi kecepatan jari dan mengenal sistem skoring 1–80.',
+                        sampleLabel: 'Contoh Soal Demo',
                         priceLabel: 'GRATIS (1×/Perangkat)',
                         isFree: true,
                         disabled: !isOwner && (q.demo <= 0 || deviceLock.demoConsumed)
@@ -2811,7 +2934,7 @@
                         badge: 'LEVEL 1 • KONTRAS',
                         quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.easy}×`,
                         title: 'Simbol & Karakter Kembar',
-                        desc: 'Karakter alfanumerik kembar visual (Il1|!, 0OQCD, bdpq) untuk melatih kecepatan refleks tinggi.',
+                        sampleLabel: 'Contoh Soal Kembar',
                         price: 75000,
                         quotaAdd: 20,
                         priceLabel: 'Rp 75.000 (20× Tes)'
@@ -2822,7 +2945,7 @@
                         badge: 'LEVEL 2 • INTERFERENSI',
                         quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.hard}×`,
                         title: 'Simbol Sulit & Glif',
-                        desc: 'Simbol Yunani & operator padat (Ψ Ω Σ Φ Θ, § ¶ ¤ ¥ £) dengan tingkat kemiripan ekstrem.',
+                        sampleLabel: 'Contoh Soal Glif',
                         price: 135000,
                         quotaAdd: 30,
                         priceLabel: 'Rp 135.000 (30× Tes)'
@@ -2833,7 +2956,7 @@
                         badge: 'LEVEL 3 • TERPOPULER',
                         quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.geo3}×`,
                         title: 'Integrasi Multi-Pola Kompleks',
-                        desc: 'Pola geometris rapat dengan rotasi mikro & pencerminan aktif pada setiap soal (150 paket unik terjamin).',
+                        sampleLabel: 'Contoh Soal Multi-Pola',
                         price: 200000,
                         quotaAdd: 40,
                         priceLabel: 'Rp 200.000 (40× Tes)'
@@ -2844,13 +2967,16 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 fade-in">
                         ${catalogCards.map(c => `
                             <div class="pro-card p-5 flex flex-col justify-between gap-4">
-                                <div class="space-y-2.5">
+                                <div class="space-y-3">
                                     <div class="flex items-center justify-between gap-1">
                                         <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">${c.badge}</span>
                                         <span class="text-[11px] font-mono-code font-bold text-[#1F1A17]">${c.quotaLabel}</span>
                                     </div>
                                     <h4 class="font-heading font-bold text-base text-[#1F1A17]">${c.title}</h4>
-                                    <p class="text-xs text-[#6E655D] leading-relaxed">${c.desc}</p>
+                                    <button type="button" onclick="openSampleQuestionModal('${c.typeKey}')" class="w-full py-2.5 px-3 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7]/60 border border-[#D6CCBE] hover:border-[#B45309] text-xs font-heading font-bold text-[#92400E] flex items-center justify-center gap-2 transition cursor-pointer">
+                                        <svg class="w-4 h-4 shrink-0 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                        <span>Lihat Contoh Soal</span>
+                                    </button>
                                 </div>
                                 <div class="pt-3 border-t border-[#EAE4DA] space-y-2">
                                     <div class="flex items-center justify-between text-xs">
@@ -2888,38 +3014,76 @@
 
                 const scienceProtocols = [
                     {
-                        badge: 'Neuropsikologi Visual • Troxler Fading',
-                        impact: '+6–9% Akurasi Kolom 7–10',
-                        title: '1. Teknik Micro-Blink Reset (1 Detik Antar Kolom)',
+                        shortLabel: '1. Micro-Blink',
+                        tag: 'Visual • Troxler',
+                        impact: '+6–9% Akurasi',
+                        title: 'Micro-Blink Reset (1 Detik Antar Kolom)',
                         finding: latest
-                            ? `Terdeteksi penurunan fokus pada Kolom ${worstColNum} dibanding puncak performa Anda di Kolom ${bestColNum}.`
-                            : 'Menatap simbol kontras tinggi terus-menerus memicu kelelahan fotoreseptor retina (Troxler fading) setelah menit ke-6.',
-                        action: 'Pejamkan mata 1 detik penuh saat pergantian kolom dan tarik napas diafragma 4 detik untuk menyegarkan korteks visual.'
+                            ? `Penurunan fokus terdeteksi di Kolom ${worstColNum} dibanding puncak performa Anda di Kolom ${bestColNum}.`
+                            : 'Menatap simbol kontras tinggi memicu kelelahan fotoreseptor retina (Troxler fading) setelah menit ke-6.',
+                        action: 'Pejamkan mata 1 detik penuh saat pergantian kolom dan tarik napas diafragma 4 detik untuk menyegarkan korteks visual.',
+                        color: '#B45309'
                     },
                     {
-                        badge: 'Psikologi Kognitif • Hukum Miller (Chunking)',
-                        impact: 'Respon lebih cepat ~0.28 dtk/soal',
-                        title: '2. Pengelompokan Memori Kerja (Chunking 3 + 2)',
+                        shortLabel: '2. Chunking 3+2',
+                        tag: 'Memori • Miller',
+                        impact: '-0.28 dtk/soal',
+                        title: 'Pengelompokan Memori Kerja (Chunking 3 + 2)',
                         finding: 'Kapasitas working memory manusia optimal memindai 3–4 unit terstruktur dibanding 5 simbol acak satu per satu.',
-                        action: 'Kelompokkan acuan A–B–C sebagai blok kiri dan D–E sebagai blok kanan selama 3 detik pertama tiap kolom.'
+                        action: 'Kelompokkan acuan A–B–C sebagai blok kiri dan D–E sebagai blok kanan selama 3 detik pertama tiap kolom.',
+                        color: '#0F766E'
                     },
                     {
-                        badge: 'Psikometri CAT • Speed-Accuracy Tradeoff',
-                        impact: `Target Tempo < ${targetRt} dtk/soal`,
-                        title: '3. Kalibrasi Akurasi 3 Kolom Awal (Fitts & Hick Law)',
-                        finding: 'Kesalahan tebakan impulsif menghasilkan penalti bobot ketelitian dan merusak ritme motorik jari berikutnya.',
-                        action: 'Kunci akurasi ≥ 94% pada Kolom 1–3 untuk membentuk otomatisasi motorik, lalu naikkan tempo pada Kolom 4–6.'
+                        shortLabel: '3. Kalibrasi K1–K3',
+                        tag: 'Tempo • Hick Law',
+                        impact: `< ${targetRt} dtk/soal`,
+                        title: 'Kalibrasi Akurasi 3 Kolom Awal (Speed-Accuracy)',
+                        finding: 'Kesalahan tebakan impulsif memberi penalti bobot ketelitian dan merusak ritme motorik jari berikutnya.',
+                        action: 'Kunci akurasi ≥ 94% pada Kolom 1–3 untuk membentuk otomatisasi motorik, lalu naikkan tempo pada Kolom 4–6.',
+                        color: '#D97706'
                     },
                     {
-                        badge: 'Neurosains Atensi • Ultradian Vigilance',
-                        impact: 'Stabilitas Ketahanan +12%',
-                        title: '4. Protokol Latihan Interval 10 Menit + Jeda Pemulihan 3 Menit',
-                        finding: 'Jaringan atensi eksekutif (prefrontal cortex) berkembang optimal lewat simulasi intensitas penuh yang diselingi jeda singkat.',
-                        action: 'Kerjakan 1 sesi penuh 10 kolom, evaluasi grafik titik drop, istirahat 3 menit tanpa layar, lalu ulangi 1 sesi lagi.'
+                        shortLabel: '4. Interval 10+3',
+                        tag: 'Atensi • Ultradian',
+                        impact: '+12% Ketahanan',
+                        title: 'Protokol Interval 10 Menit + Jeda Pemulihan 3 Menit',
+                        finding: 'Korteks prefrontal berkembang optimal lewat simulasi intensitas penuh yang diselingi jeda pemulihan singkat.',
+                        action: 'Kerjakan 1 sesi penuh 10 kolom, inspeksi titik drop, istirahat 3 menit tanpa layar, lalu ulangi 1 sesi lagi.',
+                        color: '#7C2D12'
                     }
                 ];
 
+                if (selectedCoachNodeIdx >= scienceProtocols.length) selectedCoachNodeIdx = 0;
+                const activeNode = scienceProtocols[selectedCoachNodeIdx];
                 const schedules = deviceLock.schedules || [];
+
+                const leftNodes = [0, 1];
+                const rightNodes = [2, 3];
+
+                const renderMindmapPill = (idx) => {
+                    const node = scienceProtocols[idx];
+                    const isSel = selectedCoachNodeIdx === idx;
+                    return `
+                        <button type="button" onclick="selectCoachMindmapNode(${idx})" class="mindmap-node-card w-full text-left p-3.5 rounded-2xl border cursor-pointer relative ${
+                            isSel
+                                ? 'bg-[#1E1916] text-white border-[#F59E0B] shadow-lg'
+                                : 'bg-white hover:bg-[#FAF8F4] text-[#1F1A17] border-[#EAE4DA] shadow-xs'
+                        }">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full ${
+                                    isSel ? 'bg-[#B45309] text-[#FDE68A]' : 'bg-[#FEF3C7] text-[#92400E]'
+                                }">${node.tag}</span>
+                                <span class="text-[10px] font-mono-code font-bold ${
+                                    isSel ? 'text-emerald-300' : 'text-emerald-700'
+                                }">${node.impact}</span>
+                            </div>
+                            <div class="font-heading font-bold text-xs sm:text-sm mt-1.5 flex items-center justify-between gap-2">
+                                <span class="truncate">${node.shortLabel}</span>
+                                <span class="w-2 h-2 rounded-full shrink-0 ${isSel ? 'bg-[#FBBF24] animate-ping' : 'bg-[#D6CCBE]'}"></span>
+                            </div>
+                        </button>
+                    `;
+                };
 
                 body.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
@@ -2966,20 +3130,81 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-7 space-y-3.5">
-                            ${scienceProtocols.map(tip => `
-                                <div class="pro-card p-4 sm:p-5 space-y-2">
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">${tip.badge}</span>
-                                        <span class="text-[11px] font-mono-code font-bold text-emerald-700">${tip.impact}</span>
+                        <div class="lg:col-span-7 pro-card-flat p-5 sm:p-6 flex flex-col justify-between gap-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE4DA] pb-3">
+                                <div>
+                                    <span class="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#B45309]">INTERACTIVE COGNITIVE MIND MAP</span>
+                                    <h3 class="font-heading font-bold text-base text-[#1F1A17]">Peta Protokol Sains Kognitif</h3>
+                                </div>
+                                <span class="text-[11px] text-[#6E655D]">Klik cabang node untuk inspeksi protokol</span>
+                            </div>
+
+                            <!-- Visual Interactive Mind Map dengan Garis Bezier & Motion Aliran Impuls Tajam -->
+                            <div class="relative rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] p-4 sm:p-5 overflow-hidden">
+                                <!-- SVG Cabang Penghubung Animasi (Crisp Vector Tanpa Stretch Blur) -->
+                                <svg viewBox="0 0 600 230" class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none" shape-rendering="geometricPrecision">
+                                    <!-- Cabang Kiri Atas (Node 0) -->
+                                    <path d="M 300 115 C 235 115, 225 58, 175 58" fill="none" stroke="${selectedCoachNodeIdx === 0 ? '#B45309' : '#D6CCBE'}" stroke-width="${selectedCoachNodeIdx === 0 ? 3 : 2}" class="mindmap-branch-path"/>
+                                    <path d="M 300 115 C 235 115, 225 58, 175 58" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" class="mindmap-signal-flow"/>
+
+                                    <!-- Cabang Kiri Bawah (Node 1) -->
+                                    <path d="M 300 115 C 235 115, 225 172, 175 172" fill="none" stroke="${selectedCoachNodeIdx === 1 ? '#0F766E' : '#D6CCBE'}" stroke-width="${selectedCoachNodeIdx === 1 ? 3 : 2}" class="mindmap-branch-path"/>
+                                    <path d="M 300 115 C 235 115, 225 172, 175 172" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" class="mindmap-signal-flow"/>
+
+                                    <!-- Cabang Kanan Atas (Node 2) -->
+                                    <path d="M 300 115 C 365 115, 375 58, 425 58" fill="none" stroke="${selectedCoachNodeIdx === 2 ? '#D97706' : '#D6CCBE'}" stroke-width="${selectedCoachNodeIdx === 2 ? 3 : 2}" class="mindmap-branch-path"/>
+                                    <path d="M 300 115 C 365 115, 375 58, 425 58" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" class="mindmap-signal-flow"/>
+
+                                    <!-- Cabang Kanan Bawah (Node 3) -->
+                                    <path d="M 300 115 C 365 115, 375 172, 425 172" fill="none" stroke="${selectedCoachNodeIdx === 3 ? '#B45309' : '#D6CCBE'}" stroke-width="${selectedCoachNodeIdx === 3 ? 3 : 2}" class="mindmap-branch-path"/>
+                                    <path d="M 300 115 C 365 115, 375 172, 425 172" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" class="mindmap-signal-flow"/>
+
+                                    <!-- Lingkaran Orbit Pusat -->
+                                    <circle cx="300" cy="115" r="46" fill="none" stroke="#B45309" stroke-width="1.3" stroke-dasharray="6 5" opacity="0.55" class="mindmap-core-orbit"/>
+                                </svg>
+
+                                <div class="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
+                                    <!-- Cabang Kiri -->
+                                    <div class="sm:col-span-4 space-y-3">
+                                        ${leftNodes.map(idx => renderMindmapPill(idx)).join('')}
                                     </div>
-                                    <h4 class="font-heading font-bold text-sm text-[#1F1A17]">${tip.title}</h4>
-                                    <p class="text-xs text-[#6E655D] leading-relaxed">${tip.finding}</p>
-                                    <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-xs text-[#1F1A17] leading-relaxed">
-                                        <strong>Protokol Latihan:</strong> ${tip.action}
+
+                                    <!-- Inti Pusat Mind Map -->
+                                    <div class="sm:col-span-4 flex justify-center py-2">
+                                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#1E1916] via-[#2C241E] to-[#78350F] text-white border-2 border-[#F59E0B] shadow-xl flex flex-col items-center justify-center text-center p-3">
+                                            <span class="text-[9px] font-mono-code uppercase tracking-wider text-amber-300">CORE ENGINE</span>
+                                            <span class="font-heading font-extrabold text-xs sm:text-sm leading-tight mt-0.5">Fokus &amp; Presisi CAT</span>
+                                            <span class="mt-1 px-2 py-0.5 rounded-full bg-white/10 font-mono-code text-[9.5px] text-amber-200">
+                                                ${latest ? `${latest.finalScore80}/80` : '4 Protokol'}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Cabang Kanan -->
+                                    <div class="sm:col-span-4 space-y-3">
+                                        ${rightNodes.map(idx => renderMindmapPill(idx)).join('')}
                                     </div>
                                 </div>
-                            `).join('')}
+                            </div>
+
+                            <!-- Panel Detail Cabang Aktif (Ringkas & Efisien) -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#B45309]/35 space-y-2.5 fade-in">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-[#1E1916] text-[#FDE68A] font-mono-code text-[10px] font-bold">
+                                            CABANG #${selectedCoachNodeIdx + 1} • ${activeNode.tag.toUpperCase()}
+                                        </span>
+                                    </div>
+                                    <span class="text-xs font-mono-code font-bold text-emerald-700">${activeNode.impact}</span>
+                                </div>
+
+                                <h4 class="font-heading font-extrabold text-sm sm:text-base text-[#1F1A17]">${activeNode.title}</h4>
+                                <p class="text-xs text-[#6E655D] leading-relaxed">${activeNode.finding}</p>
+
+                                <div class="p-3 rounded-xl bg-[#FEF3C7]/45 border border-[#FDE68A] text-xs text-[#1F1A17] leading-relaxed">
+                                    <strong class="text-[#92400E]">Protokol Aksi:</strong> ${activeNode.action}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -3085,24 +3310,35 @@
             document.querySelectorAll('.topup-nominal-btn').forEach(b => {
                 b.classList.remove('border-[#B45309]', 'bg-[#FEF3C7]/45');
                 b.classList.add('border-[#EAE4DA]', 'bg-[#FAF8F4]');
-                b.querySelector('span').classList.remove('text-[#B45309]');
-                b.querySelector('span').classList.add('text-[#6E655D]');
+                const tag = b.querySelector('span');
+                if (tag) {
+                    tag.classList.remove('text-[#B45309]');
+                    tag.classList.add('text-[#6E655D]');
+                }
             });
-            btnEl.classList.remove('border-[#EAE4DA]', 'bg-[#FAF8F4]');
-            btnEl.classList.add('border-[#B45309]', 'bg-[#FEF3C7]/45');
-            btnEl.querySelector('span').classList.remove('text-[#6E655D]');
-            btnEl.querySelector('span').classList.add('text-[#B45309]');
-
-            document.getElementById('btn-process-qris').textContent =
-                `Lanjutkan Pembayaran QRIS (Rp ${amount.toLocaleString('id-ID')})`;
+            if (btnEl) {
+                btnEl.classList.remove('border-[#EAE4DA]', 'bg-[#FAF8F4]');
+                btnEl.classList.add('border-[#B45309]', 'bg-[#FEF3C7]/45');
+                const tag = btnEl.querySelector('span');
+                if (tag) {
+                    tag.classList.remove('text-[#6E655D]');
+                    tag.classList.add('text-[#B45309]');
+                }
+            }
+            const procBtn = document.getElementById('btn-process-qris');
+            if (procBtn) {
+                procBtn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${amount.toLocaleString('id-ID')})`;
+            }
         }
 
         async function addBalance() {
             if (!userState) return;
             const btn = document.getElementById('btn-process-qris');
             const simBox = document.getElementById('qris-sim-box');
-            btn.disabled = true;
-            btn.textContent = 'Menghubungkan ke Gateway QRIS...';
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Menghubungkan ke Gateway QRIS...';
+            }
             if (simBox) simBox.classList.add('hidden');
 
             try {
@@ -3166,10 +3402,92 @@
                     }
                     simBox.classList.remove('hidden');
                 }
-                showToast(`Mode simulasi QRIS aktif: klik "Konfirmasi Lunas" untuk menambah saldo.`);
+                showToast('Mode simulasi QRIS aktif: klik "Konfirmasi Lunas" untuk menambah saldo.');
             } finally {
-                btn.disabled = false;
-                btn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${selectedTopupAmount.toLocaleString('id-ID')})`;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${selectedTopupAmount.toLocaleString('id-ID')})`;
+                }
+            }
+        }
+
+        let currentSampleTypeKey = 'demo';
+
+        function openSampleQuestionModal(typeKey) {
+            currentSampleTypeKey = typeKey || 'demo';
+            refreshSampleQuestionPreview();
+            const modal = document.getElementById('modal-sample-question');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeSampleQuestionModal() {
+            const modal = document.getElementById('modal-sample-question');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function refreshSampleQuestionPreview() {
+            const metaMap = {
+                demo: { badge: 'UJI COBA GRATIS • CAT-DM', title: 'Contoh Soal: Paket Demo (Kombinasi)' },
+                easy: { badge: 'LEVEL 1 • CAT-SM', title: 'Contoh Soal: Simbol & Karakter Kembar' },
+                hard: { badge: 'LEVEL 2 • CAT-SS', title: 'Contoh Soal: Simbol Sulit & Glif' },
+                geo3: { badge: 'LEVEL 3 • CAT-MP', title: 'Contoh Soal: Integrasi Multi-Pola Kompleks' }
+            };
+            const info = metaMap[currentSampleTypeKey] || metaMap.demo;
+            const badgeEl = document.getElementById('sample-modal-badge');
+            const titleEl = document.getElementById('sample-modal-title');
+            if (badgeEl) badgeEl.textContent = info.badge;
+            if (titleEl) titleEl.textContent = info.title;
+
+            const randomSeed = Math.floor(Math.random() * 140) + 1;
+            const sampleSets = buildPacketColumnSets(currentSampleTypeKey, randomSeed);
+            const colPick = currentSampleTypeKey === 'demo' ? Math.floor(Math.random() * 3) : 0;
+            const colSet = sampleSets[colPick];
+
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            const refGrid = document.getElementById('sample-modal-ref-grid');
+            if (refGrid) {
+                refGrid.innerHTML = colSet.items.map((item, idx) => `
+                    <div class="flex flex-col items-center">
+                        <div class="w-11 h-11 sm:w-14 sm:h-14 ${colSet.isSvg ? 'svg-geo-box' : 'bg-white border-2 border-[#1E1916] rounded-xl flex items-center justify-center font-mono-code text-xl sm:text-2xl font-bold text-[#1F1A17]'}">
+                            ${item}
+                        </div>
+                        <span class="mt-1 w-5 h-4 rounded bg-[#1E1916] text-white font-heading font-bold text-[10px] flex items-center justify-center">${labels[idx]}</span>
+                    </div>
+                `).join('');
+            }
+
+            const missingIdx = Math.floor(Math.random() * 5);
+            const shownIndices = [0, 1, 2, 3, 4].filter(i => i !== missingIdx);
+            for (let i = shownIndices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shownIndices[i], shownIndices[j]] = [shownIndices[j], shownIndices[i]];
+            }
+
+            const angles = [0, 90, 180, 270];
+            const stimGrid = document.getElementById('sample-modal-stim-grid');
+            if (stimGrid) {
+                stimGrid.innerHTML = shownIndices.map(idx => {
+                    const deg = angles[Math.floor(Math.random() * angles.length)];
+                    const mirror = Math.random() > 0.5 ? 'scaleX(-1)' : 'scaleX(1)';
+                    const transformStyle = colSet.isSvg
+                        ? `transform: rotate(${deg}deg) ${mirror};`
+                        : `transform: rotate(${Math.random() > 0.6 ? (Math.random() > 0.5 ? 12 : -12) : 0}deg);`;
+                    return `
+                        <div class="aspect-square ${colSet.isSvg ? 'svg-geo-box' : 'bg-[#FAF8F4] border-2 border-[#D6CCBE] rounded-xl flex items-center justify-center font-mono-code text-xl sm:text-2xl font-bold text-[#1F1A17]'}">
+                            <div class="w-full h-full flex items-center justify-center" style="${transformStyle}">
+                                ${colSet.items[idx]}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const ansBar = document.getElementById('sample-modal-answer-bar');
+            if (ansBar) {
+                ansBar.innerHTML = `
+                    <span class="text-[#6E655D]">Kunci Jawaban Hilang:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-mono-code font-bold">Opsi ${labels[missingIdx]}</span>
+                `;
             }
         }
 
@@ -3506,11 +3824,19 @@
         }
 
         function openAbortConfirmModal() {
-            document.getElementById('modal-abort-confirm').classList.remove('hidden');
+            const modal = document.getElementById('modal-abort-confirm');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
         }
 
         function closeAbortConfirmModal() {
-            document.getElementById('modal-abort-confirm').classList.add('hidden');
+            const modal = document.getElementById('modal-abort-confirm');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = '';
+            }
         }
 
         function executeAbortExam() {
@@ -3546,15 +3872,20 @@
                 colCorrects.push(s.correct);
             });
 
+            const totalQuestions = 500; // 10 kolom x 50 soal
             const totalAnswered = totalCorrect + totalWrong;
+            const totalEmpty = Math.max(0, totalQuestions - totalAnswered);
+
             if (totalAnswered === 0) {
                 return {
                     finalScore80: 1,
-                    pSpeed: '0.5',
-                    pAccuracy: '0.3',
-                    pEndurance: '0.2',
+                    composite100: '0.00',
+                    pSpeed: '0.00',
+                    pAccuracy: '0.00',
+                    pEndurance: '0.00',
                     totalCorrect: 0,
                     totalWrong: 0,
+                    totalEmpty: totalQuestions,
                     overallAcc: 0,
                     avgRt: 0,
                     minRt: 0,
@@ -3562,29 +3893,43 @@
                 };
             }
 
-            const targetCorrectMap = { easy: 430, hard: 390, geo3: 360, demo: 385 };
-            const targetB = targetCorrectMap[typeKey] || 390;
+            // Target soal benar standar seleksi (430 benar = indeks kecepatan 100)
+            const targetCorrectMap = { easy: 440, hard: 410, geo3: 400, demo: 430 };
+            const targetB = targetCorrectMap[typeKey] || 430;
 
-            const speedRatio = Math.min(1, totalCorrect / targetB);
-            const pSpeed = speedRatio * 36.0;
+            // 1. KECEPATAN (Skala 0 - 100, bobot 45%)
+            const speed100 = Math.min(100, (totalCorrect / targetB) * 100);
 
-            const accRatio = totalCorrect / totalAnswered;
-            const penaltyFactor = Math.max(0, 1 - 0.008 * totalWrong);
-            const pAccuracy = Math.pow(accRatio, 1.35) * 28.0 * penaltyFactor;
+            // 2. KETELITIAN (Skala 0 - 100, bobot 35%)
+            // Menggabungkan akurasi jawaban + penalti salah + faktor penuntasan 10 kolom
+            const rawAccRatio = totalCorrect / totalAnswered;
+            const completionRatio = Math.min(1, totalAnswered / 360);
+            const completionFactor = Math.pow(completionRatio, 0.45);
+            const errorPenalty = Math.max(0, 1 - (totalWrong * 0.0075));
+            const accuracy100 = Math.min(100, rawAccRatio * 100 * errorPenalty * completionFactor);
 
-            const meanCol = totalCorrect / 10;
-            const variance = colCorrects.reduce((acc, v) => acc + Math.pow(v - meanCol, 2), 0) / 10;
-            const stdDev = Math.sqrt(variance);
-            const stabilityScore = Math.max(0, 1 - stdDev / 14);
+            // 3. KETAHANAN (Skala 0 - 100, bobot 20%)
+            // Mengukur kestabilan jumlah jawaban benar di seluruh 10 kolom + daya tahan paruh akhir (K6-K10)
+            const activeColsCount = stats.filter(s => (s.correct + s.wrong) > 0).length;
+            const targetPerCol = targetB / 10;
+            const rmsDeviation = Math.sqrt(
+                colCorrects.reduce((acc, c) => acc + Math.pow(Math.max(0, targetPerCol - c), 2), 0) / 10
+            );
+            const targetConsistency = Math.max(0, 1 - (rmsDeviation / targetPerCol));
 
             const firstHalf = colCorrects.slice(0, 5).reduce((a, b) => a + b, 0);
             const secondHalf = colCorrects.slice(5, 10).reduce((a, b) => a + b, 0);
-            const hankerRatio = firstHalf > 0 ? Math.min(1.05, secondHalf / firstHalf) : 0.8;
+            const hankerRatio = firstHalf > 0 ? Math.min(1.05, secondHalf / firstHalf) : 0;
 
-            const pEndurance = Math.min(16.0, (stabilityScore * 0.55 + Math.min(1, hankerRatio) * 0.45) * 16.0);
+            const activeFactor = activeColsCount / 10;
+            const endurance100 = Math.min(
+                100,
+                (targetConsistency * 0.65 + Math.min(1, hankerRatio) * 0.35) * 100 * activeFactor
+            );
 
-            const rawTotal = pSpeed + pAccuracy + pEndurance;
-            const finalScore80 = Math.min(80, Math.max(1, Math.round(rawTotal)));
+            // Nilai gabungan 0 - 100 dikonversi ke skala 1 - 80
+            const composite100 = speed100 * 0.45 + accuracy100 * 0.35 + endurance100 * 0.20;
+            const finalScore80 = Math.min(80, Math.max(1, Math.round((composite100 / 100) * 80)));
 
             const avgRt = allRts.length ? (allRts.reduce((a, b) => a + b, 0) / allRts.length) : 0;
             const minRt = allRts.length ? Math.min(...allRts) : 0;
@@ -3592,12 +3937,14 @@
 
             return {
                 finalScore80,
-                pSpeed: pSpeed.toFixed(1),
-                pAccuracy: pAccuracy.toFixed(1),
-                pEndurance: pEndurance.toFixed(1),
+                composite100: composite100.toFixed(2),
+                pSpeed: speed100.toFixed(2),
+                pAccuracy: accuracy100.toFixed(2),
+                pEndurance: endurance100.toFixed(2),
                 totalCorrect,
                 totalWrong,
-                overallAcc: Math.round(accRatio * 100),
+                totalEmpty,
+                overallAcc: Math.round(rawAccRatio * 100),
                 avgRt: Number(avgRt.toFixed(2)),
                 minRt: Number(minRt.toFixed(2)),
                 maxRt: Number(maxRt.toFixed(2))
@@ -3619,6 +3966,7 @@
                 const colAvgRt = s.rts.length ? Number((s.rts.reduce((a, b) => a + b, 0) / s.rts.length).toFixed(2)) : 0;
                 const colMinRt = s.rts.length ? Number(Math.min(...s.rts).toFixed(2)) : 0;
                 const totalQ = s.correct + s.wrong;
+                const empty = Math.max(0, 50 - totalQ);
                 const acc = totalQ > 0 ? Math.round((s.correct / totalQ) * 100) : 0;
                 const netPerf = s.correct * 2 - s.wrong * 3 - colAvgRt;
 
@@ -3635,6 +3983,7 @@
                     colNum: idx + 1,
                     correct: s.correct,
                     wrong: s.wrong,
+                    empty,
                     acc,
                     avgRt: colAvgRt,
                     minRt: colMinRt
@@ -4071,10 +4420,11 @@
             document.getElementById('res-forecast-note').textContent =
                 `Targetkan respon < ${Math.max(0.85, (data.avgRt - 0.15)).toFixed(2)}s di Kolom ${worstC.colNum}`;
 
-            document.getElementById('res-sub-speed').textContent = `${data.pSpeed} / 36`;
-            document.getElementById('res-sub-accuracy').textContent = `${data.pAccuracy} / 28`;
-            document.getElementById('res-sub-endurance').textContent = `${data.pEndurance} / 16`;
-            document.getElementById('res-total-raw').textContent = `${data.totalCorrect} B / ${data.totalWrong} S`;
+            document.getElementById('res-sub-speed').textContent = `${data.pSpeed} / 100`;
+            document.getElementById('res-sub-accuracy').textContent = `${data.pAccuracy} / 100`;
+            document.getElementById('res-sub-endurance').textContent = `${data.pEndurance} / 100`;
+            const emptyTotal = data.totalEmpty ?? Math.max(0, 500 - (data.totalCorrect + data.totalWrong));
+            document.getElementById('res-total-raw').textContent = `${data.totalCorrect} B / ${data.totalWrong} S / ${emptyTotal} K`;
 
             renderInteractiveChart(data.colDetails);
 
@@ -4175,6 +4525,7 @@
         function renderColumnBreakdownTable(colDetails, bestIdx, worstIdx) {
             const tbody = document.getElementById('res-columns-tbody');
             tbody.innerHTML = colDetails.map((c, idx) => {
+                const emptyCount = c.empty ?? Math.max(0, 50 - (c.correct + c.wrong));
                 let statusBadge = `<span class="px-2 py-0.5 rounded bg-[#FAF8F4] text-[#6E655D]">Stabil</span>`;
                 if (idx === bestIdx) {
                     statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">★ Kolom Paling Menonjol</span>`;
@@ -4187,9 +4538,9 @@
                         <td class="py-2.5 px-3 font-mono-code font-bold text-[#1F1A17]">Kolom ${c.colNum}</td>
                         <td class="py-2.5 px-3 text-right font-mono-code font-semibold text-emerald-700">${c.correct}</td>
                         <td class="py-2.5 px-3 text-right font-mono-code text-red-600">${c.wrong}</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code text-[#6E655D]">${emptyCount}</td>
                         <td class="py-2.5 px-3 text-right font-mono-code">${c.acc}%</td>
                         <td class="py-2.5 px-3 text-right font-mono-code font-bold text-[#1F1A17]">${c.avgRt} dtk</td>
-                        <td class="py-2.5 px-3 text-right font-mono-code text-[#6E655D]">${c.minRt} dtk</td>
                         <td class="py-2.5 px-3">${statusBadge}</td>
                     </tr>
                 `;
