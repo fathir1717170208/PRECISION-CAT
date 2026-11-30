@@ -8,8 +8,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Three.js for Interactive 3D Character Transition Screen -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
             --espresso-sidebar: #1E1916;
@@ -41,137 +39,6 @@
 
         .font-mono-code {
             font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* Sidebar Kiri Lebih Ramping + Pop-Up Icon Interaktif */
-        .nav-popup-wrap {
-            position: relative;
-        }
-
-        .nav-popup-bubble {
-            position: fixed;
-            left: 222px;
-            top: 50%;
-            transform: translateY(-50%) translateX(-8px) scale(0.96);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 60;
-            width: 224px;
-            background: #1E1916;
-            color: #FFFFFF;
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            border-radius: 14px;
-            padding: 10px 12px;
-            box-shadow: 0 18px 34px -10px rgba(0, 0, 0, 0.45);
-            transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .nav-popup-wrap:hover .nav-popup-bubble {
-            opacity: 1;
-            transform: translateY(-50%) translateX(0px) scale(1);
-        }
-
-        @media (max-width: 1023px) {
-            .nav-popup-bubble {
-                display: none;
-            }
-        }
-
-        /* Kartu & Ikon 3D Interaktif dengan Motion */
-        .card-3d-tilt {
-            transform-style: preserve-3d;
-            will-change: transform, box-shadow;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.22s ease;
-        }
-
-        .card-3d-tilt:hover {
-            box-shadow: 0 18px 32px -14px rgba(30, 25, 22, 0.22), 0 6px 14px -6px rgba(180, 83, 9, 0.16);
-            border-color: rgba(180, 83, 9, 0.45);
-        }
-
-        /* Ikon Serasi Tema Espresso & Amber Gold + Touch Physics & Koneksi Antar-Ikon */
-        .theme-icon-chip {
-            background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%);
-            color: #B45309;
-            border: 1px solid #FDE68A;
-            box-shadow: 0 3px 10px -4px rgba(180, 83, 9, 0.22);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.22s ease;
-        }
-
-        .pro-card:hover .theme-icon-chip,
-        .theme-icon-chip:active {
-            transform: scale(1.08) translateY(-1px);
-            box-shadow: 0 7px 14px -5px rgba(180, 83, 9, 0.34);
-        }
-
-        .connected-node-card {
-            position: relative;
-        }
-
-        .connected-node-card::after {
-            content: '';
-            position: absolute;
-            right: -12px;
-            top: 50%;
-            width: 12px;
-            height: 2px;
-            background: linear-gradient(90deg, rgba(180, 83, 9, 0.45), rgba(245, 158, 11, 0.15));
-            pointer-events: none;
-        }
-
-        .connected-node-card:last-child::after {
-            display: none;
-        }
-
-        @media (max-width: 1279px) {
-            .connected-node-card::after {
-                display: none;
-            }
-        }
-
-        @keyframes iconFloat3D {
-            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
-            50% { transform: translateY(-2.5px) rotateZ(2.5deg); }
-        }
-
-        .icon-3d-badge {
-            transform-style: preserve-3d;
-            box-shadow: 0 6px 12px -4px rgba(30, 25, 22, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.75);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-            animation: iconFloat3D 3.4s ease-in-out infinite;
-        }
-
-        .card-3d-tilt:hover .icon-3d-badge,
-        .profile-3d-pill:hover .icon-3d-badge {
-            transform: translateZ(10px) rotateY(14deg) scale(1.08);
-            box-shadow: 0 10px 18px -5px rgba(180, 83, 9, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-        }
-
-        @keyframes profileAuraPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.25); }
-            50% { box-shadow: 0 0 0 5px rgba(180, 83, 9, 0); }
-        }
-
-        .profile-3d-pill {
-            transform-style: preserve-3d;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-            animation: profileAuraPulse 3.2s ease-in-out infinite;
-        }
-
-        .profile-3d-pill:hover {
-            transform: translateY(-2px) scale(1.015);
-            border-color: #B45309;
-            box-shadow: 0 12px 22px -8px rgba(30, 25, 22, 0.18);
-        }
-
-        /* Watermark Kiri Bawah dengan Motion Halus */
-        @keyframes watermarkPulse {
-            0%, 100% { opacity: 0.65; transform: translateY(0px); }
-            50% { opacity: 1; transform: translateY(-1px); }
-        }
-
-        .watermark-fathir-anim {
-            animation: watermarkPulse 3.6s ease-in-out infinite;
         }
 
         /* Pola titik presisi halus sebagai ciri khas instrumen CAT */
@@ -462,19 +329,8 @@
             animation: pulse-urgent 0.8s infinite;
         }
 
-        /* Canvas 3D Karakter Interaktif Pasca-Tes (Sebelum Evaluasi) */
-        #celebration-3d-canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-            touch-action: none;
-            cursor: grab;
-        }
-
-        #celebration-3d-canvas:active {
-            cursor: grabbing;
-        }
-
+        /* ===================================================================== */
+        /* SIGNATURE MOTION LOGO "PRECISION" (DUA WARNA: WHITE + AMBER GOLD)     */
         /* ===================================================================== */
         .logo-bracket-anim {
             stroke-dasharray: 48;
@@ -565,6 +421,7 @@
     <!-- VIEW 1: LANDING & REGISTRASI PESERTA (1 DEVICE = 1 USERNAME LOCK)     -->
     <!-- ===================================================================== -->
     <section id="view-landing" class="block min-h-screen flex flex-col justify-between">
+        <!-- Header Espresso Gelap -->
         <header class="bg-[#1E1916] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div id="landing-logo-slot"></div>
@@ -582,6 +439,7 @@
             </div>
         </header>
 
+        <!-- Hero & Form Registrasi -->
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex items-center">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
                 <div class="lg:col-span-7 space-y-6 fade-in">
@@ -623,6 +481,7 @@
                     </div>
                 </div>
 
+                <!-- Card Registrasi -->
                 <div class="lg:col-span-5 fade-in">
                     <div class="pro-card-static p-6 sm:p-8 shadow-xl shadow-[#1E1916]/5">
                         <div class="flex items-center justify-between border-b border-[#EAE4DA] pb-4 mb-5">
@@ -735,7 +594,7 @@
         </main>
 
         <footer class="border-t border-[#EAE4DA] py-4 bg-white/60 text-center text-xs text-[#6E655D]">
-            <strong class="text-[#1F1A17]">PRECISION</strong> • Executive Psychometric CAT Engine • Skoring Standar 1 – 80 • <span class="font-mono-code">@2026 made by fathir</span>
+            <strong class="text-[#1F1A17]">PRECISION</strong> • Executive Psychometric CAT Engine • Skoring Standar 1 – 80
         </footer>
     </section>
 
@@ -743,12 +602,14 @@
     <!-- VIEW 2: PRO 1 SIGNATURE DASHBOARD (ESPRESSO & AMBER GOLD)             -->
     <!-- ===================================================================== -->
     <section id="view-dashboard" class="hidden min-h-screen flex flex-col lg:flex-row">
-        <!-- SIDEBAR KIRI LEBIH RAMPING (208px) DENGAN POP-UP ICON INTERAKTIF -->
-        <aside id="dashboard-sidebar" class="w-full lg:w-[208px] shrink-0 bg-[#1E1916] text-white flex flex-col justify-between p-3.5 lg:p-4 border-b lg:border-b-0 lg:border-r border-white/10 z-20">
-            <div class="space-y-4">
-                <!-- Logo Precision Saja (Tulisan di Bawah Logo Dihapus) -->
-                <div class="flex items-center justify-between lg:block px-0.5">
-                    <div id="dash-logo-slot"></div>
+        <!-- SIDEBAR ARSITEKTURAL ESPRESSO GELAP -->
+        <aside class="w-full lg:w-[274px] shrink-0 bg-[#1E1916] text-white flex flex-col justify-between p-4 lg:p-5 border-b lg:border-b-0 lg:border-r border-white/10">
+            <div class="space-y-5">
+                <div class="flex items-center justify-between lg:block">
+                    <div>
+                        <div id="dash-logo-slot"></div>
+                        <div class="text-[9.5px] font-mono-code tracking-[0.14em] text-amber-200/50 mt-0.5 hidden lg:block">EXECUTIVE SELECTION SUITE</div>
+                    </div>
                     <button onclick="logoutParticipant()" class="lg:hidden text-xs px-3 py-1.5 rounded-lg bg-white/10 text-stone-300 hover:text-white">
                         Keluar
                     </button>
@@ -757,29 +618,45 @@
                 <nav id="sidebar-nav-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"></nav>
             </div>
 
-            <!-- Kontrol Admin & Keluar + Watermark @2026 made by fathir di Kiri Bawah -->
-            <div class="hidden lg:block space-y-2.5 pt-4 border-t border-white/10">
-                <div class="flex items-center gap-1.5">
-                    <button onclick="openAdminModal()" class="flex-1 py-2 px-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-heading font-semibold text-amber-200 transition flex items-center justify-center gap-1 cursor-pointer">
-                        <svg class="w-3.5 h-3.5 text-[#FBBF24] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        <span>Admin</span>
-                    </button>
-                    <button onclick="logoutParticipant()" class="py-2 px-2.5 rounded-xl bg-white/[0.04] hover:bg-red-500/20 border border-white/10 text-[11px] font-medium text-stone-400 hover:text-red-300 transition cursor-pointer">
-                        Keluar
-                    </button>
+            <div class="hidden lg:block space-y-3 pt-5 border-t border-white/10">
+                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div id="side-avatar-initial" class="w-9 h-9 rounded-xl bg-[#B45309] text-white flex items-center justify-center font-heading font-extrabold text-sm shrink-0">
+                                P
+                            </div>
+                            <div class="min-w-0">
+                                <div id="side-user-name" class="font-heading font-bold text-xs text-white truncate">Peserta</div>
+                                <div id="side-user-target" class="text-[10px] text-stone-400 truncate">POLRI / KEDINASAN</div>
+                            </div>
+                        </div>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono-code text-stone-300">
+                        <span class="flex items-center gap-1 text-emerald-400">
+                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            1-Device Lock
+                        </span>
+                        <span id="side-device-id">DEV-LOCK</span>
+                    </div>
                 </div>
 
-                <!-- Watermark Kiri Bawah -->
-                <div class="pt-1 flex items-center justify-center text-[10px] font-mono-code tracking-wider text-amber-200/75 watermark-fathir-anim select-none">
-                    <span>@2026 made by fathir</span>
+                <div class="flex items-center gap-2">
+                    <button onclick="openAdminModal()" class="flex-1 py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-heading font-semibold text-amber-200 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-[#FBBF24]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        <span>Admin Panel</span>
+                    </button>
+                    <button onclick="logoutParticipant()" class="py-2 px-3 rounded-xl bg-white/[0.04] hover:bg-red-500/20 border border-white/10 text-[11px] font-medium text-stone-400 hover:text-red-300 transition cursor-pointer">
+                        Keluar
+                    </button>
                 </div>
             </div>
         </aside>
 
-        <!-- AREA KONTEN UTAMA WORKSPACE (LEBIH LUAS UNTUK HIGHLIGHT DATA) -->
+        <!-- AREA KONTEN UTAMA WORKSPACE -->
         <div class="flex-1 p-4 sm:p-6 lg:p-7 space-y-5 min-w-0">
-            <header class="pro-card-static px-5 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
-                <div class="min-w-0">
+            <header class="pro-card-static px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span class="text-[10.5px] font-mono-code font-semibold uppercase tracking-wider text-[#6E655D]">
@@ -787,7 +664,7 @@
                         </span>
                         <span id="hdr-owner-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-900 border border-amber-400 text-[10px] font-bold">CREATOR VIP</span>
                     </div>
-                    <h1 id="workspace-page-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#1F1A17] mt-0.5 truncate">
+                    <h1 id="workspace-page-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#1F1A17] mt-0.5">
                         Ringkasan Performa &amp; Telemetri CAT
                     </h1>
                     <p id="workspace-page-sub" class="text-xs text-[#6E655D]">
@@ -795,21 +672,7 @@
                     </p>
                 </div>
 
-                <!-- PROFIL PESERTA 3D INTERAKTIF + MOTION DI POJOK KANAN ATAS & SALDO -->
-                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                    <button type="button" onclick="switchDashTab('profil')" class="profile-3d-pill px-3 py-2 rounded-2xl bg-[#FAF8F4] border border-[#D6CCBE] flex items-center gap-2.5 text-left cursor-pointer" title="Buka Profil 3D & Riwayat Peserta">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F59E0B] via-[#B45309] to-[#78350F] text-white flex items-center justify-center font-heading font-extrabold text-sm shrink-0 icon-3d-badge" id="hdr-profile-avatar">
-                            P
-                        </div>
-                        <div class="leading-tight pr-1">
-                            <div id="hdr-profile-name" class="font-heading font-bold text-xs text-[#1F1A17] max-w-[125px] truncate">Peserta</div>
-                            <div id="hdr-profile-sub" class="text-[10px] font-mono-code text-[#B45309] font-semibold flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                                <span id="hdr-profile-device" class="truncate max-w-[110px]">1-Device</span>
-                            </div>
-                        </div>
-                    </button>
-
+                <div class="flex items-center gap-2.5 shrink-0">
                     <div class="px-3.5 py-2 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-right">
                         <div class="text-[10px] text-[#6E655D]">Saldo Aktif</div>
                         <div id="hdr-user-balance" class="font-mono-code font-bold text-xs sm:text-sm text-[#1F1A17]">Rp 0</div>
@@ -856,7 +719,7 @@
             <div class="pro-card-static px-3.5 py-2.5 sm:px-5 sm:py-3">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-[10.5px] font-mono-code uppercase tracking-wider text-[#6E655D] font-bold">Kunci Acuan Kolom Ini (A – E)</span>
-                    <span class="text-[10.5px] text-[#B45309] font-semibold">Waspada rotasi &amp; cermin!</span>
+                    <span class="text-[10px] text-[#B45309] font-semibold">Waspada rotasi &amp; cermin!</span>
                 </div>
                 <div id="exam-reference-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5 max-w-xl mx-auto"></div>
             </div>
@@ -897,89 +760,11 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3.5: LAYAR KARAKTER 3D INTERAKTIF PASCA-TES (SEBELUM EVALUASI)  -->
-    <!-- ===================================================================== -->
-    <section id="view-celebration" class="hidden min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 flex items-center">
-        <div class="max-w-5xl w-full mx-auto pro-card-static p-5 sm:p-8 border-t-4 border-[#B45309] space-y-6 fade-in">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4DA] pb-4">
-                <div>
-                    <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-mono-code text-[11px] font-bold">
-                        SESI SELESAI • KALIBRASI APRESIASI 3D
-                    </span>
-                    <h2 id="celeb-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#1F1A17] mt-1.5">
-                        Semangat ya, <span id="celeb-user-name" class="text-[#B45309]">Peserta</span>!
-                    </h2>
-                    <p id="celeb-subtext" class="text-xs sm:text-sm text-[#6E655D] mt-0.5">
-                        Setiap soal yang sulit melatih ketahanan fokusmu. Usap atau seret karakter 3D taruna di bawah untuk memutar sudut pandangnya!
-                    </p>
-                </div>
-
-                <div class="px-5 py-3.5 rounded-2xl bg-[#FAF8F4] border-2 border-[#B45309]/40 text-center min-w-[165px]">
-                    <span class="block text-[10px] font-mono-code uppercase tracking-wider text-[#6E655D]">Nilai Dibawa Karakter</span>
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-[#B45309] mt-0.5">
-                        <span id="celeb-score-val">0</span><span class="text-sm font-mono-code text-[#6E655D]"> / 80</span>
-                    </div>
-                    <span id="celeb-mood-pill" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]">
-                        SEMANGAT YA!
-                    </span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <!-- Arena Kanvas 3D Interaktif (Mouse & Touch Drag) -->
-                <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-[#D6CCBE] bg-gradient-to-b from-[#FAF8F4] to-[#EFE7DC] h-[310px] sm:h-[360px]">
-                    <canvas id="celebration-3d-canvas"></canvas>
-
-                    <!-- Papan Nilai Visual Mengambang di Sisi Karakter -->
-                    <div class="pointer-events-none absolute top-3.5 left-3.5 px-3 py-2 rounded-xl bg-[#1E1916]/90 text-white border border-[#F59E0B]/40 shadow-md">
-                        <div class="text-[9.5px] font-mono-code uppercase text-amber-300">Papan Nilai Sesi</div>
-                        <div class="font-heading font-extrabold text-base text-white">Skor: <span id="celeb-board-score">0/80</span></div>
-                        <div id="celeb-board-note" class="text-[10px] text-stone-300">Semangat ya! Terus berproses.</div>
-                    </div>
-
-                    <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/85 backdrop-blur border border-[#D6CCBE] text-[10.5px] font-medium text-[#6E655D] whitespace-nowrap">
-                        Seret / Sentuh 3D untuk memutar • Ketuk karakter untuk reaksi
-                    </div>
-                </div>
-
-                <!-- Panel Pesan Apresiasi & Lanjut ke Evaluasi Lengkap -->
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="p-4 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2">
-                        <div class="text-xs font-mono-code font-bold text-[#B45309] uppercase">Pesan Pendamping Sesi</div>
-                        <p id="celeb-encouragement-msg" class="text-sm text-[#1F1A17] font-medium leading-relaxed">
-                            Semangat ya! Soal kecermatan dengan rotasi dan cermin memang menantang, dan setiap percobaan membuat matamu makin cepat mengenali pola.
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
-                            <span class="text-[#6E655D] block text-[10.5px]">Paket Dikerjakan</span>
-                            <strong id="celeb-packet-label" class="font-mono-code text-sm text-[#1F1A17]">#001</strong>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
-                            <span class="text-[#6E655D] block text-[10.5px]">Kecepatan Respon</span>
-                            <strong id="celeb-rt-label" class="font-mono-code text-sm text-[#0F766E]">0.00 dtk</strong>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap gap-2.5">
-                        <button type="button" onclick="triggerCharacterCheer()" class="flex-1 py-2.5 px-4 rounded-xl border border-[#D6CCBE] bg-white hover:bg-[#FAF8F4] text-xs font-heading font-bold text-[#1F1A17] transition cursor-pointer">
-                            Sapa Karakter 3D
-                        </button>
-                        <button type="button" onclick="proceedToFullEvaluation()" class="flex-1 btn-amber py-3 px-5 rounded-xl text-xs sm:text-sm font-heading font-bold shadow-md cursor-pointer">
-                            Lihat Evaluasi Lengkap &rarr;
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================================================================== -->
     <!-- VIEW 4: LAPORAN EVALUASI PASCA-TES (ANIMATIC ICONS + GRAFIK SEGI LIMA) -->
     <!-- ===================================================================== -->
     <section id="view-result" class="hidden min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto space-y-6 fade-in">
+            <!-- Bar Navigasi Atas Pasca-Tes -->
             <div class="pro-card-static px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <button onclick="backToDashboard()" class="px-4 py-2 rounded-xl bg-[#1E1916] hover:bg-[#332B26] text-white font-heading font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
                     <span>&larr; Kembali ke Dashboard</span>
@@ -990,6 +775,7 @@
                 </div>
             </div>
 
+            <!-- Kartu Utama Nilai Skala 1 - 80 dengan Animatic Emblem -->
             <div class="pro-card-static p-6 sm:p-8 border-t-4 border-[#B45309]">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="flex items-start gap-4">
@@ -1021,6 +807,7 @@
                     </div>
                 </div>
 
+                <!-- 4 Pilar Ringkasan dengan Animatic Icons -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#EAE4DA]">
                     <div class="pro-card p-4 bg-[#FAF8F4] stagger-item" style="animation-delay: 50ms">
                         <div class="flex items-center justify-between gap-2">
@@ -1059,6 +846,7 @@
                     </div>
                 </div>
 
+                <!-- 4 Sub-Skor Psikometrik + Total Soal dengan Animatic Icons -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
@@ -1091,6 +879,7 @@
                 </div>
             </div>
 
+            <!-- DUAL GRAFIK EVALUASI PASCA-TES: DINAMIKA KOLOM 1-10 + GRAFIK SEGI LIMA (PENTAGON) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-7 pro-card-static p-6 flex flex-col justify-between gap-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1139,6 +928,7 @@
                 </div>
             </div>
 
+            <!-- Papan Nilai Tertinggi Responden Pasca-Tes -->
             <div class="pro-card-static p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div class="flex items-center gap-2.5">
@@ -1169,6 +959,7 @@
                 </div>
             </div>
 
+            <!-- Tabel Rincian Per Kolom -->
             <div class="pro-card-static p-6">
                 <h3 class="font-heading text-lg font-bold text-[#1F1A17] mb-3">Rincian Waktu Respon &amp; Performa Per Kolom (1 – 10)</h3>
                 <div class="overflow-x-auto">
@@ -1189,6 +980,7 @@
                 </div>
             </div>
 
+            <!-- Tombol Aksi Bawah Pasca-Tes -->
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
                 <button onclick="backToDashboard()" class="px-6 py-3 rounded-xl bg-[#1E1916] hover:bg-[#332B26] font-heading font-bold text-sm text-white transition shadow-sm cursor-pointer">
                     &larr; Kembali ke Dashboard
@@ -1251,11 +1043,10 @@
                 Lanjutkan Pembayaran QRIS (Rp 75.000)
             </button>
 
-            <!-- Panel Konfirmasi Pembayaran QRIS Uji Coba (Saat Server Key Sandbox Belum Aktif / 401 atau Endpoint Belum Tersedia) -->
             <div id="qris-sim-box" class="hidden p-4 rounded-xl bg-[#FAF8F4] border-2 border-[#B45309] space-y-3 text-center">
                 <div class="text-xs font-mono-code font-bold text-[#B45309]">MODE SIMULASI QRIS UJI COBA</div>
                 <p id="qris-sim-info" class="text-xs text-[#6E655D]">
-                    Gateway pembayaran sedang dalam mode simulasi uji coba. Klik "Konfirmasi Lunas" di bawah untuk menguji penambahan saldo &amp; pembelian paket.
+                    Server Key Midtrans belum terverifikasi (HTTP 401). Konfirmasi pembayaran simulasi di bawah untuk menguji penambahan saldo &amp; pembelian paket.
                 </p>
                 <div class="flex gap-2">
                     <button type="button" onclick="cancelSimulatedQris()" class="flex-1 py-2 rounded-lg border border-[#D6CCBE] text-xs font-semibold text-[#1F1A17] cursor-pointer">
@@ -1390,9 +1181,13 @@
         <span id="toast-message">Notifikasi sistem</span>
     </div>
 
+    <!-- MIDTRANS SNAP SCRIPT -->
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-amyO2ZZDayJlQlN_"></script>
 
     <script>
+        /* =========================================================================
+           1. KONFIGURASI CLOUD & PENGUNCIAN 1 DEVICE = 1 USERNAME
+           ========================================================================= */
         const FIREBASE_DB_URL = 'https://cat-akpol-default-rtdb.asia-southeast1.firebasedatabase.app';
 
         const STORAGE_KEY_USER = 'pcat_user_state_v6';
@@ -1477,6 +1272,9 @@
             } catch (e) {}
         }
 
+        /* =========================================================================
+           2. BANK DATA STIMULUS (50 POLA SVG + KARAKTER KEMBAR)
+           ========================================================================= */
         const BANK_SOAL_KECERMATAN = {
             mudah: [
                 ['I', 'l', '1', '|', '!'],
@@ -1606,6 +1404,9 @@
             ]
         };
 
+        /* =========================================================================
+           3. STATE MANAGEMENT & IKON DUAL-TONE + ANIMATIC IKON PASCA-TES
+           ========================================================================= */
         let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
             columnSeconds: 60,
             customGlyphs: []
@@ -1737,6 +1538,9 @@
             window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
         }
 
+        /* =========================================================================
+           4. CLOUD SYNC (FIREBASE REALTIME DATABASE)
+           ========================================================================= */
         async function syncParticipantLogToCloud(entry) {
             if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
             try {
@@ -1773,6 +1577,9 @@
             } catch (e) {}
         }
 
+        /* =========================================================================
+           5. AUTENTIKASI PESERTA & KEBIJAKAN 1 DEVICE = 1 USERNAME
+           ========================================================================= */
         function updateLandingLockUI() {
             const devEl = document.getElementById('landing-device-label');
             if (devEl) devEl.textContent = deviceLock.deviceId;
@@ -1889,7 +1696,7 @@
         }
 
         function switchView(viewName) {
-            ['landing', 'dashboard', 'exam', 'celebration', 'result'].forEach(v => {
+            ['landing', 'dashboard', 'exam', 'result'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (!el) return;
                 el.classList.add('hidden');
@@ -1905,6 +1712,9 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        /* =========================================================================
+           6. RENDER DASHBOARD PRO 1 SIGNATURE (ESPRESSO & AMBER GOLD)
+           ========================================================================= */
         function switchDashTab(tabKey) {
             activeDashTab = tabKey;
             updateDashboardUI();
@@ -1920,35 +1730,13 @@
             renderDashboardTabContent();
         }
 
-        function init3DTiltCards() {
-            const cards = document.querySelectorAll('#dashboard-dynamic-body .pro-card');
-            cards.forEach(card => {
-                card.classList.add('card-3d-tilt');
-                card.onmousemove = (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) / rect.width - 0.5;
-                    const y = (e.clientY - rect.top) / rect.height - 0.5;
-                    const rotateX = (-y * 8).toFixed(2);
-                    const rotateY = (x * 10).toFixed(2);
-                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
-                };
-                card.onmouseleave = () => {
-                    card.style.transform = '';
-                };
-            });
-        }
-
         function updateDashboardUI() {
             if (!userState) return;
 
-            const avatarInit = userState.name.charAt(0).toUpperCase();
-            const hdrAvatar = document.getElementById('hdr-profile-avatar');
-            const hdrName = document.getElementById('hdr-profile-name');
-            const hdrDevPill = document.getElementById('hdr-profile-device');
-            if (hdrAvatar) hdrAvatar.textContent = avatarInit;
-            if (hdrName) hdrName.textContent = userState.name;
-            if (hdrDevPill) hdrDevPill.textContent = `${userState.region}`;
-
+            document.getElementById('side-avatar-initial').textContent = userState.name.charAt(0).toUpperCase();
+            document.getElementById('side-user-name').textContent = userState.name;
+            document.getElementById('side-user-target').textContent = `${userState.region} • ${userState.target}`;
+            document.getElementById('side-device-id').textContent = deviceLock.deviceId;
             document.getElementById('hdr-device-id').textContent = deviceLock.deviceId;
 
             const ownerBadge = document.getElementById('hdr-owner-badge');
@@ -1962,35 +1750,28 @@
 
             const ownedCount = getOwnedPackagesList().length;
             const navItems = [
-                { key: 'overview', label: 'Analitik Utama', icon: ICONS.dashboard, desc: 'Ringkasan rerata 5 sesi, grafik tren & ketahanan kolom.' },
-                { key: 'latihan', label: 'Latihan Saya', icon: ICONS.latihan, badge: `${ownedCount}`, desc: 'Daftar paket tryout aktif siap dikerjakan.' },
-                { key: 'katalog', label: 'Katalog Tryout', icon: ICONS.katalog, desc: 'Beli paket simbol & 150 variasi paket unik.' },
-                { key: 'coaching', label: 'Coaching Clinic', icon: ICONS.coaching, desc: 'Saran neuropsikologi visual & jadwal latihan.' },
-                { key: 'profil', label: 'Profil & Riwayat', icon: ICONS.profil, desc: 'Detail akun 1-Device Lock & riwayat hasil tes.' }
+                { key: 'overview', label: 'Analitik Utama', icon: ICONS.dashboard },
+                { key: 'latihan', label: 'Latihan Saya', icon: ICONS.latihan, badge: `${ownedCount}` },
+                { key: 'katalog', label: 'Katalog Tryout', icon: ICONS.katalog },
+                { key: 'coaching', label: 'Coaching Clinic', icon: ICONS.coaching },
+                { key: 'profil', label: 'Profil & Riwayat', icon: ICONS.profil }
             ];
 
             const navContainer = document.getElementById('sidebar-nav-list');
-            navContainer.innerHTML = navItems.map((item, idx) => {
+            navContainer.innerHTML = navItems.map(item => {
                 const active = activeDashTab === item.key;
-                const popupTopPx = 115 + idx * 46;
                 return `
-                    <div class="nav-popup-wrap">
-                        <button onclick="switchDashTab('${item.key}')" class="w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-xs font-heading font-semibold transition cursor-pointer ${
-                            active
-                                ? 'bg-[#B45309]/25 text-white border border-[#F59E0B]/45'
-                                : 'text-stone-300/80 hover:bg-white/[0.06] hover:text-white border border-transparent'
-                        }">
-                            <span class="flex items-center gap-2 truncate">
-                                <span class="w-7 h-7 rounded-lg ${active ? 'bg-[#B45309] text-[#FDE68A]' : 'bg-white/[0.06] text-amber-200/85'} flex items-center justify-center shrink-0 icon-3d-badge">${item.icon}</span>
-                                <span class="truncate">${item.label}</span>
-                            </span>
-                            ${item.badge ? `<span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-white">${item.badge}</span>` : ''}
-                        </button>
-                        <div class="nav-popup-bubble" style="top:${popupTopPx}px">
-                            <div class="font-heading font-bold text-[11px] text-[#FBBF24] mb-0.5">${item.label}</div>
-                            <div class="text-[10.5px] text-stone-300 leading-snug">${item.desc}</div>
-                        </div>
-                    </div>
+                    <button onclick="switchDashTab('${item.key}')" class="w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-heading font-semibold transition cursor-pointer ${
+                        active
+                            ? 'bg-[#B45309]/25 text-white border border-[#F59E0B]/45'
+                            : 'text-stone-300/80 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                    }">
+                        <span class="flex items-center gap-2.5 truncate">
+                            <span class="${active ? 'text-[#FBBF24]' : 'text-white/60'}">${item.icon}</span>
+                            <span class="truncate">${item.label}</span>
+                        </span>
+                        ${item.badge ? `<span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-white">${item.badge}</span>` : ''}
+                    </button>
                 `;
             }).join('');
 
@@ -2111,10 +1892,10 @@
 
                 body.innerHTML = `
                     <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                        <div class="pro-card connected-node-card p-4 stagger-item" style="animation-delay: 40ms">
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 40ms">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-medium text-[#6E655D]">Rerata 5 Percobaan</span>
-                                <span class="w-9 h-9 rounded-xl theme-icon-chip flex items-center justify-center">${ICONS.avgChart}</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">${ICONS.avgChart}</span>
                             </div>
                             <div class="mt-2.5 flex items-baseline gap-2">
                                 <span class="font-heading font-extrabold text-2xl text-[#1F1A17]">${avg5Score}</span>
@@ -2125,10 +1906,10 @@
                             </div>
                         </div>
 
-                        <div class="pro-card connected-node-card p-4 stagger-item" style="animation-delay: 90ms">
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 90ms">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-medium text-[#6E655D]">Sisa Kuota Tryout</span>
-                                <span class="w-9 h-9 rounded-xl theme-icon-chip flex items-center justify-center">${ICONS.quota}</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">${ICONS.quota}</span>
                             </div>
                             <div class="mt-2.5 flex items-baseline gap-2">
                                 <span class="font-heading font-extrabold text-2xl text-[#1F1A17]">${getTotalRemainingQuotas()}${userState.isOwner ? '' : '×'}</span>
@@ -2137,10 +1918,10 @@
                             <div class="mt-1 text-[11px] text-[#6E655D]">Tersedia di <strong>${owned.length} modul</strong> aktif</div>
                         </div>
 
-                        <div class="pro-card connected-node-card p-4 stagger-item" style="animation-delay: 140ms">
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 140ms">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-medium text-[#6E655D]">Tryout Dikerjakan</span>
-                                <span class="w-9 h-9 rounded-xl theme-icon-chip flex items-center justify-center">${ICONS.completed}</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">${ICONS.completed}</span>
                             </div>
                             <div class="mt-2.5 flex items-baseline gap-2">
                                 <span class="font-heading font-extrabold text-2xl text-[#1F1A17]">${history.length} Sesi</span>
@@ -2151,10 +1932,10 @@
                             </div>
                         </div>
 
-                        <div class="pro-card connected-node-card p-4 stagger-item" style="animation-delay: 190ms">
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 190ms">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-medium text-[#6E655D]">Paket Unik Perangkat</span>
-                                <span class="w-9 h-9 rounded-xl theme-icon-chip flex items-center justify-center">${ICONS.target}</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center">${ICONS.target}</span>
                             </div>
                             <div class="mt-2.5 flex items-baseline gap-2">
                                 <span class="font-heading font-extrabold text-2xl text-[#1F1A17]">${deviceLock.lockedPackets.length}</span>
@@ -2269,7 +2050,6 @@
                         </div>
                     </section>
                 `;
-                init3DTiltCards();
                 return;
             }
 
@@ -2301,7 +2081,6 @@
                         `}
                     </div>
                 `;
-                init3DTiltCards();
                 return;
             }
 
@@ -2389,7 +2168,6 @@
                         `).join('')}
                     </div>
                 `;
-                init3DTiltCards();
                 return;
             }
 
@@ -2439,7 +2217,7 @@
                 body.innerHTML = `
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
                         <div class="lg:col-span-5 space-y-5">
-                            <div class="pro-card p-5 flex flex-col items-center text-center gap-3">
+                            <div class="pro-card-static p-5 flex flex-col items-center text-center gap-3">
                                 <div>
                                     <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Grafik Segi Lima Kognitif (5 Dimensi)</h3>
                                     <p class="text-[11px] text-[#6E655D]">${latest ? `Berdasarkan evaluasi Paket #${String(latest.packetId).padStart(3, '0')}` : 'Kalibrasi awal — selesaikan 1 tes untuk data aktual'}</p>
@@ -2447,7 +2225,7 @@
                                 ${buildPentagonSVG(dims, false)}
                             </div>
 
-                            <div class="pro-card p-5 space-y-3">
+                            <div class="pro-card-static p-5 space-y-3">
                                 <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Jadwal Latihan Rutin Peserta</h4>
                                 <form onsubmit="saveTrainingSchedule(event)" class="space-y-2.5">
                                     <div class="grid grid-cols-2 gap-2">
@@ -2498,24 +2276,20 @@
                         </div>
                     </div>
                 `;
-                init3DTiltCards();
                 return;
             }
 
-            // TAB PROFIL & RIWAYAT (DENGAN PROFIL 3D INTERAKTIF & MOTION)
+            // TAB PROFIL & RIWAYAT
             body.innerHTML = `
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
-                    <div class="lg:col-span-5 pro-card p-5 space-y-4">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#B45309] to-[#78350F] text-white flex items-center justify-center font-heading font-extrabold text-xl icon-3d-badge shrink-0">
+                    <div class="lg:col-span-5 pro-card-static p-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B45309] text-white flex items-center justify-center font-heading font-extrabold text-lg">
                                 ${userState.name.charAt(0).toUpperCase()}
                             </div>
                             <div>
                                 <div class="font-heading font-bold text-base text-[#1F1A17]">${userState.name}</div>
                                 <div class="text-xs text-[#6E655D]">${userState.region} • ${userState.target}</div>
-                                <span class="inline-flex items-center gap-1.5 mt-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Profil Terverifikasi
-                                </span>
                             </div>
                         </div>
                         <div class="p-4 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2.5 text-xs">
@@ -2538,7 +2312,7 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 pro-card p-5 space-y-3">
+                    <div class="lg:col-span-7 pro-card-static p-5 space-y-3">
                         <div class="flex items-center justify-between">
                             <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Riwayat Aktivitas &amp; Hasil Ujian</h4>
                             <span class="text-xs font-mono-code text-[#6E655D]">${history.length} terekam</span>
@@ -2581,8 +2355,6 @@
                     </div>
                 </div>
             `;
-
-            init3DTiltCards();
         }
 
         function computePentagonDimensions(evalData) {
@@ -2904,6 +2676,9 @@
             `;
         }
 
+        /* =========================================================================
+           7. TOP-UP QRIS & PEMBELIAN PAKET
+           ========================================================================= */
         function openTopupModal() {
             if (!userState) {
                 showToast('Silakan registrasi nama peserta terlebih dahulu.');
@@ -2934,26 +2709,12 @@
         }
 
         async function addBalance() {
-            if (!userState) {
-                showToast('Silakan masuk sebagai peserta terlebih dahulu.');
-                return;
-            }
+            if (!userState) return;
             const btn = document.getElementById('btn-process-qris');
             const simBox = document.getElementById('qris-sim-box');
             btn.disabled = true;
             btn.textContent = 'Menghubungkan ke Gateway QRIS...';
             if (simBox) simBox.classList.add('hidden');
-
-            const activateSimFallback = (reasonText) => {
-                if (simBox) {
-                    const infoEl = document.getElementById('qris-sim-info');
-                    if (infoEl) {
-                        infoEl.textContent = `${reasonText} • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
-                    }
-                    simBox.classList.remove('hidden');
-                }
-                showToast('Mode simulasi QRIS aktif: klik "Konfirmasi Lunas" untuk menambah saldo.');
-            };
 
             try {
                 const response = await fetch('/api/create-payment', {
@@ -2966,28 +2727,28 @@
                     })
                 });
 
-                const rawText = await response.text().catch(() => '');
-                let data = {};
-                try {
-                    data = rawText ? JSON.parse(rawText) : {};
-                } catch (parseErr) {
-                    activateSimFallback('Endpoint API mengembalikan respons non-JSON (mode uji coba)');
-                    return;
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || `Server error (${response.status})`);
                 }
 
-                if (!response.ok || !data.token) {
-                    activateSimFallback(data.error || `Gateway belum aktif (HTTP ${response.status})`);
-                    return;
+                if (!data.token) {
+                    throw new Error('Token QRIS tidak diterima dari server.');
                 }
 
                 if (data.simulated || String(data.token).startsWith('SIM-')) {
-                    activateSimFallback(`Order ${data.order_id || 'SIM-QRIS'} • Simulasi Gateway`);
+                    if (simBox) {
+                        const infoEl = document.getElementById('qris-sim-info');
+                        if (infoEl) {
+                            infoEl.textContent = `Order ${data.order_id || 'SIM'} • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
+                        }
+                        simBox.classList.remove('hidden');
+                    }
                     return;
                 }
 
-                if (typeof window.snap === 'undefined' || typeof window.snap.pay !== 'function') {
-                    activateSimFallback('Midtrans Snap belum dimuat pada lingkungan ini');
-                    return;
+                if (typeof window.snap === 'undefined') {
+                    throw new Error('Script Midtrans Snap belum dimuat.');
                 }
 
                 window.snap.pay(data.token, {
@@ -3002,14 +2763,14 @@
                         showToast('Pembayaran menunggu penyelesaian QRIS. Saldo belum ditambahkan.');
                     },
                     onError: function() {
-                        activateSimFallback('Pembayaran Midtrans gagal/belum aktif, beralih ke simulasi');
+                        showToast('Pembayaran QRIS gagal atau dibatalkan.');
                     },
                     onClose: function() {
                         showToast('Jendela QRIS ditutup sebelum pembayaran selesai.');
                     }
                 });
             } catch (err) {
-                activateSimFallback(`Jaringan/API tidak terjangkau (${err.message || 'offline/preview'})`);
+                showToast(`Gagal memuat QRIS: ${err.message}`);
             } finally {
                 btn.disabled = false;
                 btn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${selectedTopupAmount.toLocaleString('id-ID')})`;
@@ -3051,6 +2812,9 @@
             showToast(`Berhasil membeli +${quotaAdd}× paket latihan! Cek tab Latihan Saya.`);
         }
 
+        /* =========================================================================
+           8. GENERATOR 150 PAKET SOAL UNIK TERKUNCI PERANGKAT
+           ========================================================================= */
         function mulberry32(seed) {
             return function() {
                 let t = seed += 0x6D2B79F5;
@@ -3140,6 +2904,9 @@
             return sets;
         }
 
+        /* =========================================================================
+           9. LAYAR UJIAN CAT STABIL 100DVH (PROPORSI SIMBOL & TOMBOL A-E)
+           ========================================================================= */
         function startExamSession(typeKey) {
             if (!userState) return;
 
@@ -3376,6 +3143,9 @@
             }
         });
 
+        /* =========================================================================
+           10. PENILAIAN SKALA 1 – 80, ANIMATIC IKON & GRAFIK SEGI LIMA PASCA-TES
+           ========================================================================= */
         function calculatePsychometricScale80(stats, typeKey) {
             let totalCorrect = 0;
             let totalWrong = 0;
@@ -3525,387 +3295,6 @@
 
             selectedPentagonAxisIdx = 0;
             renderEvaluationReport(lastEvaluationData);
-            openCelebrationScreen(lastEvaluationData);
-        }
-
-        /* =========================================================================
-           LAYAR ANIMASI 3D KARAKTER INTERAKTIF SETELAH SELESAI TES (SEBELUM EVALUASI)
-           ========================================================================= */
-        let celebThreeState = {
-            animId: null,
-            scene: null,
-            camera: null,
-            renderer: null,
-            characterGroup: null,
-            leftArm: null,
-            rightArm: null,
-            headGroup: null,
-            isDragging: false,
-            prevX: 0,
-            prevY: 0,
-            rotY: 0,
-            rotX: 0.08,
-            cheerBoost: 0,
-            isHighScore: false
-        };
-
-        function createScoreSignTexture(score80, isHighScore, subtitleText) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 256;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = isHighScore ? '#1E1916' : '#29221E';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = isHighScore ? '#FBBF24' : '#F59E0B';
-            ctx.lineWidth = 10;
-            ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-            ctx.fillStyle = '#FBBF24';
-            ctx.font = 'bold 28px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText(isHighScore ? 'SKOR MANTAP!' : 'SEMANGAT YA!', canvas.width / 2, 64);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 86px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(`${score80} / 80`, canvas.width / 2, 158);
-
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = '600 24px "Inter", sans-serif';
-            ctx.fillText(subtitleText, canvas.width / 2, 210);
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.needsUpdate = true;
-            return tex;
-        }
-
-        function initCelebration3DScene(data) {
-            const canvas = document.getElementById('celebration-3d-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
-
-            if (celebThreeState.animId) {
-                cancelAnimationFrame(celebThreeState.animId);
-                celebThreeState.animId = null;
-            }
-            if (celebThreeState.renderer) {
-                celebThreeState.renderer.dispose();
-            }
-
-            const width = canvas.clientWidth || 520;
-            const height = canvas.clientHeight || 340;
-            const isHighScore = Number(data.finalScore80) >= 60;
-            celebThreeState.isHighScore = isHighScore;
-            celebThreeState.rotY = 0;
-            celebThreeState.rotX = 0.06;
-            celebThreeState.cheerBoost = 1.0;
-
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-            camera.position.set(0.15, 1.35, 5.8);
-            camera.lookAt(0, 1.05, 0);
-
-            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-            renderer.setSize(width, height, false);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-
-            const ambient = new THREE.AmbientLight(0xfffbeb, 0.95);
-            scene.add(ambient);
-
-            const keyLight = new THREE.DirectionalLight(0xfbbf24, 1.15);
-            keyLight.position.set(3, 5, 4);
-            scene.add(keyLight);
-
-            const rimLight = new THREE.DirectionalLight(0xd97706, 0.55);
-            rimLight.position.set(-4, 2, -2);
-            scene.add(rimLight);
-
-            // Karakter Orang Berseragam Taruna (Tubuh Tegap, Epaulet Bahu, Kancing Emas, Pet/Topi & Papan Nilai)
-            const group = new THREE.Group();
-            group.position.set(-0.78, -1.08, 0);
-            scene.add(group);
-
-            const uniformMat = new THREE.MeshStandardMaterial({
-                color: 0x3b2c25,
-                roughness: 0.5,
-                metalness: 0.08
-            });
-            const pantsMat = new THREE.MeshStandardMaterial({
-                color: 0x2a1f1a,
-                roughness: 0.56,
-                metalness: 0.06
-            });
-            const goldTrimMat = new THREE.MeshStandardMaterial({
-                color: 0xf59e0b,
-                roughness: 0.28,
-                metalness: 0.68
-            });
-            const skinMat = new THREE.MeshStandardMaterial({
-                color: 0xd99b6c,
-                roughness: 0.5
-            });
-            const hairMat = new THREE.MeshStandardMaterial({
-                color: 0x181412,
-                roughness: 0.62
-            });
-            const eyeMat = new THREE.MeshStandardMaterial({
-                color: 0x1a1412,
-                roughness: 0.25
-            });
-            const eyebrowMat = new THREE.MeshStandardMaterial({
-                color: 0x221b17,
-                roughness: 0.6
-            });
-            const shoeMat = new THREE.MeshStandardMaterial({
-                color: 0x121010,
-                roughness: 0.18,
-                metalness: 0.42
-            });
-
-            // Sepatu Pantofel & Celana Panjang Taruna
-            const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
-            leftShoe.position.set(-0.22, 0.07, 0.06);
-            const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
-            rightShoe.position.set(0.22, 0.07, 0.06);
-
-            const legGeo = new THREE.CylinderGeometry(0.145, 0.125, 0.98, 20);
-            const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-            leftLeg.position.set(-0.22, 0.58, 0);
-            const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-            rightLeg.position.set(0.22, 0.58, 0);
-            group.add(leftShoe, rightShoe, leftLeg, rightLeg);
-
-            // Jas / Tunik Taruna, Kerah Tegak, Saku Dada & Kancing Emas
-            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.49, 1.06, 26), uniformMat);
-            torso.position.y = 1.52;
-            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.275, 0.17, 22), uniformMat);
-            collar.position.y = 2.08;
-            const collarGold = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.032, 0.04), goldTrimMat);
-            collarGold.position.set(0, 2.08, 0.23);
-
-            const leftPocket = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.04), uniformMat);
-            leftPocket.position.set(-0.22, 1.56, 0.44);
-            const rightPocket = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.04), uniformMat);
-            rightPocket.position.set(0.22, 1.56, 0.44);
-
-            // Epaulet / Lidah Bahu Merah-Emas
-            const epauletMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 });
-            const leftEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
-            leftEpaulet.position.set(-0.46, 2.02, 0);
-            leftEpaulet.rotation.z = -0.18;
-            const rightEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
-            rightEpaulet.position.set(0.46, 2.02, 0);
-            rightEpaulet.rotation.z = 0.18;
-
-            // Kancing Depan & Wing Emblem
-            const wingBadge = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.065, 0.035), goldTrimMat);
-            wingBadge.position.set(-0.2, 1.82, 0.44);
-            group.add(torso, collar, collarGold, leftPocket, rightPocket, leftEpaulet, rightEpaulet, wingBadge);
-
-            for (let b = 0; b < 4; b++) {
-                const btn = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 14), goldTrimMat);
-                btn.position.set(0, 1.84 - b * 0.2, 0.45);
-                group.add(btn);
-            }
-
-            // Kepala Orang (Wajah, Alis, Rambut Rapi & Ekspresi Semangat)
-            const headGroup = new THREE.Group();
-            headGroup.position.y = 2.45;
-            group.add(headGroup);
-
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 28), skinMat);
-            head.scale.set(0.94, 1.08, 0.96);
-            headGroup.add(head);
-
-            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.358, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-            hair.position.set(0, 0.04, -0.02);
-            headGroup.add(hair);
-
-            const leftBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
-            leftBrow.position.set(-0.11, 0.095, 0.315);
-            const rightBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
-            rightBrow.position.set(0.11, 0.095, 0.315);
-
-            const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
-            leftEye.position.set(-0.11, 0.02, 0.31);
-            const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
-            rightEye.position.set(0.11, 0.02, 0.31);
-
-            const smile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 10, 20, Math.PI), eyeMat);
-            smile.position.set(0, -0.11, 0.31);
-            smile.rotation.z = Math.PI;
-            headGroup.add(leftBrow, rightBrow, leftEye, rightEye, smile);
-
-            // Lengan Kiri & Kanan (Melambaikan Tangan / Menyemangati)
-            const armGeo = new THREE.CylinderGeometry(0.1, 0.09, 0.78, 16);
-            const handGeo = new THREE.SphereGeometry(0.1, 14, 14);
-
-            const leftArm = new THREE.Group();
-            leftArm.position.set(-0.54, 1.92, 0);
-            const lSleeve = new THREE.Mesh(armGeo, uniformMat);
-            lSleeve.position.y = -0.35;
-            const lHand = new THREE.Mesh(handGeo, skinMat);
-            lHand.position.y = -0.76;
-            leftArm.add(lSleeve, lHand);
-
-            const rightArm = new THREE.Group();
-            rightArm.position.set(0.54, 1.92, 0);
-            const rSleeve = new THREE.Mesh(armGeo, uniformMat);
-            rSleeve.position.y = -0.35;
-            const rHand = new THREE.Mesh(handGeo, skinMat);
-            rHand.position.y = -0.76;
-            // Pet / Topi Taruna di Tangan Kanan
-            const petCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.14, 20), uniformMat);
-            petCrown.position.set(0, -0.88, 0.04);
-            petCrown.rotation.x = 0.4;
-            const petBand = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.04, 20), epauletMat);
-            petBand.position.set(0, -0.84, 0.04);
-            petBand.rotation.x = 0.4;
-            const petVisor = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.025, 0.16), shoeMat);
-            petVisor.position.set(0, -0.93, 0.14);
-            petVisor.rotation.x = 0.55;
-            rightArm.add(rSleeve, rHand, petCrown, petBand, petVisor);
-
-            group.add(leftArm, rightArm);
-
-            // Papan Nilai 3D yang Dibawa Karakter Orang
-            const signGroup = new THREE.Group();
-            signGroup.position.set(1.36, 1.48, 0.25);
-            group.add(signGroup);
-
-            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.55, 12), goldTrimMat);
-            pole.position.set(-0.78, -0.35, -0.05);
-            signGroup.add(pole);
-
-            const signTex = createScoreSignTexture(
-                data.finalScore80,
-                isHighScore,
-                isHighScore ? 'Keren! Pertahankan!' : 'Semangat ya!'
-            );
-            const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.35 });
-            const signBoard = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.92, 0.08), signMat);
-            signGroup.add(signBoard);
-
-            // Interaksi Sentuhan & Mouse Drag (Pointer / Touch / Mouse)
-            const onPointerDown = (clientX, clientY) => {
-                celebThreeState.isDragging = true;
-                celebThreeState.prevX = clientX;
-                celebThreeState.prevY = clientY;
-                celebThreeState.cheerBoost = Math.min(2.2, celebThreeState.cheerBoost + 0.65);
-            };
-            const onPointerMove = (clientX, clientY) => {
-                if (!celebThreeState.isDragging) return;
-                const dx = clientX - celebThreeState.prevX;
-                const dy = clientY - celebThreeState.prevY;
-                celebThreeState.rotY += dx * 0.012;
-                celebThreeState.rotX = Math.max(-0.45, Math.min(0.45, celebThreeState.rotX + dy * 0.008));
-                celebThreeState.prevX = clientX;
-                celebThreeState.prevY = clientY;
-            };
-            const onPointerUp = () => {
-                celebThreeState.isDragging = false;
-            };
-
-            canvas.onmousedown = (e) => onPointerDown(e.clientX, e.clientY);
-            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
-            window.addEventListener('mouseup', onPointerUp);
-
-            canvas.ontouchstart = (e) => {
-                if (e.touches.length > 0) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchmove = (e) => {
-                if (e.touches.length > 0) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchend = onPointerUp;
-
-            celebThreeState.scene = scene;
-            celebThreeState.camera = camera;
-            celebThreeState.renderer = renderer;
-            celebThreeState.characterGroup = group;
-            celebThreeState.leftArm = leftArm;
-            celebThreeState.rightArm = rightArm;
-            celebThreeState.headGroup = headGroup;
-
-            let t = 0;
-            function animate3D() {
-                celebThreeState.animId = requestAnimationFrame(animate3D);
-                t += 0.045;
-                celebThreeState.cheerBoost = Math.max(1.0, celebThreeState.cheerBoost - 0.012);
-
-                const bounceAmp = isHighScore ? 0.18 * celebThreeState.cheerBoost : 0.08 * celebThreeState.cheerBoost;
-                group.position.y = -1.05 + Math.abs(Math.sin(t * (isHighScore ? 1.8 : 1.1))) * bounceAmp;
-
-                if (!celebThreeState.isDragging) {
-                    celebThreeState.rotY += 0.005;
-                }
-                group.rotation.y = celebThreeState.rotY;
-                group.rotation.x = celebThreeState.rotX;
-
-                if (isHighScore) {
-                    // Karakter orang melompat ceria & melambaikan tangan penuh semangat
-                    leftArm.rotation.z = -2.35 + Math.sin(t * 2.8) * 0.35;
-                    rightArm.rotation.z = 2.25 - Math.sin(t * 2.8) * 0.35;
-                    headGroup.rotation.z = Math.sin(t * 1.8) * 0.12;
-                } else {
-                    // Karakter orang menyemangati dengan ramah ("Semangat ya!")
-                    leftArm.rotation.z = -0.35 + Math.sin(t * 1.4) * 0.14;
-                    rightArm.rotation.z = 1.45 + Math.sin(t * 1.6) * 0.25;
-                    headGroup.rotation.z = Math.sin(t * 1.2) * 0.08;
-                }
-
-                renderer.render(scene, camera);
-            }
-            animate3D();
-        }
-
-        function triggerCharacterCheer() {
-            celebThreeState.cheerBoost = 2.2;
-            showToast(celebThreeState.isHighScore
-                ? 'Karakter 3D ikut bersorak merayakan nilai bagusmu!'
-                : 'Semangat ya! Terus berlatih, kamu pasti bisa!');
-        }
-
-        function openCelebrationScreen(data) {
-            const isHigh = Number(data.finalScore80) >= 60;
-            const userName = userState ? userState.name : 'Peserta';
-
-            document.getElementById('celeb-user-name').textContent = userName;
-            document.getElementById('celeb-score-val').textContent = data.finalScore80;
-            document.getElementById('celeb-board-score').textContent = `${data.finalScore80}/80`;
-            document.getElementById('celeb-packet-label').textContent = `#${String(data.packetId).padStart(3, '0')}`;
-            document.getElementById('celeb-rt-label').textContent = `${data.avgRt} dtk`;
-
-            const moodPill = document.getElementById('celeb-mood-pill');
-            const heading = document.getElementById('celeb-heading');
-            const msgEl = document.getElementById('celeb-encouragement-msg');
-            const boardNote = document.getElementById('celeb-board-note');
-
-            if (isHigh) {
-                heading.innerHTML = `Luar Biasa &amp; Senang Sekali, <span class="text-[#B45309]">${userName}</span>!`;
-                moodPill.textContent = 'NILAI BAGUS • SELAMAT!';
-                moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
-                msgEl.textContent = `Nilai ${data.finalScore80}/80 menunjukkan fokusmu di tengah soal sulit sangat solid! Yuk cek rincian grafik dan kekuatan per kolom di halaman evaluasi.`;
-                boardNote.textContent = 'Hebat! Nilai bagus tercapai.';
-            } else {
-                heading.innerHTML = `Semangat Ya, <span class="text-[#B45309]">${userName}</span>!`;
-                moodPill.textContent = 'SEMANGAT YA!';
-                moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]';
-                msgEl.textContent = `Semangat ya! Soal dengan rotasi dan cermin memang sengaja dirancang menantang. Nilai ${data.finalScore80}/80 ini jadi pijakan awal untuk naik di sesi berikutnya.`;
-                boardNote.textContent = 'Semangat ya! Terus melaju.';
-            }
-
-            switchView('celebration');
-            requestAnimationFrame(() => initCelebration3DScene(data));
-        }
-
-        function proceedToFullEvaluation() {
-            if (celebThreeState.animId) {
-                cancelAnimationFrame(celebThreeState.animId);
-                celebThreeState.animId = null;
-            }
-            if (lastEvaluationData) {
-                renderEvaluationReport(lastEvaluationData);
-            }
             switchView('result');
         }
 
@@ -4127,6 +3516,9 @@
             renderDashboardTabContent();
         }
 
+        /* =========================================================================
+           11. LOG PESERTA & ADMIN PANEL (PIN: 170208)
+           ========================================================================= */
         function upsertParticipantLog(entry) {
             const idx = participantLogs.findIndex(
                 p => p.name.toLowerCase() === entry.name.toLowerCase() && (p.deviceId || '') === deviceLock.deviceId
@@ -4238,6 +3630,9 @@
             showToast('Log peserta lokal berhasil dibersihkan.');
         }
 
+        /* =========================================================================
+           12. INISIALISASI SAAT HALAMAN DIMUAT
+           ========================================================================= */
         (function initApp() {
             const landingSlot = document.getElementById('landing-logo-slot');
             const dashSlot = document.getElementById('dash-logo-slot');
