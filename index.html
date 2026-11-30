@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Three.js for Interactive 3D Character Appreciation Screen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {
             --espresso-sidebar: #1E1916;
@@ -47,18 +49,21 @@
             background-size: 20px 20px;
         }
 
-        /* Kartu & Permukaan Profesional */
+        /* Kartu & Permukaan Profesional dengan 3D Tilt & Motion */
         .pro-card {
             background-color: var(--card-white);
             border: 1px solid var(--border-warm);
             border-radius: 18px;
             box-shadow: 0 2px 12px rgba(30, 25, 22, 0.035);
+            transform-style: preserve-3d;
+            will-change: transform, box-shadow;
             transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
         }
 
         .pro-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 28px -10px rgba(30, 25, 22, 0.11), 0 4px 10px -4px rgba(30, 25, 22, 0.05);
+            box-shadow: 0 18px 32px -12px rgba(30, 25, 22, 0.16), 0 6px 14px -6px rgba(180, 83, 9, 0.14);
+            border-color: rgba(180, 83, 9, 0.42);
         }
 
         .pro-card-static {
@@ -66,6 +71,52 @@
             border: 1px solid var(--border-warm);
             border-radius: 18px;
             box-shadow: 0 2px 12px rgba(30, 25, 22, 0.035);
+        }
+
+        /* Motion Ikon 3D & Data Dashboard (Tetap Aktif Walau Nilai 0) */
+        @keyframes iconFloat3D {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-2.5px) rotateZ(3deg); }
+        }
+
+        .icon-3d-badge {
+            transform-style: preserve-3d;
+            box-shadow: 0 6px 12px -4px rgba(30, 25, 22, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.78);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            animation: iconFloat3D 3.2s ease-in-out infinite;
+        }
+
+        .pro-card:hover .icon-3d-badge,
+        .profile-3d-pill:hover .icon-3d-badge {
+            transform: translateZ(10px) rotateY(14deg) scale(1.08);
+            box-shadow: 0 10px 18px -5px rgba(180, 83, 9, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes dataBreathe {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-1.5px) scale(1.025); }
+        }
+
+        .kpi-data-motion {
+            display: inline-block;
+            animation: dataBreathe 3.4s ease-in-out infinite;
+        }
+
+        @keyframes profileAuraPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.26); }
+            50% { box-shadow: 0 0 0 5px rgba(180, 83, 9, 0); }
+        }
+
+        .profile-3d-pill {
+            transform-style: preserve-3d;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+            animation: profileAuraPulse 3.2s ease-in-out infinite;
+        }
+
+        .profile-3d-pill:hover {
+            transform: translateY(-2px) scale(1.015);
+            border-color: #B45309;
+            box-shadow: 0 12px 22px -8px rgba(30, 25, 22, 0.18);
         }
 
         /* Tombol Utama Espresso & Amber Gold dengan Shimmer Motion */
@@ -329,6 +380,19 @@
             animation: pulse-urgent 0.8s infinite;
         }
 
+        /* Canvas 3D Karakter Interaktif Pasca-Tes (Sebelum Evaluasi) */
+        #celebration-3d-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        #celebration-3d-canvas:active {
+            cursor: grabbing;
+        }
+
         /* ===================================================================== */
         /* SIGNATURE MOTION LOGO "PRECISION" (DUA WARNA: WHITE + AMBER GOLD)     */
         /* ===================================================================== */
@@ -421,7 +485,6 @@
     <!-- VIEW 1: LANDING & REGISTRASI PESERTA (1 DEVICE = 1 USERNAME LOCK)     -->
     <!-- ===================================================================== -->
     <section id="view-landing" class="block min-h-screen flex flex-col justify-between">
-        <!-- Header Espresso Gelap -->
         <header class="bg-[#1E1916] text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
                 <div id="landing-logo-slot"></div>
@@ -439,7 +502,6 @@
             </div>
         </header>
 
-        <!-- Hero & Form Registrasi -->
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 flex items-center">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
                 <div class="lg:col-span-7 space-y-6 fade-in">
@@ -458,21 +520,21 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
                         <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-2.5 icon-3d-badge">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                             </div>
                             <h3 class="font-heading font-bold text-sm text-[#1F1A17]">1 Device = 1 Akun</h3>
-                            <p class="text-xs text-[#6E655D] mt-1">Setiap perangkat terkunci 1 identitas peserta &amp; 150 paket unik.</p>
+                            <p class="text-xs text-[#6E655D] mt-1">Terkunci username, daerah &amp; instansi serta 150 paket unik.</p>
                         </div>
                         <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center mb-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center mb-2.5 icon-3d-badge">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/></svg>
                             </div>
                             <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Rerata 5 Percobaan</h3>
                             <p class="text-xs text-[#6E655D] mt-1">Grafik tren skor, akurasi, dan kurva ketahanan kolom 1–10.</p>
                         </div>
                         <div class="pro-card p-4">
-                            <div class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center mb-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center mb-2.5 icon-3d-badge">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
                             </div>
                             <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Coaching Sains</h3>
@@ -481,7 +543,6 @@
                     </div>
                 </div>
 
-                <!-- Card Registrasi -->
                 <div class="lg:col-span-5 fade-in">
                     <div class="pro-card-static p-6 sm:p-8 shadow-xl shadow-[#1E1916]/5">
                         <div class="flex items-center justify-between border-b border-[#EAE4DA] pb-4 mb-5">
@@ -494,7 +555,7 @@
 
                         <div id="device-bound-notice" class="hidden mb-4 p-3.5 rounded-xl bg-[#FEF3C7]/70 border border-[#FDE68A] text-xs text-[#92400E] space-y-1">
                             <div class="font-heading font-bold flex items-center gap-1.5">
-                                <span>🔒 Perangkat Terkunci pada 1 Username</span>
+                                <span>🔒 Perangkat Terkunci pada 1 Identitas</span>
                             </div>
                             <p id="device-bound-text" class="leading-relaxed">
                                 Perangkat ini telah terdaftar atas nama peserta tertentu.
@@ -585,7 +646,7 @@
                             </div>
 
                             <p class="text-[11px] text-center text-[#6E655D] pt-1">
-                                Kebijakan anti-spam: 1 perangkat hanya dapat menggunakan 1 username untuk menjaga keadilan kuota demo.
+                                Kebijakan anti-spam: 1 perangkat terkunci pada 1 username, daerah &amp; instansi agar saldo &amp; kuota tidak terpecah.
                             </p>
                         </form>
                     </div>
@@ -602,13 +663,11 @@
     <!-- VIEW 2: PRO 1 SIGNATURE DASHBOARD (ESPRESSO & AMBER GOLD)             -->
     <!-- ===================================================================== -->
     <section id="view-dashboard" class="hidden min-h-screen flex flex-col lg:flex-row">
-        <!-- SIDEBAR ARSITEKTURAL ESPRESSO GELAP -->
         <aside class="w-full lg:w-[274px] shrink-0 bg-[#1E1916] text-white flex flex-col justify-between p-4 lg:p-5 border-b lg:border-b-0 lg:border-r border-white/10">
             <div class="space-y-5">
                 <div class="flex items-center justify-between lg:block">
                     <div>
                         <div id="dash-logo-slot"></div>
-                        <div class="text-[9.5px] font-mono-code tracking-[0.14em] text-amber-200/50 mt-0.5 hidden lg:block">EXECUTIVE SELECTION SUITE</div>
                     </div>
                     <button onclick="logoutParticipant()" class="lg:hidden text-xs px-3 py-1.5 rounded-lg bg-white/10 text-stone-300 hover:text-white">
                         Keluar
@@ -619,26 +678,15 @@
             </div>
 
             <div class="hidden lg:block space-y-3 pt-5 border-t border-white/10">
-                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <div id="side-avatar-initial" class="w-9 h-9 rounded-xl bg-[#B45309] text-white flex items-center justify-center font-heading font-extrabold text-sm shrink-0">
-                                P
-                            </div>
-                            <div class="min-w-0">
-                                <div id="side-user-name" class="font-heading font-bold text-xs text-white truncate">Peserta</div>
-                                <div id="side-user-target" class="text-[10px] text-stone-400 truncate">POLRI / KEDINASAN</div>
-                            </div>
-                        </div>
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-                    </div>
-                    <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono-code text-stone-300">
+                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2">
+                    <div class="flex items-center justify-between text-[10.5px] font-mono-code text-stone-300">
                         <span class="flex items-center gap-1 text-emerald-400">
-                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                            <svg class="w-3.5 h-3.5 icon-3d-badge" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                             1-Device Lock
                         </span>
                         <span id="side-device-id">DEV-LOCK</span>
                     </div>
+                    <div class="text-[10px] text-stone-400 truncate" id="side-lock-summary">Terkunci 1 Identitas</div>
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -653,10 +701,9 @@
             </div>
         </aside>
 
-        <!-- AREA KONTEN UTAMA WORKSPACE -->
         <div class="flex-1 p-4 sm:p-6 lg:p-7 space-y-5 min-w-0">
-            <header class="pro-card-static px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
+            <header class="pro-card-static px-5 py-4 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span class="text-[10.5px] font-mono-code font-semibold uppercase tracking-wider text-[#6E655D]">
@@ -665,7 +712,7 @@
                         <span id="hdr-supabase-badge" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-mono-code font-bold">SUPABASE SYNC</span>
                         <span id="hdr-owner-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-900 border border-amber-400 text-[10px] font-bold">CREATOR VIP</span>
                     </div>
-                    <h1 id="workspace-page-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#1F1A17] mt-0.5">
+                    <h1 id="workspace-page-title" class="font-heading font-extrabold text-lg sm:text-xl text-[#1F1A17] mt-0.5 truncate">
                         Ringkasan Performa &amp; Telemetri CAT
                     </h1>
                     <p id="workspace-page-sub" class="text-xs text-[#6E655D]">
@@ -673,7 +720,25 @@
                     </p>
                 </div>
 
-                <div class="flex items-center gap-2.5 shrink-0">
+                <!-- PROFIL PERSON 3D DI POJOK KANAN ATAS + SALDO & TOP-UP -->
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button type="button" onclick="switchDashTab('profil')" class="profile-3d-pill px-3 py-2 rounded-2xl bg-[#FAF8F4] border border-[#D6CCBE] flex items-center gap-2.5 text-left cursor-pointer" title="Buka Profil 3D & Riwayat Peserta">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F59E0B] via-[#B45309] to-[#78350F] text-white flex items-center justify-center shrink-0 icon-3d-badge">
+                            <!-- 3D Person Icon -->
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="7.5" r="3.8" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <path d="M4.8 19.5c1.3-3.2 4-4.8 7.2-4.8s5.9 1.6 7.2 4.8" fill="#FDE68A" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="leading-tight pr-1">
+                            <div id="hdr-profile-name" class="font-heading font-bold text-xs text-[#1F1A17] max-w-[120px] truncate">Peserta</div>
+                            <div id="hdr-profile-region" class="text-[10px] font-mono-code text-[#B45309] font-semibold flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                <span id="hdr-profile-sub" class="truncate max-w-[110px]">1-Device</span>
+                            </div>
+                        </div>
+                    </button>
+
                     <div class="px-3.5 py-2 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-right">
                         <div class="text-[10px] text-[#6E655D]">Saldo Aktif</div>
                         <div id="hdr-user-balance" class="font-mono-code font-bold text-xs sm:text-sm text-[#1F1A17]">Rp 0</div>
@@ -761,11 +826,86 @@
     </section>
 
     <!-- ===================================================================== -->
+    <!-- VIEW 3.5: LAYAR KARAKTER 3D INTERAKTIF PASCA-TES (SEBELUM EVALUASI)  -->
+    <!-- ===================================================================== -->
+    <section id="view-celebration" class="hidden min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 flex items-center">
+        <div class="max-w-5xl w-full mx-auto pro-card-static p-5 sm:p-8 border-t-4 border-[#B45309] space-y-6 fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4DA] pb-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-mono-code text-[11px] font-bold">
+                        SESI SELESAI • KALIBRASI APRESIASI KARAKTER 3D
+                    </span>
+                    <h2 id="celeb-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#1F1A17] mt-1.5">
+                        Semangat ya, <span id="celeb-user-name" class="text-[#B45309]">Peserta</span>!
+                    </h2>
+                    <p id="celeb-subtext" class="text-xs sm:text-sm text-[#6E655D] mt-0.5">
+                        Usap atau seret karakter 3D di bawah untuk memutar sudut pandangnya!
+                    </p>
+                </div>
+
+                <div class="px-5 py-3.5 rounded-2xl bg-[#FAF8F4] border-2 border-[#B45309]/40 text-center min-w-[165px]">
+                    <span class="block text-[10px] font-mono-code uppercase tracking-wider text-[#6E655D]">Nilai Dibawa Karakter</span>
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-[#B45309] mt-0.5">
+                        <span id="celeb-score-val">0</span><span class="text-sm font-mono-code text-[#6E655D]"> / 80</span>
+                    </div>
+                    <span id="celeb-mood-pill" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]">
+                        SEMANGAT YA!
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-[#D6CCBE] bg-gradient-to-b from-[#FAF8F4] to-[#EFE7DC] h-[310px] sm:h-[360px]">
+                    <canvas id="celebration-3d-canvas"></canvas>
+
+                    <div class="pointer-events-none absolute top-3.5 left-3.5 px-3 py-2 rounded-xl bg-[#1E1916]/90 text-white border border-[#F59E0B]/40 shadow-md">
+                        <div class="text-[9.5px] font-mono-code uppercase text-amber-300">Papan Nilai Sesi</div>
+                        <div class="font-heading font-extrabold text-base text-white">Skor: <span id="celeb-board-score">0/80</span></div>
+                        <div id="celeb-board-note" class="text-[10px] text-stone-300">Semangat ya! Terus berproses.</div>
+                    </div>
+
+                    <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/85 backdrop-blur border border-[#D6CCBE] text-[10.5px] font-medium text-[#6E655D] whitespace-nowrap">
+                        Seret / Sentuh 3D untuk memutar • Ketuk karakter untuk reaksi
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="p-4 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2">
+                        <div class="text-xs font-mono-code font-bold text-[#B45309] uppercase">Pesan Pendamping Sesi</div>
+                        <p id="celeb-encouragement-msg" class="text-sm text-[#1F1A17] font-medium leading-relaxed">
+                            Semangat ya! Setiap soal yang sulit melatih ketahanan fokusmu. Terus berproses, kamu pasti bisa!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
+                            <span class="text-[#6E655D] block text-[10.5px]">Paket Dikerjakan</span>
+                            <strong id="celeb-packet-label" class="font-mono-code text-sm text-[#1F1A17]">#001</strong>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
+                            <span class="text-[#6E655D] block text-[10.5px]">Kecepatan Respon</span>
+                            <strong id="celeb-rt-label" class="font-mono-code text-sm text-[#0F766E]">0.00 dtk</strong>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2.5">
+                        <button type="button" onclick="triggerCharacterCheer()" class="flex-1 py-2.5 px-4 rounded-xl border border-[#D6CCBE] bg-white hover:bg-[#FAF8F4] text-xs font-heading font-bold text-[#1F1A17] transition cursor-pointer">
+                            Sapa Karakter 3D
+                        </button>
+                        <button type="button" onclick="proceedToFullEvaluation()" class="flex-1 btn-amber py-3 px-5 rounded-xl text-xs sm:text-sm font-heading font-bold shadow-md cursor-pointer">
+                            Lihat Evaluasi Lengkap &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
     <!-- VIEW 4: LAPORAN EVALUASI PASCA-TES (ANIMATIC ICONS + GRAFIK SEGI LIMA) -->
     <!-- ===================================================================== -->
     <section id="view-result" class="hidden min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto space-y-6 fade-in">
-            <!-- Bar Navigasi Atas Pasca-Tes -->
             <div class="pro-card-static px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <button onclick="backToDashboard()" class="px-4 py-2 rounded-xl bg-[#1E1916] hover:bg-[#332B26] text-white font-heading font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
                     <span>&larr; Kembali ke Dashboard</span>
@@ -776,7 +916,6 @@
                 </div>
             </div>
 
-            <!-- Kartu Utama Nilai Skala 1 - 80 dengan Animatic Emblem -->
             <div class="pro-card-static p-6 sm:p-8 border-t-4 border-[#B45309]">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div class="flex items-start gap-4">
@@ -808,12 +947,11 @@
                     </div>
                 </div>
 
-                <!-- 4 Pilar Ringkasan dengan Animatic Icons -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-[#EAE4DA]">
                     <div class="pro-card p-4 bg-[#FAF8F4] stagger-item" style="animation-delay: 50ms">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D] font-semibold">Waktu Respon Tiap Soal</span>
-                            <span id="res-icon-chrono" class="w-9 h-9 rounded-xl bg-white border border-[#EAE4DA] text-[#1F1A17] flex items-center justify-center shrink-0 eval-icon-pop"></span>
+                            <span id="res-icon-chrono" class="w-9 h-9 rounded-xl bg-white border border-[#EAE4DA] text-[#1F1A17] flex items-center justify-center shrink-0 eval-icon-pop icon-3d-badge"></span>
                         </div>
                         <div id="res-avg-rt" class="font-heading text-2xl font-extrabold text-[#1F1A17] mt-1.5">1.35 dtk</div>
                         <p id="res-rt-range" class="text-[11px] text-[#6E655D] mt-1">Tercepat: 0.65s • Terlambat: 2.90s</p>
@@ -822,7 +960,7 @@
                     <div class="pro-card p-4 bg-[#FAF8F4] border-l-4 border-l-emerald-600 stagger-item" style="animation-delay: 110ms">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-mono-code uppercase text-emerald-700 font-bold">Kolom Paling Menonjol</span>
-                            <span id="res-icon-peak" class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 eval-icon-pop"></span>
+                            <span id="res-icon-peak" class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0 eval-icon-pop icon-3d-badge"></span>
                         </div>
                         <div id="res-best-col" class="font-heading text-2xl font-extrabold text-[#1F1A17] mt-1.5">Kolom 2</div>
                         <p id="res-best-col-detail" class="text-[11px] text-[#6E655D] mt-1">44 Benar • 0 Salah • 1.18 dtk/soal</p>
@@ -831,7 +969,7 @@
                     <div class="pro-card p-4 bg-[#FAF8F4] border-l-4 border-l-[#B45309] stagger-item" style="animation-delay: 170ms">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-mono-code uppercase text-[#B45309] font-bold">Kolom Titik Drop</span>
-                            <span id="res-icon-drop" class="w-9 h-9 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] flex items-center justify-center shrink-0 eval-icon-pop"></span>
+                            <span id="res-icon-drop" class="w-9 h-9 rounded-xl bg-[#FEF3C7] border border-[#FDE68A] text-[#B45309] flex items-center justify-center shrink-0 eval-icon-pop icon-3d-badge"></span>
                         </div>
                         <div id="res-worst-col" class="font-heading text-2xl font-extrabold text-[#1F1A17] mt-1.5">Kolom 8</div>
                         <p id="res-worst-col-detail" class="text-[11px] text-[#6E655D] mt-1">31 Benar • 4 Salah • 1.68 dtk/soal</p>
@@ -840,52 +978,50 @@
                     <div class="pro-card p-4 bg-[#FAF8F4] border-l-4 border-l-[#0F766E] stagger-item" style="animation-delay: 230ms">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-[11px] font-mono-code uppercase text-[#0F766E] font-bold">Proyeksi Nilai Berikutnya</span>
-                            <span id="res-icon-forecast" class="w-9 h-9 rounded-xl bg-[#0F766E]/10 border border-[#0F766E]/25 text-[#0F766E] flex items-center justify-center shrink-0 eval-icon-pop"></span>
+                            <span id="res-icon-forecast" class="w-9 h-9 rounded-xl bg-[#0F766E]/10 border border-[#0F766E]/25 text-[#0F766E] flex items-center justify-center shrink-0 eval-icon-pop icon-3d-badge"></span>
                         </div>
                         <div id="res-forecast-score" class="font-heading text-2xl font-extrabold text-[#1F1A17] mt-1.5">71 – 74 / 80</div>
                         <p id="res-forecast-note" class="text-[11px] text-[#6E655D] mt-1">Potensi +4 poin jika stabil di Kolom 6–10</p>
                     </div>
                 </div>
 
-                <!-- 4 Sub-Skor Psikometrik + Total Soal dengan Animatic Icons -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Kecepatan (45%)</span>
                             <div id="res-sub-speed" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">31.5 / 36</div>
                         </div>
-                        <span id="res-icon-speed" class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0"></span>
+                        <span id="res-icon-speed" class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Ketelitian (35%)</span>
                             <div id="res-sub-accuracy" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">24.8 / 28</div>
                         </div>
-                        <span id="res-icon-acc" class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center shrink-0"></span>
+                        <span id="res-icon-acc" class="w-9 h-9 rounded-xl bg-[#0F766E]/10 text-[#0F766E] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Ketahanan (20%)</span>
                             <div id="res-sub-endurance" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">13.2 / 16</div>
                         </div>
-                        <span id="res-icon-endur" class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center shrink-0"></span>
+                        <span id="res-icon-endur" class="w-9 h-9 rounded-xl bg-[#1E1916]/10 text-[#1E1916] flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                     <div class="bg-[#FAF8F4] rounded-2xl p-3.5 border border-[#EAE4DA] flex items-center justify-between gap-2">
                         <div>
                             <span class="text-[11px] font-mono-code uppercase text-[#6E655D]">Total Benar / Salah</span>
                             <div id="res-total-raw" class="font-heading text-xl font-bold text-[#1F1A17] mt-0.5">392 B / 14 S</div>
                         </div>
-                        <span id="res-icon-raw" class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"></span>
+                        <span id="res-icon-raw" class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 icon-3d-badge"></span>
                     </div>
                 </div>
             </div>
 
-            <!-- DUAL GRAFIK EVALUASI PASCA-TES: DINAMIKA KOLOM 1-10 + GRAFIK SEGI LIMA (PENTAGON) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-7 pro-card-static p-6 flex flex-col justify-between gap-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
+                            <span class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 icon-3d-badge">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M3 17l6-6 4 4 8-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="7" r="2.2" fill="currentColor" class="anim-bolt-pulse"/></svg>
                             </span>
                             <div>
@@ -910,7 +1046,7 @@
                 <div class="lg:col-span-5 pro-card-static p-6 flex flex-col justify-between gap-3">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-[#1E1916] text-[#FBBF24] flex items-center justify-center shrink-0">
+                            <span class="w-8 h-8 rounded-xl bg-[#1E1916] text-[#FBBF24] flex items-center justify-center shrink-0 icon-3d-badge">
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><polygon points="12,3 20.5,9.2 17.3,19.2 6.7,19.2 3.5,9.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9" class="anim-shield-breath"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
                             </span>
                             <div>
@@ -929,11 +1065,10 @@
                 </div>
             </div>
 
-            <!-- Papan Nilai Tertinggi Responden Pasca-Tes (Global Supabase) -->
             <div class="pro-card-static p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div class="flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
+                        <span class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 icon-3d-badge">
                             <svg class="w-4 h-4 anim-trophy-gleam" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/><path d="M12 15v4M8.5 19.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                         </span>
                         <div>
@@ -960,7 +1095,6 @@
                 </div>
             </div>
 
-            <!-- Tabel Rincian Per Kolom -->
             <div class="pro-card-static p-6">
                 <h3 class="font-heading text-lg font-bold text-[#1F1A17] mb-3">Rincian Waktu Respon &amp; Performa Per Kolom (1 – 10)</h3>
                 <div class="overflow-x-auto">
@@ -981,7 +1115,6 @@
                 </div>
             </div>
 
-            <!-- Tombol Aksi Bawah Pasca-Tes -->
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6">
                 <button onclick="backToDashboard()" class="px-6 py-3 rounded-xl bg-[#1E1916] hover:bg-[#332B26] font-heading font-bold text-sm text-white transition shadow-sm cursor-pointer">
                     &larr; Kembali ke Dashboard
@@ -1182,16 +1315,11 @@
         <span id="toast-message">Notifikasi sistem</span>
     </div>
 
-    <!-- MIDTRANS SNAP SCRIPT -->
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-amyO2ZZDayJlQlN_"></script>
 
     <script>
-        /* =========================================================================
-           1. KONFIGURASI SUPABASE & CLOUD SYNC (GLOBAL LEADERBOARD + DEVICE LOCK)
-           ========================================================================= */
         const SUPABASE_URL = 'https://ydauobjtxtgalzbkhlbn.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_RM6hN_bAOqxpBo80iZKJUQ_y5TPypDo';
-
         const FIREBASE_DB_URL = 'https://cat-akpol-default-rtdb.asia-southeast1.firebasedatabase.app';
 
         const STORAGE_KEY_USER = 'pcat_user_state_v6';
@@ -1330,7 +1458,8 @@
             } catch (e) {}
         }
 
-        /* Simpan & Muat Papan Skor Global dari Tabel Supabase: leaderboard_scores */
+        let globalSupabaseLeaderboard = [];
+
         async function insertLeaderboardScoreToSupabase(evalData) {
             if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !userState) return;
             try {
@@ -1382,7 +1511,6 @@
             } catch (e) {}
         }
 
-        /* Simpan & Muat Akun Perangkat, Saldo & Kuota dari Tabel Supabase: device_accounts */
         async function syncDeviceAccountToSupabase() {
             if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY || !deviceLock || !deviceLock.deviceId) return;
             if (!deviceLock.boundUsername) return;
@@ -1459,49 +1587,6 @@
             } catch (e) {}
         }
 
-        async function syncDeviceLockToCloud() {
-            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
-            try {
-                await fetch(`${FIREBASE_DB_URL}/device_locks/${encodeURIComponent(deviceLock.deviceId)}.json`, {
-                    method: 'PUT',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        deviceId: deviceLock.deviceId,
-                        boundUsername: deviceLock.boundUsername || null,
-                        demoConsumed: deviceLock.demoConsumed,
-                        lockedPackets: deviceLock.lockedPackets,
-                        updatedAt: Date.now()
-                    })
-                });
-            } catch (e) {}
-        }
-
-        async function fetchDeviceLockFromCloud() {
-            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
-            try {
-                const res = await fetch(`${FIREBASE_DB_URL}/device_locks/${encodeURIComponent(deviceLock.deviceId)}.json`);
-                if (!res.ok) return;
-                const cloudLock = await res.json();
-                if (cloudLock && typeof cloudLock === 'object') {
-                    const mergedPackets = Array.from(new Set([
-                        ...(deviceLock.lockedPackets || []),
-                        ...(cloudLock.lockedPackets || [])
-                    ]));
-                    deviceLock.lockedPackets = mergedPackets;
-                    deviceLock.demoConsumed = Boolean(deviceLock.demoConsumed || cloudLock.demoConsumed);
-                    if (!deviceLock.boundUsername && cloudLock.boundUsername) {
-                        deviceLock.boundUsername = cloudLock.boundUsername;
-                    }
-                    localStorage.setItem(STORAGE_KEY_DEVICE, JSON.stringify(deviceLock));
-                    updateLandingLockUI();
-                    if (userState) updateDashboardUI();
-                }
-            } catch (e) {}
-        }
-
-        /* =========================================================================
-           2. BANK DATA STIMULUS (50 POLA SVG + KARAKTER KEMBAR)
-           ========================================================================= */
         const BANK_SOAL_KECERMATAN = {
             mudah: [
                 ['I', 'l', '1', '|', '!'],
@@ -1631,9 +1716,6 @@
             ]
         };
 
-        /* =========================================================================
-           3. STATE MANAGEMENT & IKON DUAL-TONE + ANIMATIC IKON PASCA-TES
-           ========================================================================= */
         let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
             columnSeconds: 60,
             customGlyphs: []
@@ -1671,11 +1753,11 @@
             katalog: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="7" rx="1.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="4" width="8" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="7" rx="1.8" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="8" height="7" rx="1.8" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/></svg>`,
             coaching: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M9.5 3A4.5 4.5 0 0 0 5 7.5c0 .7.16 1.36.45 1.95A4.002 4.002 0 0 0 4 12.5c0 1.65 1 3.07 2.43 3.68A3.5 3.5 0 0 0 9.5 20H11V3H9.5Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 3A4.5 4.5 0 0 1 19 7.5c0 .7-.16 1.36-.45 1.95A4.002 4.002 0 0 1 20 12.5c0 1.65-1 3.07-2.43 3.68A3.5 3.5 0 0 1 14.5 20H13V3h1.5Z" stroke="currentColor" stroke-width="1.8"/></svg>`,
             profil: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 19.5c1.5-3.2 4.3-4.8 7.5-4.8s6 1.6 7.5 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
-            avgChart: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7.5" r="2.5" fill="currentColor"/></svg>`,
-            quota: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 6.5V12c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2V6.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12v5.5c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2V12" stroke="currentColor" stroke-width="1.8"/></svg>`,
-            completed: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2L11 14.7L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-            target: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>`,
-            trophy: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 12H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="currentColor" stroke-width="1.8"/><path d="M12 15v4M8.5 19.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+            avgChart: `<svg class="w-4 h-4 shrink-0 anim-trend-surge" viewBox="0 0 24 24" fill="none"><path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7.5" r="2.5" fill="currentColor"/></svg>`,
+            quota: `<svg class="w-4 h-4 shrink-0 anim-star-float" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6.5" rx="7.5" ry="3.2" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 6.5V12c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2V6.5" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 12v5.5c0 1.77 3.36 3.2 7.5 3.2s7.5-1.43 7.5-3.2V12" stroke="currentColor" stroke-width="1.8"/></svg>`,
+            completed: `<svg class="w-4 h-4 shrink-0 anim-shield-breath" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2L11 14.7L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+            target: `<svg class="w-4 h-4 shrink-0 anim-reticle-ping" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>`,
+            trophy: `<svg class="w-4 h-4 shrink-0 anim-trophy-gleam" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 12H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="currentColor" stroke-width="1.8"/><path d="M12 15v4M8.5 19.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
             lock: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.9"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`
         };
 
@@ -1771,9 +1853,6 @@
             window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
         }
 
-        /* =========================================================================
-           4. CLOUD SYNC (SUPABASE & FIREBASE REALTIME DATABASE)
-           ========================================================================= */
         async function syncParticipantLogToCloud(entry) {
             if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
             try {
@@ -1820,9 +1899,6 @@
             showToast('Data cloud Supabase & Firebase berhasil diperbarui.');
         }
 
-        /* =========================================================================
-           5. AUTENTIKASI PESERTA & KEBIJAKAN 1 DEVICE = 1 USERNAME
-           ========================================================================= */
         function updateLandingLockUI() {
             const devEl = document.getElementById('landing-device-label');
             if (devEl) devEl.textContent = deviceLock.deviceId;
@@ -2002,7 +2078,7 @@
         }
 
         function switchView(viewName) {
-            ['landing', 'dashboard', 'exam', 'result'].forEach(v => {
+            ['landing', 'dashboard', 'exam', 'celebration', 'result'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (!el) return;
                 el.classList.add('hidden');
@@ -2031,6 +2107,23 @@
         function selectDashColumn(idx) {
             selectedColIdx = idx;
             renderDashboardTabContent();
+        }
+
+        function init3DTiltCards() {
+            const cards = document.querySelectorAll('#dashboard-dynamic-body .pro-card');
+            cards.forEach(card => {
+                card.onmousemove = (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotateX = (-y * 7).toFixed(2);
+                    const rotateY = (x * 9).toFixed(2);
+                    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+                };
+                card.onmouseleave = () => {
+                    card.style.transform = '';
+                };
+            });
         }
 
         function getOwnedPackagesList() {
@@ -2092,15 +2185,16 @@
         function updateDashboardUI() {
             if (!userState) return;
 
-            const avatarInit = userState.name.charAt(0).toUpperCase();
-            const sideAvatar = document.getElementById('side-avatar-initial');
-            const sideName = document.getElementById('side-user-name');
-            const sideTarget = document.getElementById('side-user-target');
+            // Profil Person 3D di pojok kanan atas
+            const hdrName = document.getElementById('hdr-profile-name');
+            const hdrSub = document.getElementById('hdr-profile-sub');
+            if (hdrName) hdrName.textContent = userState.name;
+            if (hdrSub) hdrSub.textContent = `${userState.region} • ${userState.target.split('/')[0].trim()}`;
+
             const sideDev = document.getElementById('side-device-id');
-            if (sideAvatar) sideAvatar.textContent = avatarInit;
-            if (sideName) sideName.textContent = userState.name;
-            if (sideTarget) sideTarget.textContent = `${userState.region} • ${userState.target}`;
+            const sideLockSum = document.getElementById('side-lock-summary');
             if (sideDev) sideDev.textContent = deviceLock.deviceId;
+            if (sideLockSum) sideLockSum.textContent = `${userState.name} • ${userState.region}`;
 
             const hdrDev = document.getElementById('hdr-device-id');
             if (hdrDev) hdrDev.textContent = deviceLock.deviceId;
@@ -2135,7 +2229,7 @@
                                 : 'text-stone-300/80 hover:bg-white/[0.06] hover:text-white border border-transparent'
                         }">
                             <span class="flex items-center gap-2.5 truncate">
-                                <span class="${active ? 'text-[#FBBF24]' : 'text-stone-400'}">${item.icon}</span>
+                                <span class="w-7 h-7 rounded-lg ${active ? 'bg-[#B45309] text-[#FDE68A]' : 'bg-white/[0.06] text-amber-200/85'} flex items-center justify-center shrink-0 icon-3d-badge">${item.icon}</span>
                                 <span class="truncate">${item.label}</span>
                             </span>
                             ${item.badge ? `<span class="font-mono-code text-[10px] px-1.5 py-0.5 rounded-md bg-white/10 text-white">${item.badge}</span>` : ''}
@@ -2172,9 +2266,1939 @@
             if (titleEl && meta[activeDashTab]) titleEl.textContent = meta[activeDashTab].title;
             if (subEl && meta[activeDashTab]) subEl.textContent = meta[activeDashTab].sub;
 
-            if (typeof renderDashboardTabContent === 'function') {
-                renderDashboardTabContent();
+            renderDashboardTabContent();
+        }
+
+        function computePentagonDimensions(evalData) {
+            if (!evalData) {
+                return [
+                    { key: 'speed', label: 'Kecepatan', score: 78, note: 'Kecepatan pengerjaan soal per menit.' },
+                    { key: 'accuracy', label: 'Ketelitian', score: 84, note: 'Rasio ketepatan jawaban tanpa salah klik.' },
+                    { key: 'endurance', label: 'Ketahanan', score: 74, note: 'Daya tahan fokus paruh akhir (Kolom 6–10).' },
+                    { key: 'consistency', label: 'Konsistensi', score: 76, note: 'Stabilitas ritme antar kolom 1 hingga 10.' },
+                    { key: 'reflex', label: 'Refleks Visual', score: 81, note: 'Kecepatan pemindaian simbol yang diputar/dicerminkan.' }
+                ];
             }
+
+            const speedScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pSpeed) / 36) * 100)));
+            const accScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pAccuracy) / 28) * 100)));
+            const endScore = Math.min(100, Math.max(12, Math.round((Number(evalData.pEndurance) / 16) * 100)));
+
+            const cols = evalData.colDetails || [];
+            const activeCols = cols.filter(c => (c.correct + c.wrong) > 0);
+            let consistencyScore = endScore;
+            if (activeCols.length > 1) {
+                const meanC = activeCols.reduce((a, b) => a + b.correct, 0) / activeCols.length;
+                const sd = Math.sqrt(activeCols.reduce((a, b) => a + Math.pow(b.correct - meanC, 2), 0) / activeCols.length);
+                consistencyScore = Math.min(100, Math.max(15, Math.round((1 - sd / 16) * 100)));
+            }
+
+            const reflexScore = evalData.avgRt > 0
+                ? Math.min(100, Math.max(15, Math.round(118 - evalData.avgRt * 32)))
+                : 15;
+
+            return [
+                { key: 'speed', label: 'Kecepatan', score: speedScore, note: `Skor Kecepatan ${evalData.pSpeed}/36 (${evalData.totalCorrect} jawaban benar).` },
+                { key: 'accuracy', label: 'Ketelitian', score: accScore, note: `Skor Ketelitian ${evalData.pAccuracy}/28 (Akurasi ${evalData.overallAcc || 0}%, ${evalData.totalWrong} salah).` },
+                { key: 'endurance', label: 'Ketahanan', score: endScore, note: `Skor Ketahanan ${evalData.pEndurance}/16 — kestabilan performa hingga Kolom 10.` },
+                { key: 'consistency', label: 'Konsistensi', score: consistencyScore, note: `Stabilitas ritme antar-kolom mencapai ${consistencyScore}/100.` },
+                { key: 'reflex', label: 'Refleks Visual', score: reflexScore, note: `Rata-rata respon ${evalData.avgRt} dtk/soal (Tercepat ${evalData.minRt}s).` }
+            ];
+        }
+
+        function buildPentagonSVG(dims, isInteractiveResult) {
+            const size = 285;
+            const cx = size / 2;
+            const cy = size / 2 + 8;
+            const maxR = 84;
+            const step = (Math.PI * 2) / 5;
+
+            const pointAt = (idx, pct) => {
+                const angle = -Math.PI / 2 + idx * step;
+                const r = (pct / 100) * maxR;
+                return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+            };
+
+            const dataPoints = dims.map((d, i) => pointAt(i, d.score));
+            const polyStr = dataPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+            const targetRingStr = [0, 1, 2, 3, 4].map(i => pointAt(i, 80)).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+            return `
+                <svg viewBox="0 0 ${size} ${size}" class="w-full max-w-[285px] h-auto overflow-visible select-none">
+                    <defs>
+                        <radialGradient id="pentagon-amber-fill" cx="50%" cy="50%" r="55%">
+                            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+                            <stop offset="100%" stop-color="#B45309" stop-opacity="0.16"/>
+                        </radialGradient>
+                    </defs>
+                    ${[40, 70, 100].map(ring => {
+                        const pts = [0, 1, 2, 3, 4].map(i => pointAt(i, ring)).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+                        return `<polygon points="${pts}" fill="none" stroke="#D6CCBE" stroke-width="1"/>`;
+                    }).join('')}
+                    <polygon points="${targetRingStr}" fill="none" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.8"/>
+                    ${dims.map((d, i) => {
+                        const outer = pointAt(i, 100);
+                        const lbl = pointAt(i, 127);
+                        return `
+                            <line x1="${cx}" y1="${cy}" x2="${outer.x}" y2="${outer.y}" stroke="#EAE4DA" stroke-width="1.2"/>
+                            <text x="${lbl.x}" y="${lbl.y}" text-anchor="middle" dominant-baseline="middle" fill="#1F1A17" font-size="10" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">${d.label}</text>
+                            <text x="${lbl.x}" y="${lbl.y + 11.5}" text-anchor="middle" dominant-baseline="middle" fill="#B45309" font-size="9.5" font-weight="700" font-family="'JetBrains Mono', monospace">${d.score}</text>
+                        `;
+                    }).join('')}
+                    <polygon points="${polyStr}" fill="url(#pentagon-amber-fill)" stroke="#B45309" stroke-width="2.4" stroke-linejoin="round" class="radar-poly-anim"/>
+                    ${dataPoints.map((p, i) => {
+                        const isSel = isInteractiveResult && i === selectedPentagonAxisIdx;
+                        const clickAttr = isInteractiveResult ? `onclick="selectPentagonAxis(${i})" onmouseenter="selectPentagonAxis(${i})"` : '';
+                        return `
+                            <g ${clickAttr} class="${isInteractiveResult ? 'cursor-pointer' : ''}">
+                                ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="10" fill="#B45309" opacity="0.24" class="pulse-ring"/>` : ''}
+                                <circle cx="${p.x}" cy="${p.y}" r="${isSel ? 5.5 : 4.2}" fill="#FFFFFF" stroke="#B45309" stroke-width="${isSel ? 2.8 : 2.2}" class="chart-dot"/>
+                            </g>
+                        `;
+                    }).join('')}
+                </svg>
+            `;
+        }
+
+        function selectPentagonAxis(idx) {
+            selectedPentagonAxisIdx = idx;
+            if (!lastEvaluationData) return;
+            const dims = computePentagonDimensions(lastEvaluationData);
+            const container = document.getElementById('result-pentagon-container');
+            const readout = document.getElementById('pentagon-axis-readout');
+            if (container) container.innerHTML = buildPentagonSVG(dims, true);
+            if (readout && dims[idx]) {
+                readout.innerHTML = `<strong class="text-[#B45309]">${dims[idx].label} (${dims[idx].score}/100):</strong> <span class="text-[#1F1A17]">${dims[idx].note}</span>`;
+            }
+        }
+
+        function renderOverviewTrendChart(last5) {
+            const w = 520;
+            const h = 200;
+            const padL = 36;
+            const padR = 24;
+            const padT = 24;
+            const padB = 30;
+            const targetY = padT + ((80 - 65) / 80) * (h - padT - padB);
+
+            const gridLevels = [20, 40, 60, 80];
+            const gridSVG = gridLevels.map(lvl => {
+                const gy = padT + ((80 - lvl) / 80) * (h - padT - padB);
+                return `
+                    <line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#EAE4DA" stroke-width="1"/>
+                    <text x="${padL - 8}" y="${gy + 3.5}" text-anchor="end" fill="#6E655D" font-size="10" font-family="'JetBrains Mono', monospace">${lvl}</text>
+                `;
+            }).join('');
+
+            if (!last5 || last5.length === 0) {
+                return `
+                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto select-none">
+                        ${gridSVG}
+                        <line x1="${padL}" y1="${targetY}" x2="${w - padR}" y2="${targetY}" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 4"/>
+                        <circle cx="${w / 2}" cy="${h / 2 + 10}" r="6" fill="#B45309" opacity="0.25" class="pulse-ring"/>
+                        <text x="${w / 2}" y="${h / 2 + 13}" text-anchor="middle" fill="#6E655D" font-size="11">Belum ada data percobaan (0 sesi)</text>
+                    </svg>
+                `;
+            }
+
+            const getX = (i) => last5.length === 1
+                ? (padL + w - padR) / 2
+                : padL + (i * (w - padL - padR)) / (last5.length - 1);
+            const getYScore = (val) => padT + ((80 - Math.min(80, val)) / 80) * (h - padT - padB);
+            const getYAcc = (acc) => padT + ((100 - Math.min(100, acc)) / 100) * (h - padT - padB);
+
+            const scorePts = last5.map((d, i) => ({ x: getX(i), y: getYScore(d.finalScore80), val: d.finalScore80, label: `#${String(d.packetId).padStart(3, '0')}` }));
+            const accPts = last5.map((d, i) => ({ x: getX(i), y: getYAcc(d.overallAcc) }));
+
+            const scoreLine = scorePts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+            const accLine = accPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+            const areaPath = scorePts.length > 1
+                ? `${scoreLine} L ${scorePts[scorePts.length - 1].x.toFixed(1)} ${h - padB} L ${scorePts[0].x.toFixed(1)} ${h - padB} Z`
+                : '';
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto overflow-visible select-none">
+                    <defs>
+                        <linearGradient id="amber-area-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#B45309" stop-opacity="0.24"/>
+                            <stop offset="100%" stop-color="#B45309" stop-opacity="0.01"/>
+                        </linearGradient>
+                    </defs>
+                    ${gridSVG}
+                    <line x1="${padL}" y1="${targetY}" x2="${w - padR}" y2="${targetY}" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 4"/>
+                    <rect x="${w - padR - 110}" y="${targetY - 15}" width="110" height="14" rx="4" fill="#FEF3C7"/>
+                    <text x="${w - padR - 55}" y="${targetY - 5}" text-anchor="middle" fill="#92400E" font-size="8.5" font-weight="700" font-family="'JetBrains Mono', monospace">TARGET SYARAT 65</text>
+
+                    ${areaPath ? `<path d="${areaPath}" fill="url(#amber-area-grad)" class="area-fade-anim"/>` : ''}
+                    ${accPts.length > 1 ? `<path d="${accLine}" fill="none" stroke="#0F766E" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round" class="chart-line-anim"/>` : ''}
+                    ${scorePts.length > 1 ? `<path d="${scoreLine}" fill="none" stroke="#B45309" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" class="chart-line-anim"/>` : ''}
+
+                    ${scorePts.map((pt, i) => {
+                        const isSel = i === selectedAttemptIdx;
+                        return `
+                            <g onclick="selectDashAttempt(${i})" class="cursor-pointer">
+                                ${isSel ? `<circle cx="${pt.x}" cy="${pt.y}" r="11" fill="#B45309" opacity="0.22" class="pulse-ring"/>` : ''}
+                                <circle cx="${pt.x}" cy="${pt.y}" r="${isSel ? 5.5 : 4.2}" fill="#FFFFFF" stroke="#B45309" stroke-width="${isSel ? 3 : 2.2}" class="chart-dot"/>
+                                <text x="${pt.x}" y="${pt.y - 10}" text-anchor="middle" fill="${isSel ? '#B45309' : '#1F1A17'}" font-size="10" font-weight="700" font-family="'JetBrains Mono', monospace">${pt.val}</text>
+                                <text x="${pt.x}" y="${h - 10}" text-anchor="middle" fill="${isSel ? '#1F1A17' : '#6E655D'}" font-size="9.5" font-weight="${isSel ? '700' : '500'}" font-family="'JetBrains Mono', monospace">${pt.label}</text>
+                            </g>
+                        `;
+                    }).join('')}
+                </svg>
+            `;
+        }
+
+        function renderOverviewColumnBars(colData) {
+            const w = 400;
+            const h = 200;
+            const padL = 28;
+            const padR = 12;
+            const padT = 22;
+            const padB = 30;
+            const slotW = (w - padL - padR) / colData.length;
+            const barW = slotW * 0.56;
+
+            return `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto overflow-visible select-none">
+                    ${[25, 38, 50].map(lvl => {
+                        const gy = padT + ((50 - lvl) / 50) * (h - padT - padB);
+                        return `
+                            <line x1="${padL}" y1="${gy}" x2="${w - padR}" y2="${gy}" stroke="#EAE4DA" stroke-width="1"/>
+                            <text x="${padL - 6}" y="${gy + 3.5}" text-anchor="end" fill="#6E655D" font-size="9.5" font-family="'JetBrains Mono', monospace">${lvl}</text>
+                        `;
+                    }).join('')}
+
+                    ${colData.map((c, i) => {
+                        const x = padL + i * slotW + (slotW - barW) / 2;
+                        const val = Math.max(2, c.correct);
+                        const barH = (val / 50) * (h - padT - padB);
+                        const y = h - padB - barH;
+                        const isSel = i === selectedColIdx;
+                        const fill = c.correct > 0 && c.correct < 35 ? '#D97706' : '#44403C';
+
+                        return `
+                            <g onclick="selectDashColumn(${i})" class="cursor-pointer">
+                                ${isSel ? `<rect x="${x - 3}" y="${padT - 4}" width="${barW + 6}" height="${h - padT - padB + 8}" rx="6" fill="#B45309" opacity="0.12"/>` : ''}
+                                <rect x="${x}" y="${y}" width="${barW}" height="${barH}" rx="4.5" fill="${fill}" opacity="${c.correct === 0 ? '0.28' : (isSel ? '1' : '0.84')}" class="chart-bar-anim" style="animation-delay:${i * 40}ms"/>
+                                <text x="${x + barW / 2}" y="${y - 5}" text-anchor="middle" fill="${isSel ? '#1F1A17' : '#6E655D'}" font-size="9" font-weight="700" font-family="'JetBrains Mono', monospace">${c.correct}</text>
+                                <text x="${x + barW / 2}" y="${h - 10}" text-anchor="middle" fill="${isSel ? '#1F1A17' : '#6E655D'}" font-size="9.5" font-weight="${isSel ? '700' : '500'}" font-family="'JetBrains Mono', monospace">K${c.colNum}</text>
+                            </g>
+                        `;
+                    }).join('')}
+                </svg>
+            `;
+        }
+
+        function getTopScoresRows() {
+            const localHist = (deviceLock.testHistory || []).map(h => ({
+                name: userState ? userState.name : 'Peserta',
+                region: userState ? userState.region : '-',
+                target: userState ? userState.target : '-',
+                moduleName: h.moduleName,
+                packetId: h.packetId,
+                score80: h.finalScore80,
+                avgRt: h.avgRt,
+                isSelf: true
+            }));
+
+            const supaRows = (globalSupabaseLeaderboard || []).map(s => ({
+                ...s,
+                isSelf: Boolean(s.isSelf) || (userState && s.name && s.name.toLowerCase() === userState.name.toLowerCase())
+            }));
+
+            const cloudRows = participantLogs
+                .filter(p => !p.isOwner && p.score80 > 0)
+                .map(p => ({
+                    name: p.name,
+                    region: p.region,
+                    target: p.target,
+                    moduleName: p.lastModule,
+                    packetId: p.lastPacket,
+                    score80: p.score80,
+                    avgRt: p.avgRt,
+                    isSelf: userState && p.name.toLowerCase() === userState.name.toLowerCase()
+                }));
+
+            const combined = [...supaRows, ...localHist, ...cloudRows];
+            const seen = new Set();
+            const unique = [];
+            combined.forEach(item => {
+                const key = `${String(item.name || '').toLowerCase()}_${item.score80}_${item.avgRt}_${item.packetId}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    unique.push(item);
+                }
+            });
+
+            return unique.sort((a, b) => b.score80 - a.score80 || a.avgRt - b.avgRt).slice(0, 8);
+        }
+
+        function renderTopScoresListHTML() {
+            const rows = getTopScoresRows();
+            if (rows.length === 0) {
+                return `
+                    <div class="p-5 rounded-xl bg-[#FAF8F4] border border-dashed border-[#D6CCBE] text-center text-xs text-[#6E655D]">
+                        Belum ada nilai terekam. Selesaikan 1 sesi untuk tampil di papan skor tertinggi!
+                    </div>
+                `;
+            }
+            return `
+                <div class="space-y-2">
+                    ${rows.slice(0, 5).map((r, i) => `
+                        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs border ${
+                            r.isSelf ? 'bg-[#FEF3C7]/65 border-[#FDE68A]' : 'bg-[#FAF8F4] border-transparent'
+                        }">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-5 h-5 rounded-full flex items-center justify-center font-mono-code font-bold text-[10px] shrink-0 ${
+                                    i === 0 ? 'bg-amber-400 text-amber-950' : 'bg-stone-200 text-stone-700'
+                                }">${i + 1}</span>
+                                <div class="truncate">
+                                    <div class="font-semibold text-[#1F1A17] truncate">${r.name}</div>
+                                    <div class="text-[10px] text-[#6E655D] truncate">${r.moduleName} • ${r.avgRt}s</div>
+                                </div>
+                            </div>
+                            <span class="font-mono-code font-extrabold text-sm text-[#B45309] shrink-0">${r.score80}/80</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function renderDashboardTabContent() {
+            const body = document.getElementById('dashboard-dynamic-body');
+            if (!body || !userState) return;
+
+            const history = deviceLock.testHistory || [];
+            const last5 = history.slice(-5);
+            const hasHistory = last5.length > 0;
+
+            const avg5Score = hasHistory
+                ? (last5.reduce((s, x) => s + x.finalScore80, 0) / last5.length).toFixed(1)
+                : '0.0';
+            const avg5Acc = hasHistory
+                ? Math.round(last5.reduce((s, x) => s + x.overallAcc, 0) / last5.length)
+                : 0;
+            const bestScore = hasHistory
+                ? Math.max(...history.map(x => x.finalScore80))
+                : 0;
+
+            if (selectedAttemptIdx >= last5.length) selectedAttemptIdx = Math.max(0, last5.length - 1);
+
+            if (activeDashTab === 'overview') {
+                const owned = getOwnedPackagesList();
+                const latestEval = lastEvaluationData || (hasHistory ? last5[last5.length - 1] : null);
+                const colData = latestEval && latestEval.colDetails
+                    ? latestEval.colDetails
+                    : Array.from({ length: 10 }, (_, i) => ({ colNum: i + 1, correct: 0, acc: 0, avgRt: 0 }));
+
+                if (selectedColIdx >= colData.length) selectedColIdx = 0;
+                const activeCol = colData[selectedColIdx];
+
+                body.innerHTML = `
+                    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 40ms">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E655D]">Rerata 5 Percobaan</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.avgChart}</span>
+                            </div>
+                            <div class="mt-2.5 flex items-baseline gap-2">
+                                <span class="font-heading font-extrabold text-2xl text-[#1F1A17] kpi-data-motion">${avg5Score}</span>
+                                <span class="text-[11px] font-mono-code text-[#6E655D]">/ 80</span>
+                            </div>
+                            <div class="mt-1 text-[11px] text-[#6E655D]">
+                                ${hasHistory ? `Rerata akurasi <strong>${avg5Acc}%</strong> (${last5.length} sesi terakhir)` : 'Belum ada sesi selesai'}
+                            </div>
+                        </div>
+
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 90ms">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E655D]">Sisa Kuota Tryout</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.quota}</span>
+                            </div>
+                            <div class="mt-2.5 flex items-baseline gap-2">
+                                <span class="font-heading font-extrabold text-2xl text-[#1F1A17] kpi-data-motion">${getTotalRemainingQuotas()}${userState.isOwner ? '' : '×'}</span>
+                                <span class="text-[11px] text-[#6E655D]">percobaan siap</span>
+                            </div>
+                            <div class="mt-1 text-[11px] text-[#6E655D]">Tersedia di <strong>${owned.length} modul</strong> aktif</div>
+                        </div>
+
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 140ms">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E655D]">Tryout Dikerjakan</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.completed}</span>
+                            </div>
+                            <div class="mt-2.5 flex items-baseline gap-2">
+                                <span class="font-heading font-extrabold text-2xl text-[#1F1A17] kpi-data-motion">${history.length} Sesi</span>
+                                <span class="text-[11px] font-semibold text-emerald-700">${hasHistory ? 'Terekam' : 'Siap Mulai'}</span>
+                            </div>
+                            <div class="mt-1 text-[11px] text-[#6E655D]">
+                                ${hasHistory ? `Skor tertinggi: <strong>${bestScore} / 80</strong>` : 'Mulai sesi pertama Anda hari ini'}
+                            </div>
+                        </div>
+
+                        <div class="pro-card p-4 stagger-item" style="animation-delay: 190ms">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-medium text-[#6E655D]">Paket Unik Perangkat</span>
+                                <span class="w-9 h-9 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.target}</span>
+                            </div>
+                            <div class="mt-2.5 flex items-baseline gap-2">
+                                <span class="font-heading font-extrabold text-2xl text-[#1F1A17] kpi-data-motion">${deviceLock.lockedPackets.length}</span>
+                                <span class="text-[11px] font-mono-code text-[#6E655D]">/ 150 paket</span>
+                            </div>
+                            <div class="mt-1 text-[11px] text-[#6E655D]">Anti-duplikat terkunci per perangkat</div>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <div class="xl:col-span-7 pro-card p-5 flex flex-col justify-between gap-4 stagger-item" style="animation-delay: 240ms">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Tren Skor &amp; Akurasi (5 Percobaan Terakhir)</h3>
+                                    <p class="text-[11px] text-[#6E655D]">Klik titik sesi pada grafik untuk menginspeksi detail hasil.</p>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] text-[#6E655D]">
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B45309]"></span>Skor (1–80)</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#0F766E]"></span>Akurasi %</span>
+                                </div>
+                            </div>
+
+                            ${renderOverviewTrendChart(last5)}
+
+                            ${hasHistory ? `
+                                <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono-code font-bold px-2 py-0.5 rounded-md bg-[#FEF3C7] text-[#92400E]">Paket #${String(last5[selectedAttemptIdx].packetId).padStart(3, '0')}</span>
+                                        <span class="font-semibold text-[#1F1A17]">${last5[selectedAttemptIdx].moduleName}</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 font-mono-code text-[11px]">
+                                        <span>Skor: <strong>${last5[selectedAttemptIdx].finalScore80}/80</strong></span>
+                                        <span>Akurasi: <strong class="text-emerald-700">${last5[selectedAttemptIdx].overallAcc}%</strong></span>
+                                        <button onclick="openHistoryEvaluation(${history.length - last5.length + selectedAttemptIdx})" class="font-bold text-[#B45309] hover:underline cursor-pointer">Detail →</button>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-xs text-[#6E655D] flex items-center justify-between">
+                                    <span>Grafik tren akan terisi otomatis setelah Anda menyelesaikan sesi pertama.</span>
+                                    <button onclick="startExamSession('demo')" class="font-bold text-[#B45309] hover:underline cursor-pointer">Mulai Demo →</button>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="xl:col-span-5 pro-card p-5 flex flex-col justify-between gap-4 stagger-item" style="animation-delay: 290ms">
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Kurva Ketahanan Fokus (Kolom 1–10)</h3>
+                                    <p class="text-[11px] text-[#6E655D]">Klik batang kolom untuk melihat ketelitian &amp; waktu respon.</p>
+                                </div>
+                                <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">
+                                    ${latestEval ? `Paket #${String(latestEval.packetId).padStart(3, '0')}` : 'Menunggu Sesi'}
+                                </span>
+                            </div>
+
+                            ${renderOverviewColumnBars(colData)}
+
+                            <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] flex items-center justify-between gap-2 text-xs">
+                                <div class="text-[#6E655D]">
+                                    <strong class="text-[#1F1A17]">Kolom ${activeCol.colNum}:</strong> ${activeCol.correct}/50 benar • Akurasi <strong>${activeCol.acc}%</strong> (${activeCol.avgRt}s)
+                                </div>
+                                <button onclick="switchDashTab('coaching')" class="font-bold text-[#B45309] shrink-0 hover:underline cursor-pointer">
+                                    Saran Sains →
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+                        <div class="xl:col-span-7 pro-card p-5 space-y-4 stagger-item" style="animation-delay: 340ms">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-heading font-bold text-sm text-[#1F1A17] flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.latihan}</span> Latihan Saya (Paket Dimiliki)
+                                </h3>
+                                <button onclick="switchDashTab('katalog')" class="text-xs font-bold text-[#B45309] hover:underline cursor-pointer">+ Buka Katalog</button>
+                            </div>
+
+                            ${owned.length > 0 ? `
+                                <div class="space-y-3">
+                                    ${owned.map(pkg => `
+                                        <div class="p-4 rounded-xl border border-[#EAE4DA] bg-[#FAF8F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition hover:shadow-xs">
+                                            <div class="space-y-1">
+                                                <div class="flex flex-wrap items-center gap-2">
+                                                    <span class="font-mono-code text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#1E1916] text-white">${pkg.code}</span>
+                                                    <span class="font-heading font-bold text-sm text-[#1F1A17]">${pkg.title}</span>
+                                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] kpi-data-motion">Sisa ${pkg.remaining}</span>
+                                                </div>
+                                                <div class="text-xs text-[#6E655D]">${pkg.subtitle}</div>
+                                            </div>
+                                            <button onclick="startExamSession('${pkg.typeKey}')" class="btn-amber px-4 py-2.5 rounded-xl text-xs font-heading font-bold shrink-0 cursor-pointer shadow-xs">
+                                                Mulai Tes
+                                            </button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <div class="p-6 rounded-xl bg-[#FAF8F4] border border-dashed border-[#D6CCBE] text-center space-y-2.5">
+                                    <p class="text-xs text-[#6E655D]">Kuota demo gratis perangkat ini sudah terpakai dan belum ada paket aktif.</p>
+                                    <button onclick="switchDashTab('katalog')" class="btn-amber px-4 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer">Pilih Paket di Katalog</button>
+                                </div>
+                            `}
+                        </div>
+
+                        <div class="xl:col-span-5 pro-card p-5 space-y-3.5 stagger-item" style="animation-delay: 390ms">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-heading font-bold text-sm text-[#1F1A17] flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge">${ICONS.trophy}</span> Papan Skor Tertinggi
+                                </h3>
+                                <button onclick="switchDashTab('profil')" class="text-xs font-semibold text-[#6E655D] hover:underline cursor-pointer">Semua Riwayat →</button>
+                            </div>
+                            ${renderTopScoresListHTML()}
+                        </div>
+                    </section>
+                `;
+                init3DTiltCards();
+                return;
+            }
+
+            if (activeDashTab === 'latihan') {
+                const owned = getOwnedPackagesList();
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 fade-in">
+                        ${owned.length > 0 ? owned.map(pkg => `
+                            <div class="pro-card p-6 flex flex-col justify-between gap-4">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-mono-code text-[10px] font-bold px-2 py-0.5 rounded bg-[#1E1916] text-white">${pkg.code}</span>
+                                        <span class="text-xs font-mono-code font-bold text-[#B45309]">Sisa Kuota: ${pkg.remaining}</span>
+                                    </div>
+                                    <h3 class="font-heading font-bold text-lg text-[#1F1A17]">${pkg.title}</h3>
+                                    <p class="text-xs text-[#6E655D]">${pkg.subtitle}</p>
+                                </div>
+                                <div class="pt-3 border-t border-[#EAE4DA] flex items-center justify-between">
+                                    <span class="text-xs text-[#6E655D]">Format: <strong>10 Kolom × 50 Soal</strong></span>
+                                    <button onclick="startExamSession('${pkg.typeKey}')" class="btn-amber px-5 py-2.5 rounded-xl text-xs font-heading font-bold cursor-pointer">Mulai Tes Sekarang</button>
+                                </div>
+                            </div>
+                        `).join('') : `
+                            <div class="md:col-span-2 pro-card-static p-8 text-center space-y-3">
+                                <h3 class="font-heading font-bold text-base text-[#1F1A17]">Belum Ada Kuota Latihan Aktif</h3>
+                                <p class="text-xs text-[#6E655D] max-w-md mx-auto">Silakan buka Katalog Tryout untuk membeli paket latihan sesuai target seleksi Anda.</p>
+                                <button onclick="switchDashTab('katalog')" class="btn-amber px-5 py-2.5 rounded-xl text-xs font-heading font-bold cursor-pointer">Buka Katalog Tryout</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+                init3DTiltCards();
+                return;
+            }
+
+            if (activeDashTab === 'katalog') {
+                const q = userState.quotas;
+                const isOwner = userState.isOwner;
+                const catalogCards = [
+                    {
+                        typeKey: 'demo',
+                        code: 'CAT-DM',
+                        badge: 'UJI COBA GRATIS',
+                        quotaLabel: isOwner ? 'VIP ∞' : (deviceLock.demoConsumed ? 'Terpakai (0×)' : 'Sisa: 1×'),
+                        title: 'Paket Demo (Kombinasi)',
+                        desc: '1× kesempatan penuh 10 kolom × 50 soal untuk mengkalibrasi kecepatan jari dan mengenal sistem skoring 1–80.',
+                        priceLabel: 'GRATIS (1×/Perangkat)',
+                        isFree: true,
+                        disabled: !isOwner && (q.demo <= 0 || deviceLock.demoConsumed)
+                    },
+                    {
+                        typeKey: 'easy',
+                        code: 'CAT-SM',
+                        badge: 'LEVEL 1 • KONTRAS',
+                        quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.easy}×`,
+                        title: 'Simbol & Karakter Kembar',
+                        desc: 'Karakter alfanumerik kembar visual (Il1|!, 0OQCD, bdpq) untuk melatih kecepatan refleks tinggi.',
+                        price: 75000,
+                        quotaAdd: 20,
+                        priceLabel: 'Rp 75.000 (20× Tes)'
+                    },
+                    {
+                        typeKey: 'hard',
+                        code: 'CAT-SS',
+                        badge: 'LEVEL 2 • INTERFERENSI',
+                        quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.hard}×`,
+                        title: 'Simbol Sulit & Glif',
+                        desc: 'Simbol Yunani & operator padat (Ψ Ω Σ Φ Θ, § ¶ ¤ ¥ £) dengan tingkat kemiripan ekstrem.',
+                        price: 135000,
+                        quotaAdd: 30,
+                        priceLabel: 'Rp 135.000 (30× Tes)'
+                    },
+                    {
+                        typeKey: 'geo3',
+                        code: 'CAT-MP',
+                        badge: 'LEVEL 3 • TERPOPULER',
+                        quotaLabel: isOwner ? 'VIP ∞' : `Kuota: ${q.geo3}×`,
+                        title: 'Integrasi Multi-Pola Kompleks',
+                        desc: 'Pola geometris rapat dengan rotasi mikro & pencerminan aktif pada setiap soal (150 paket unik terjamin).',
+                        price: 200000,
+                        quotaAdd: 40,
+                        priceLabel: 'Rp 200.000 (40× Tes)'
+                    }
+                ];
+
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 fade-in">
+                        ${catalogCards.map(c => `
+                            <div class="pro-card p-5 flex flex-col justify-between gap-4">
+                                <div class="space-y-2.5">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">${c.badge}</span>
+                                        <span class="text-[11px] font-mono-code font-bold text-[#1F1A17]">${c.quotaLabel}</span>
+                                    </div>
+                                    <h4 class="font-heading font-bold text-base text-[#1F1A17]">${c.title}</h4>
+                                    <p class="text-xs text-[#6E655D] leading-relaxed">${c.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-[#EAE4DA] space-y-2">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="text-[#6E655D]">Paket</span>
+                                        <span class="font-heading font-extrabold text-[#1F1A17]">${c.priceLabel}</span>
+                                    </div>
+                                    ${c.isFree ? `
+                                        <button ${c.disabled ? 'disabled' : ''} onclick="startExamSession('demo')" class="w-full py-2.5 rounded-xl bg-[#1E1916] hover:bg-[#332B26] disabled:opacity-50 text-white text-xs font-heading font-bold cursor-pointer">
+                                            ${c.disabled ? 'Kuota Demo Terpakai' : 'Mulai Sesi Demo'}
+                                        </button>
+                                    ` : `
+                                        <button onclick="startExamSession('${c.typeKey}')" class="w-full btn-amber py-2.5 rounded-xl text-xs font-heading font-bold cursor-pointer">
+                                            Mulai Simulasi
+                                        </button>
+                                        <button onclick="purchasePackage('${c.typeKey}', ${c.price}, ${c.quotaAdd})" class="w-full py-2 rounded-xl border border-[#D6CCBE] hover:bg-[#FAF8F4] text-[#1F1A17] text-xs font-semibold cursor-pointer">
+                                            Beli Paket (+${c.quotaAdd}×)
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                init3DTiltCards();
+                return;
+            }
+
+            if (activeDashTab === 'coaching') {
+                const latest = lastEvaluationData || (hasHistory ? last5[last5.length - 1] : null);
+                const dims = computePentagonDimensions(latest);
+
+                const worstColNum = latest ? (latest.worstColIdx + 1) : 8;
+                const bestColNum = latest ? (latest.bestColIdx + 1) : 2;
+                const targetRt = latest ? Math.max(0.85, (latest.avgRt - 0.12)).toFixed(2) : '1.15';
+
+                const scienceProtocols = [
+                    {
+                        badge: 'Neuropsikologi Visual • Troxler Fading',
+                        impact: '+6–9% Akurasi Kolom 7–10',
+                        title: '1. Teknik Micro-Blink Reset (1 Detik Antar Kolom)',
+                        finding: latest
+                            ? `Terdeteksi penurunan fokus pada Kolom ${worstColNum} dibanding puncak performa Anda di Kolom ${bestColNum}.`
+                            : 'Menatap simbol kontras tinggi terus-menerus memicu kelelahan fotoreseptor retina (Troxler fading) setelah menit ke-6.',
+                        action: 'Pejamkan mata 1 detik penuh saat pergantian kolom dan tarik napas diafragma 4 detik untuk menyegarkan korteks visual.'
+                    },
+                    {
+                        badge: 'Psikologi Kognitif • Hukum Miller (Chunking)',
+                        impact: 'Respon lebih cepat ~0.28 dtk/soal',
+                        title: '2. Pengelompokan Memori Kerja (Chunking 3 + 2)',
+                        finding: 'Kapasitas working memory manusia optimal memindai 3–4 unit terstruktur dibanding 5 simbol acak satu per satu.',
+                        action: 'Kelompokkan acuan A–B–C sebagai blok kiri dan D–E sebagai blok kanan selama 3 detik pertama tiap kolom.'
+                    },
+                    {
+                        badge: 'Psikometri CAT • Speed-Accuracy Tradeoff',
+                        impact: `Target Tempo < ${targetRt} dtk/soal`,
+                        title: '3. Kalibrasi Akurasi 3 Kolom Awal (Fitts & Hick Law)',
+                        finding: 'Kesalahan tebakan impulsif menghasilkan penalti bobot ketelitian dan merusak ritme motorik jari berikutnya.',
+                        action: 'Kunci akurasi ≥ 94% pada Kolom 1–3 untuk membentuk otomatisasi motorik, lalu naikkan tempo pada Kolom 4–6.'
+                    },
+                    {
+                        badge: 'Neurosains Atensi • Ultradian Vigilance',
+                        impact: 'Stabilitas Ketahanan +12%',
+                        title: '4. Protokol Latihan Interval 10 Menit + Jeda Pemulihan 3 Menit',
+                        finding: 'Jaringan atensi eksekutif (prefrontal cortex) berkembang optimal lewat simulasi intensitas penuh yang diselingi jeda singkat.',
+                        action: 'Kerjakan 1 sesi penuh 10 kolom, evaluasi grafik titik drop, istirahat 3 menit tanpa layar, lalu ulangi 1 sesi lagi.'
+                    }
+                ];
+
+                const schedules = deviceLock.schedules || [];
+
+                body.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="pro-card p-5 flex flex-col items-center text-center gap-3">
+                                <div>
+                                    <h3 class="font-heading font-bold text-sm text-[#1F1A17]">Grafik Segi Lima Kognitif (5 Dimensi)</h3>
+                                    <p class="text-[11px] text-[#6E655D]">${latest ? `Berdasarkan evaluasi Paket #${String(latest.packetId).padStart(3, '0')}` : 'Kalibrasi awal — selesaikan 1 tes untuk data aktual'}</p>
+                                </div>
+                                ${buildPentagonSVG(dims, false)}
+                            </div>
+
+                            <div class="pro-card p-5 space-y-3">
+                                <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Jadwal Latihan Rutin Peserta</h4>
+                                <form onsubmit="saveTrainingSchedule(event)" class="space-y-2.5">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <select id="coach-day" class="px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-xs">
+                                            <option value="Senin, Rabu, Jumat">Senin, Rabu, Jumat</option>
+                                            <option value="Selasa, Kamis, Sabtu">Selasa, Kamis, Sabtu</option>
+                                            <option value="Setiap Hari (Intensif)">Setiap Hari (Intensif)</option>
+                                        </select>
+                                        <input type="time" id="coach-time" value="19:30" class="px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-xs">
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <select id="coach-focus" class="flex-1 px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] text-xs">
+                                            <option value="Integrasi Multi-Pola Kompleks">Multi-Pola Kompleks</option>
+                                            <option value="Simbol Sulit & Glif">Simbol Sulit &amp; Glif</option>
+                                            <option value="Simbol & Karakter Kembar">Simbol Kembar (Speed)</option>
+                                        </select>
+                                        <button type="submit" class="btn-amber px-4 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer">Simpan</button>
+                                    </div>
+                                </form>
+                                <div class="space-y-1.5 pt-1">
+                                    ${schedules.length === 0
+                                        ? `<p class="text-[11px] text-[#6E655D]">Belum ada jadwal tersimpan.</p>`
+                                        : schedules.map((s, idx) => `
+                                            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-xs">
+                                                <span><strong>${s.day}</strong> • <span class="font-mono-code text-[#B45309] font-bold">${s.time}</span> (${s.focus})</span>
+                                                <button onclick="deleteTrainingSchedule(${idx})" class="text-red-600 hover:underline text-[11px] cursor-pointer">Hapus</button>
+                                            </div>
+                                        `).join('')
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 space-y-3.5">
+                            ${scienceProtocols.map(tip => `
+                                <div class="pro-card p-4 sm:p-5 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">${tip.badge}</span>
+                                        <span class="text-[11px] font-mono-code font-bold text-emerald-700">${tip.impact}</span>
+                                    </div>
+                                    <h4 class="font-heading font-bold text-sm text-[#1F1A17]">${tip.title}</h4>
+                                    <p class="text-xs text-[#6E655D] leading-relaxed">${tip.finding}</p>
+                                    <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-xs text-[#1F1A17] leading-relaxed">
+                                        <strong>Protokol Latihan:</strong> ${tip.action}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                init3DTiltCards();
+                return;
+            }
+
+            body.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
+                    <div class="lg:col-span-5 pro-card p-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F59E0B] via-[#B45309] to-[#78350F] text-white flex items-center justify-center shrink-0 icon-3d-badge">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="7.5" r="3.8" fill="#FDE68A" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <path d="M4.8 19.5c1.3-3.2 4-4.8 7.2-4.8s5.9 1.6 7.2 4.8" fill="#FDE68A" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-heading font-bold text-base text-[#1F1A17]">${userState.name}</div>
+                                <div class="text-xs text-[#6E655D]">${userState.region} • ${userState.target}</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2.5 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-[#6E655D]">Kunci Perangkat</span>
+                                <span class="font-mono-code font-bold text-[#1F1A17] flex items-center gap-1">${ICONS.lock} ${deviceLock.deviceId}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-[#6E655D]">Kebijakan Anti-Spam</span>
+                                <span class="font-semibold text-emerald-700">1 Device = 1 Username, Daerah &amp; Instansi</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-[#6E655D]">Rerata 5 Percobaan</span>
+                                <span class="font-mono-code font-bold text-[#B45309]">${avg5Score} / 80</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-[#6E655D]">Total Sesi Selesai</span>
+                                <span class="font-mono-code font-bold text-[#1F1A17]">${history.length} Sesi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 pro-card p-5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Riwayat Aktivitas &amp; Hasil Ujian</h4>
+                            <span class="text-xs font-mono-code text-[#6E655D]">${history.length} terekam</span>
+                        </div>
+                        ${history.length > 0 ? `
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead>
+                                        <tr class="text-[#6E655D] border-b border-[#EAE4DA] font-mono-code text-[11px]">
+                                            <th class="pb-2">Waktu</th>
+                                            <th class="pb-2">Modul / Paket</th>
+                                            <th class="pb-2">Respon</th>
+                                            <th class="pb-2 text-right">Skor</th>
+                                            <th class="pb-2 text-right">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#EAE4DA]">
+                                        ${history.slice().reverse().map((att, revIdx) => {
+                                            const origIdx = history.length - 1 - revIdx;
+                                            return `
+                                                <tr>
+                                                    <td class="py-2.5 font-mono-code text-[#6E655D]">${att.timestamp || '-'}</td>
+                                                    <td class="py-2.5 font-semibold text-[#1F1A17]">${att.moduleName} <span class="font-mono-code text-[#B45309]">#${String(att.packetId).padStart(3, '0')}</span></td>
+                                                    <td class="py-2.5 font-mono-code text-[#6E655D]">${att.avgRt}s</td>
+                                                    <td class="py-2.5 text-right font-mono-code font-bold text-[#B45309]">${att.finalScore80}/80</td>
+                                                    <td class="py-2.5 text-right">
+                                                        <button onclick="openHistoryEvaluation(${origIdx})" class="font-bold text-[#0F766E] hover:underline cursor-pointer">Detail</button>
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ` : `
+                            <div class="p-6 rounded-xl bg-[#FAF8F4] border border-dashed border-[#D6CCBE] text-center text-xs text-[#6E655D]">
+                                Belum ada riwayat pengerjaan. Selesaikan 1 sesi untuk melihat rekaman di sini.
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+            init3DTiltCards();
+        }
+
+        function openTopupModal() {
+            if (!userState) {
+                showToast('Silakan registrasi nama peserta terlebih dahulu.');
+                return;
+            }
+            document.getElementById('modal-topup').classList.remove('hidden');
+        }
+
+        function closeTopupModal() {
+            document.getElementById('modal-topup').classList.add('hidden');
+        }
+
+        function selectTopupNominal(amount, btnEl) {
+            selectedTopupAmount = amount;
+            document.querySelectorAll('.topup-nominal-btn').forEach(b => {
+                b.classList.remove('border-[#B45309]', 'bg-[#FEF3C7]/45');
+                b.classList.add('border-[#EAE4DA]', 'bg-[#FAF8F4]');
+                b.querySelector('span').classList.remove('text-[#B45309]');
+                b.querySelector('span').classList.add('text-[#6E655D]');
+            });
+            btnEl.classList.remove('border-[#EAE4DA]', 'bg-[#FAF8F4]');
+            btnEl.classList.add('border-[#B45309]', 'bg-[#FEF3C7]/45');
+            btnEl.querySelector('span').classList.remove('text-[#6E655D]');
+            btnEl.querySelector('span').classList.add('text-[#B45309]');
+
+            document.getElementById('btn-process-qris').textContent =
+                `Lanjutkan Pembayaran QRIS (Rp ${amount.toLocaleString('id-ID')})`;
+        }
+
+        async function addBalance() {
+            if (!userState) return;
+            const btn = document.getElementById('btn-process-qris');
+            const simBox = document.getElementById('qris-sim-box');
+            btn.disabled = true;
+            btn.textContent = 'Menghubungkan ke Gateway QRIS...';
+            if (simBox) simBox.classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/create-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        userId: deviceLock.deviceId,
+                        fullName: userState.name,
+                        amount: selectedTopupAmount
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(data.error || `Server error (${response.status})`);
+                }
+
+                if (!data.token) {
+                    throw new Error('Token QRIS tidak diterima dari server.');
+                }
+
+                if (data.simulated || String(data.token).startsWith('SIM-')) {
+                    if (simBox) {
+                        const infoEl = document.getElementById('qris-sim-info');
+                        if (infoEl) {
+                            infoEl.textContent = `Order ${data.order_id || 'SIM'} • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
+                        }
+                        simBox.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                if (typeof window.snap === 'undefined') {
+                    throw new Error('Script Midtrans Snap belum dimuat.');
+                }
+
+                window.snap.pay(data.token, {
+                    onSuccess: function() {
+                        userState.balance = Number(userState.balance || 0) + selectedTopupAmount;
+                        saveUserState();
+                        updateDashboardUI();
+                        closeTopupModal();
+                        showToast(`Pembayaran Lunas! Saldo +Rp ${selectedTopupAmount.toLocaleString('id-ID')} ditambahkan.`);
+                    },
+                    onPending: function() {
+                        showToast('Pembayaran menunggu penyelesaian QRIS. Saldo belum ditambahkan.');
+                    },
+                    onError: function() {
+                        showToast('Pembayaran QRIS gagal atau dibatalkan.');
+                    },
+                    onClose: function() {
+                        showToast('Jendela QRIS ditutup sebelum pembayaran selesai.');
+                    }
+                });
+            } catch (err) {
+                if (simBox) {
+                    const infoEl = document.getElementById('qris-sim-info');
+                    if (infoEl) {
+                        infoEl.textContent = `Mode simulasi aktif (${err.message || 'gateway uji coba'}) • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
+                    }
+                    simBox.classList.remove('hidden');
+                }
+                showToast(`Mode simulasi QRIS aktif: klik "Konfirmasi Lunas" untuk menambah saldo.`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${selectedTopupAmount.toLocaleString('id-ID')})`;
+            }
+        }
+
+        function cancelSimulatedQris() {
+            const simBox = document.getElementById('qris-sim-box');
+            if (simBox) simBox.classList.add('hidden');
+            showToast('Pembayaran simulasi dibatalkan.');
+        }
+
+        function confirmSimulatedQris() {
+            if (!userState) return;
+            userState.balance = Number(userState.balance || 0) + selectedTopupAmount;
+            saveUserState();
+            updateDashboardUI();
+            const simBox = document.getElementById('qris-sim-box');
+            if (simBox) simBox.classList.add('hidden');
+            closeTopupModal();
+            showToast(`Simulasi QRIS Lunas! Saldo +Rp ${selectedTopupAmount.toLocaleString('id-ID')} ditambahkan.`);
+        }
+
+        function purchasePackage(typeKey, price, quotaAdd) {
+            if (!userState) return;
+            if (userState.isOwner) {
+                showToast('Akun Creator VIP sudah memiliki kuota tidak terbatas.');
+                return;
+            }
+            if (Number(userState.balance || 0) < price) {
+                showToast(`Saldo tidak mencukupi (butuh Rp ${price.toLocaleString('id-ID')}). Silakan Top-Up QRIS.`);
+                openTopupModal();
+                return;
+            }
+            userState.balance = Number(userState.balance || 0) - price;
+            userState.quotas[typeKey] = Number(userState.quotas[typeKey] || 0) + quotaAdd;
+            saveUserState();
+            updateDashboardUI();
+            showToast(`Berhasil membeli +${quotaAdd}× paket latihan! Cek tab Latihan Saya.`);
+        }
+
+        function mulberry32(seed) {
+            return function() {
+                let t = seed += 0x6D2B79F5;
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function allocateUniquePacketId() {
+            const locked = new Set(deviceLock.lockedPackets || []);
+            const available = [];
+            for (let i = 1; i <= 150; i++) {
+                if (!locked.has(i)) available.push(i);
+            }
+
+            if (available.length === 0) {
+                deviceLock.lockedPackets = [];
+                for (let i = 1; i <= 150; i++) available.push(i);
+            }
+
+            const chosen = available[Math.floor(Math.random() * available.length)];
+            deviceLock.lockedPackets.push(chosen);
+            saveDeviceLock();
+            return chosen;
+        }
+
+        function buildPacketColumnSets(typeKey, packetId) {
+            const rng = mulberry32(packetId * 9973 + (typeKey === 'easy' ? 11 : typeKey === 'hard' ? 37 : typeKey === 'geo3' ? 73 : 109));
+            const sets = [];
+
+            const shuffleWithRng = (arr) => {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(rng() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            };
+
+            const pickFiveSymbols = (colIndex) => {
+                let effectiveType = typeKey;
+                if (typeKey === 'demo') {
+                    effectiveType = colIndex % 3 === 0 ? 'easy' : colIndex % 3 === 1 ? 'hard' : 'geo3';
+                }
+
+                if (effectiveType === 'easy') {
+                    const pool = [...BANK_SOAL_KECERMATAN.mudah];
+                    const row = pool[(packetId + colIndex * 3) % pool.length];
+                    return { isSvg: false, items: shuffleWithRng(row) };
+                }
+
+                if (effectiveType === 'hard') {
+                    const pool = [...BANK_SOAL_KECERMATAN.sulit];
+                    if (sysSettings.customGlyphs && sysSettings.customGlyphs.length >= 5) {
+                        pool.push(sysSettings.customGlyphs.slice(0, 5));
+                    }
+                    const row = pool[(packetId + colIndex * 3) % pool.length];
+                    return { isSvg: false, items: shuffleWithRng(row) };
+                }
+
+                const allSvgs = BANK_SOAL_KECERMATAN.polaDasar.flatMap(r => r.simbol);
+                const rumpunIdx = (packetId * 3 + colIndex) % BANK_SOAL_KECERMATAN.polaDasar.length;
+                const baseGroup = BANK_SOAL_KECERMATAN.polaDasar[rumpunIdx].simbol;
+
+                let chosen = [];
+                if ((packetId + colIndex) % 2 === 0) {
+                    chosen = shuffleWithRng(baseGroup);
+                } else {
+                    const shuffledAll = shuffleWithRng(allSvgs);
+                    const offset = ((packetId * 7) + (colIndex * 5)) % (shuffledAll.length - 5);
+                    chosen = shuffledAll.slice(offset, offset + 5);
+                }
+                return { isSvg: true, items: chosen };
+            };
+
+            for (let c = 0; c < 5; c++) {
+                sets.push(pickFiveSymbols(c));
+            }
+            for (let c = 0; c < 5; c++) {
+                const base = sets[c];
+                sets.push({
+                    isSvg: base.isSvg,
+                    items: shuffleWithRng(base.items)
+                });
+            }
+            return sets;
+        }
+
+        function startExamSession(typeKey) {
+            if (!userState) return;
+
+            if (!userState.isOwner) {
+                if (typeKey === 'demo' && (userState.quotas.demo <= 0 || deviceLock.demoConsumed)) {
+                    showToast('Kuota Demo 1× pada perangkat ini sudah terpakai. Silakan pilih paket latihan.');
+                    return;
+                }
+                if ((userState.quotas[typeKey] || 0) <= 0) {
+                    showToast('Kuota simulasi habis. Silakan Top-Up saldo dan beli paket latihan.');
+                    switchDashTab('katalog');
+                    return;
+                }
+                userState.quotas[typeKey] -= 1;
+                if (typeKey === 'demo') deviceLock.demoConsumed = true;
+                saveUserState();
+                saveDeviceLock();
+            }
+
+            const packetId = allocateUniquePacketId();
+            const moduleNames = {
+                demo: 'Paket Demo (Kombinasi)',
+                easy: 'Simbol & Karakter Kembar',
+                hard: 'Simbol Sulit & Glif',
+                geo3: 'Integrasi Multi-Pola Kompleks'
+            };
+
+            examSession = {
+                active: true,
+                typeKey,
+                moduleName: moduleNames[typeKey],
+                packetId,
+                columnSets: buildPacketColumnSets(typeKey, packetId),
+                currentCol: 0,
+                currentQ: 0,
+                currentMissingIdx: 0,
+                colTimeLeft: parseInt(sysSettings.columnSeconds, 10) || 60,
+                timerInterval: null,
+                qStartTime: performance.now(),
+                waitingNextCol: false,
+                stats: Array.from({ length: 10 }, () => ({ correct: 0, wrong: 0, rts: [] }))
+            };
+
+            upsertParticipantLog({
+                name: userState.name,
+                region: userState.region,
+                target: userState.target,
+                isOwner: userState.isOwner,
+                status: `Sedang Ujian (${examSession.moduleName})`,
+                lastModule: examSession.moduleName,
+                lastPacket: `#${String(packetId).padStart(3, '0')}`,
+                score80: 0,
+                avgRt: 0
+            });
+
+            switchView('exam');
+            document.getElementById('exam-module-title').textContent = examSession.moduleName;
+            document.getElementById('exam-packet-id').textContent = `#${String(packetId).padStart(3, '0')}`;
+            renderColumnDots();
+            loadCurrentColumn();
+        }
+
+        function renderColumnDots() {
+            const container = document.getElementById('exam-col-dots');
+            container.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const isDone = i < examSession.currentCol;
+                const isCurrent = i === examSession.currentCol;
+                const dot = document.createElement('div');
+                dot.className = `flex-1 min-w-[54px] py-1 px-1.5 rounded-lg text-center font-mono-code text-[10.5px] border ${
+                    isCurrent
+                        ? 'bg-[#B45309] text-white border-[#B45309] font-bold'
+                        : isDone
+                        ? 'bg-[#0F766E]/15 text-[#0F766E] border-[#0F766E]/40 font-semibold'
+                        : 'bg-[#FAF8F4] text-[#6E655D] border-[#EAE4DA]'
+                }`;
+                dot.textContent = `K${i + 1}${isDone ? ' ✓' : ''}`;
+                container.appendChild(dot);
+            }
+        }
+
+        function loadCurrentColumn() {
+            examSession.currentQ = 0;
+            examSession.waitingNextCol = false;
+            examSession.colTimeLeft = parseInt(sysSettings.columnSeconds, 10) || 60;
+
+            document.getElementById('exam-col-num').textContent = examSession.currentCol + 1;
+            document.getElementById('exam-active-question-box').classList.remove('hidden');
+            document.getElementById('exam-wait-overlay').classList.add('hidden');
+
+            const colSet = examSession.columnSets[examSession.currentCol];
+            const refGrid = document.getElementById('exam-reference-grid');
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+
+            refGrid.innerHTML = colSet.items.map((item, idx) => `
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 sm:w-16 sm:h-16 ${colSet.isSvg ? 'svg-geo-box' : 'bg-[#FAF8F4] border-2 border-[#1E1916] rounded-xl flex items-center justify-center font-mono-code text-2xl sm:text-3xl font-bold text-[#1F1A17]'}">
+                        ${item}
+                    </div>
+                    <span class="mt-1 w-6 h-5 rounded bg-[#1E1916] text-white font-heading font-bold text-[11px] flex items-center justify-center">${labels[idx]}</span>
+                </div>
+            `).join('');
+
+            renderNextQuestion();
+            startColumnTimer();
+        }
+
+        function renderNextQuestion() {
+            if (examSession.currentQ >= 50) {
+                examSession.waitingNextCol = true;
+                document.getElementById('exam-active-question-box').classList.add('hidden');
+                document.getElementById('exam-wait-overlay').classList.remove('hidden');
+                document.getElementById('exam-wait-countdown').textContent = formatTime(examSession.colTimeLeft);
+                return;
+            }
+
+            document.getElementById('exam-q-num').textContent = examSession.currentQ + 1;
+            const colSet = examSession.columnSets[examSession.currentCol];
+
+            const missingIdx = Math.floor(Math.random() * 5);
+            examSession.currentMissingIdx = missingIdx;
+
+            const shownIndices = [0, 1, 2, 3, 4].filter(i => i !== missingIdx);
+            for (let i = shownIndices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shownIndices[i], shownIndices[j]] = [shownIndices[j], shownIndices[i]];
+            }
+
+            const angles = [0, 90, 180, 270];
+            const stimGrid = document.getElementById('exam-stimulus-grid');
+
+            stimGrid.innerHTML = shownIndices.map(idx => {
+                const deg = angles[Math.floor(Math.random() * angles.length)];
+                const mirror = Math.random() > 0.5 ? 'scaleX(-1)' : 'scaleX(1)';
+                const transformStyle = colSet.isSvg
+                    ? `transform: rotate(${deg}deg) ${mirror};`
+                    : `transform: rotate(${Math.random() > 0.65 ? (Math.random() > 0.5 ? 12 : -12) : 0}deg);`;
+
+                return `
+                    <div class="aspect-square ${colSet.isSvg ? 'svg-geo-box' : 'bg-[#FAF8F4] border-2 border-[#D6CCBE] rounded-xl flex items-center justify-center font-mono-code text-2xl sm:text-3xl font-bold text-[#1F1A17]'}">
+                        <div class="w-full h-full flex items-center justify-center" style="${transformStyle}">
+                            ${colSet.items[idx]}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            examSession.qStartTime = performance.now();
+        }
+
+        function submitAnswer(chosenIdx) {
+            if (!examSession.active || examSession.waitingNextCol) return;
+
+            const rtSec = Math.max(0.15, (performance.now() - examSession.qStartTime) / 1000);
+            const colStat = examSession.stats[examSession.currentCol];
+
+            colStat.rts.push(rtSec);
+            if (chosenIdx === examSession.currentMissingIdx) {
+                colStat.correct += 1;
+            } else {
+                colStat.wrong += 1;
+            }
+
+            examSession.currentQ += 1;
+            renderNextQuestion();
+        }
+
+        function startColumnTimer() {
+            clearInterval(examSession.timerInterval);
+            updateTimerDisplay();
+
+            examSession.timerInterval = setInterval(() => {
+                examSession.colTimeLeft -= 1;
+                updateTimerDisplay();
+
+                if (examSession.waitingNextCol) {
+                    document.getElementById('exam-wait-countdown').textContent = formatTime(Math.max(0, examSession.colTimeLeft));
+                }
+
+                if (examSession.colTimeLeft <= 0) {
+                    clearInterval(examSession.timerInterval);
+                    if (examSession.currentCol < 9) {
+                        examSession.currentCol += 1;
+                        renderColumnDots();
+                        loadCurrentColumn();
+                    } else {
+                        finishExamSession();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const el = document.getElementById('exam-timer-display');
+            el.textContent = formatTime(Math.max(0, examSession.colTimeLeft));
+            if (examSession.colTimeLeft <= 10) {
+                el.classList.add('urgent-timer');
+            } else {
+                el.classList.remove('urgent-timer');
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function openAbortConfirmModal() {
+            document.getElementById('modal-abort-confirm').classList.remove('hidden');
+        }
+
+        function closeAbortConfirmModal() {
+            document.getElementById('modal-abort-confirm').classList.add('hidden');
+        }
+
+        function executeAbortExam() {
+            closeAbortConfirmModal();
+            clearInterval(examSession.timerInterval);
+            finishExamSession();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (!examSession.active || examSession.waitingNextCol) return;
+            const keyMap = { a: 0, b: 1, c: 2, d: 3, e: 4 };
+            const k = e.key.toLowerCase();
+            if (k in keyMap) {
+                const btn = document.querySelector(`.cat-option-btn[data-key="${k}"]`);
+                if (btn) {
+                    btn.classList.add('active-key');
+                    setTimeout(() => btn.classList.remove('active-key'), 110);
+                }
+                submitAnswer(keyMap[k]);
+            }
+        });
+
+        function calculatePsychometricScale80(stats, typeKey) {
+            let totalCorrect = 0;
+            let totalWrong = 0;
+            let allRts = [];
+            const colCorrects = [];
+
+            stats.forEach(s => {
+                totalCorrect += s.correct;
+                totalWrong += s.wrong;
+                allRts = allRts.concat(s.rts);
+                colCorrects.push(s.correct);
+            });
+
+            const totalAnswered = totalCorrect + totalWrong;
+            if (totalAnswered === 0) {
+                return {
+                    finalScore80: 1,
+                    pSpeed: '0.5',
+                    pAccuracy: '0.3',
+                    pEndurance: '0.2',
+                    totalCorrect: 0,
+                    totalWrong: 0,
+                    overallAcc: 0,
+                    avgRt: 0,
+                    minRt: 0,
+                    maxRt: 0
+                };
+            }
+
+            const targetCorrectMap = { easy: 430, hard: 390, geo3: 360, demo: 385 };
+            const targetB = targetCorrectMap[typeKey] || 390;
+
+            const speedRatio = Math.min(1, totalCorrect / targetB);
+            const pSpeed = speedRatio * 36.0;
+
+            const accRatio = totalCorrect / totalAnswered;
+            const penaltyFactor = Math.max(0, 1 - 0.008 * totalWrong);
+            const pAccuracy = Math.pow(accRatio, 1.35) * 28.0 * penaltyFactor;
+
+            const meanCol = totalCorrect / 10;
+            const variance = colCorrects.reduce((acc, v) => acc + Math.pow(v - meanCol, 2), 0) / 10;
+            const stdDev = Math.sqrt(variance);
+            const stabilityScore = Math.max(0, 1 - stdDev / 14);
+
+            const firstHalf = colCorrects.slice(0, 5).reduce((a, b) => a + b, 0);
+            const secondHalf = colCorrects.slice(5, 10).reduce((a, b) => a + b, 0);
+            const hankerRatio = firstHalf > 0 ? Math.min(1.05, secondHalf / firstHalf) : 0.8;
+
+            const pEndurance = Math.min(16.0, (stabilityScore * 0.55 + Math.min(1, hankerRatio) * 0.45) * 16.0);
+
+            const rawTotal = pSpeed + pAccuracy + pEndurance;
+            const finalScore80 = Math.min(80, Math.max(1, Math.round(rawTotal)));
+
+            const avgRt = allRts.length ? (allRts.reduce((a, b) => a + b, 0) / allRts.length) : 0;
+            const minRt = allRts.length ? Math.min(...allRts) : 0;
+            const maxRt = allRts.length ? Math.max(...allRts) : 0;
+
+            return {
+                finalScore80,
+                pSpeed: pSpeed.toFixed(1),
+                pAccuracy: pAccuracy.toFixed(1),
+                pEndurance: pEndurance.toFixed(1),
+                totalCorrect,
+                totalWrong,
+                overallAcc: Math.round(accRatio * 100),
+                avgRt: Number(avgRt.toFixed(2)),
+                minRt: Number(minRt.toFixed(2)),
+                maxRt: Number(maxRt.toFixed(2))
+            };
+        }
+
+        function finishExamSession() {
+            clearInterval(examSession.timerInterval);
+            examSession.active = false;
+
+            const evalRes = calculatePsychometricScale80(examSession.stats, examSession.typeKey);
+
+            let bestColIdx = 0;
+            let worstColIdx = 0;
+            let bestMetric = -999;
+            let worstMetric = 9999;
+
+            const colDetails = examSession.stats.map((s, idx) => {
+                const colAvgRt = s.rts.length ? Number((s.rts.reduce((a, b) => a + b, 0) / s.rts.length).toFixed(2)) : 0;
+                const colMinRt = s.rts.length ? Number(Math.min(...s.rts).toFixed(2)) : 0;
+                const totalQ = s.correct + s.wrong;
+                const acc = totalQ > 0 ? Math.round((s.correct / totalQ) * 100) : 0;
+                const netPerf = s.correct * 2 - s.wrong * 3 - colAvgRt;
+
+                if (netPerf > bestMetric) {
+                    bestMetric = netPerf;
+                    bestColIdx = idx;
+                }
+                if (netPerf < worstMetric) {
+                    worstMetric = netPerf;
+                    worstColIdx = idx;
+                }
+
+                return {
+                    colNum: idx + 1,
+                    correct: s.correct,
+                    wrong: s.wrong,
+                    acc,
+                    avgRt: colAvgRt,
+                    minRt: colMinRt
+                };
+            });
+
+            const forecastLow = Math.min(80, evalRes.finalScore80 + 2);
+            const forecastHigh = Math.min(80, evalRes.finalScore80 + (evalRes.totalWrong > 15 ? 6 : 4));
+
+            let gradeText = 'PERLU PENINGKATAN';
+            if (evalRes.finalScore80 >= 72) gradeText = 'ISTIMEWA (MEMENUHI SYARAT TINGGI)';
+            else if (evalRes.finalScore80 >= 60) gradeText = 'BAIK (MEMENUHI SYARAT)';
+            else if (evalRes.finalScore80 >= 50) gradeText = 'CUKUP (BATAS AMBANG)';
+
+            lastEvaluationData = {
+                ...evalRes,
+                packetId: examSession.packetId,
+                moduleName: examSession.moduleName,
+                typeKey: examSession.typeKey,
+                bestColIdx,
+                worstColIdx,
+                colDetails,
+                forecastLow,
+                forecastHigh,
+                gradeText,
+                timestamp: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+
+            deviceLock.lastEvaluation = lastEvaluationData;
+            deviceLock.testHistory = deviceLock.testHistory || [];
+            deviceLock.testHistory.push(lastEvaluationData);
+            saveDeviceLock();
+
+            upsertParticipantLog({
+                name: userState.name,
+                region: userState.region,
+                target: userState.target,
+                isOwner: userState.isOwner,
+                status: 'Selesai Ujian',
+                lastModule: examSession.moduleName,
+                lastPacket: `#${String(examSession.packetId).padStart(3, '0')}`,
+                score80: evalRes.finalScore80,
+                avgRt: evalRes.avgRt
+            });
+
+            insertLeaderboardScoreToSupabase(lastEvaluationData);
+
+            selectedPentagonAxisIdx = 0;
+            renderEvaluationReport(lastEvaluationData);
+            openCelebrationScreen(lastEvaluationData);
+        }
+
+        /* =========================================================================
+           LAYAR KARAKTER 3D INTERAKTIF SETELAH SELESAI TES (SEBELUM EVALUASI)
+           ========================================================================= */
+        let celebThreeState = {
+            animId: null,
+            scene: null,
+            camera: null,
+            renderer: null,
+            characterGroup: null,
+            leftArm: null,
+            rightArm: null,
+            headGroup: null,
+            isDragging: false,
+            prevX: 0,
+            prevY: 0,
+            rotY: 0,
+            rotX: 0.08,
+            cheerBoost: 1.0,
+            isHighScore: false
+        };
+
+        function createScoreSignTexture(score80, isHighScore, subtitleText) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = isHighScore ? '#1E1916' : '#29221E';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = isHighScore ? '#FBBF24' : '#F59E0B';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
+
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = 'bold 28px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText(isHighScore ? 'SKOR MANTAP!' : 'SEMANGAT YA!', canvas.width / 2, 64);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '800 86px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(`${score80} / 80`, canvas.width / 2, 158);
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = '600 24px "Inter", sans-serif';
+            ctx.fillText(subtitleText, canvas.width / 2, 210);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function initCelebration3DScene(data) {
+            const canvas = document.getElementById('celebration-3d-canvas');
+            if (!canvas || typeof THREE === 'undefined') return;
+
+            if (celebThreeState.animId) {
+                cancelAnimationFrame(celebThreeState.animId);
+                celebThreeState.animId = null;
+            }
+            if (celebThreeState.renderer) {
+                celebThreeState.renderer.dispose();
+            }
+
+            const width = canvas.clientWidth || 520;
+            const height = canvas.clientHeight || 340;
+            const isHighScore = Number(data.finalScore80) >= 60;
+            celebThreeState.isHighScore = isHighScore;
+            celebThreeState.rotY = 0;
+            celebThreeState.rotX = 0.06;
+            celebThreeState.cheerBoost = 1.0;
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+            camera.position.set(0.15, 1.35, 5.8);
+            camera.lookAt(0, 1.05, 0);
+
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setSize(width, height, false);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+            const ambient = new THREE.AmbientLight(0xfffbeb, 0.95);
+            scene.add(ambient);
+
+            const keyLight = new THREE.DirectionalLight(0xfbbf24, 1.15);
+            keyLight.position.set(3, 5, 4);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0xd97706, 0.55);
+            rimLight.position.set(-4, 2, -2);
+            scene.add(rimLight);
+
+            const group = new THREE.Group();
+            group.position.set(-0.78, -1.08, 0);
+            scene.add(group);
+
+            const uniformMat = new THREE.MeshStandardMaterial({ color: 0x3b2c25, roughness: 0.5, metalness: 0.08 });
+            const pantsMat = new THREE.MeshStandardMaterial({ color: 0x2a1f1a, roughness: 0.56, metalness: 0.06 });
+            const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.68 });
+            const skinMat = new THREE.MeshStandardMaterial({ color: 0xd99b6c, roughness: 0.5 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: 0x181412, roughness: 0.62 });
+            const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1a1412, roughness: 0.25 });
+            const eyebrowMat = new THREE.MeshStandardMaterial({ color: 0x221b17, roughness: 0.6 });
+            const shoeMat = new THREE.MeshStandardMaterial({ color: 0x121010, roughness: 0.18, metalness: 0.42 });
+            const epauletMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 });
+
+            const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
+            leftShoe.position.set(-0.22, 0.07, 0.06);
+            const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
+            rightShoe.position.set(0.22, 0.07, 0.06);
+
+            const legGeo = new THREE.CylinderGeometry(0.145, 0.125, 0.98, 20);
+            const leftLeg = new THREE.Mesh(legGeo, pantsMat);
+            leftLeg.position.set(-0.22, 0.58, 0);
+            const rightLeg = new THREE.Mesh(legGeo, pantsMat);
+            rightLeg.position.set(0.22, 0.58, 0);
+            group.add(leftShoe, rightShoe, leftLeg, rightLeg);
+
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.49, 1.06, 26), uniformMat);
+            torso.position.y = 1.52;
+            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.275, 0.17, 22), uniformMat);
+            collar.position.y = 2.08;
+            const collarGold = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.032, 0.04), goldTrimMat);
+            collarGold.position.set(0, 2.08, 0.23);
+
+            const leftEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
+            leftEpaulet.position.set(-0.46, 2.02, 0);
+            leftEpaulet.rotation.z = -0.18;
+            const rightEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
+            rightEpaulet.position.set(0.46, 2.02, 0);
+            rightEpaulet.rotation.z = 0.18;
+
+            group.add(torso, collar, collarGold, leftEpaulet, rightEpaulet);
+
+            for (let b = 0; b < 4; b++) {
+                const btn = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 14), goldTrimMat);
+                btn.position.set(0, 1.84 - b * 0.2, 0.45);
+                group.add(btn);
+            }
+
+            const headGroup = new THREE.Group();
+            headGroup.position.y = 2.45;
+            group.add(headGroup);
+
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 28), skinMat);
+            head.scale.set(0.94, 1.08, 0.96);
+            headGroup.add(head);
+
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.358, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
+            hair.position.set(0, 0.04, -0.02);
+            headGroup.add(hair);
+
+            const leftBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
+            leftBrow.position.set(-0.11, 0.095, 0.315);
+            const rightBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
+            rightBrow.position.set(0.11, 0.095, 0.315);
+
+            const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
+            leftEye.position.set(-0.11, 0.02, 0.31);
+            const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
+            rightEye.position.set(0.11, 0.02, 0.31);
+
+            const smile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 10, 20, Math.PI), eyeMat);
+            smile.position.set(0, -0.11, 0.31);
+            smile.rotation.z = Math.PI;
+            headGroup.add(leftBrow, rightBrow, leftEye, rightEye, smile);
+
+            const armGeo = new THREE.CylinderGeometry(0.1, 0.09, 0.78, 16);
+            const handGeo = new THREE.SphereGeometry(0.1, 14, 14);
+
+            const leftArm = new THREE.Group();
+            leftArm.position.set(-0.54, 1.92, 0);
+            const lSleeve = new THREE.Mesh(armGeo, uniformMat);
+            lSleeve.position.y = -0.35;
+            const lHand = new THREE.Mesh(handGeo, skinMat);
+            lHand.position.y = -0.76;
+            leftArm.add(lSleeve, lHand);
+
+            const rightArm = new THREE.Group();
+            rightArm.position.set(0.54, 1.92, 0);
+            const rSleeve = new THREE.Mesh(armGeo, uniformMat);
+            rSleeve.position.y = -0.35;
+            const rHand = new THREE.Mesh(handGeo, skinMat);
+            rHand.position.y = -0.76;
+            rightArm.add(rSleeve, rHand);
+
+            group.add(leftArm, rightArm);
+
+            const signGroup = new THREE.Group();
+            signGroup.position.set(1.36, 1.48, 0.25);
+            group.add(signGroup);
+
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.55, 12), goldTrimMat);
+            pole.position.set(-0.78, -0.35, -0.05);
+            signGroup.add(pole);
+
+            const signTex = createScoreSignTexture(
+                data.finalScore80,
+                isHighScore,
+                isHighScore ? 'Keren! Pertahankan!' : 'Semangat ya!'
+            );
+            const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.35 });
+            const signBoard = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.92, 0.08), signMat);
+            signGroup.add(signBoard);
+
+            const onPointerDown = (clientX, clientY) => {
+                celebThreeState.isDragging = true;
+                celebThreeState.prevX = clientX;
+                celebThreeState.prevY = clientY;
+                celebThreeState.cheerBoost = Math.min(2.2, celebThreeState.cheerBoost + 0.65);
+            };
+            const onPointerMove = (clientX, clientY) => {
+                if (!celebThreeState.isDragging) return;
+                const dx = clientX - celebThreeState.prevX;
+                const dy = clientY - celebThreeState.prevY;
+                celebThreeState.rotY += dx * 0.012;
+                celebThreeState.rotX = Math.max(-0.45, Math.min(0.45, celebThreeState.rotX + dy * 0.008));
+                celebThreeState.prevX = clientX;
+                celebThreeState.prevY = clientY;
+            };
+            const onPointerUp = () => {
+                celebThreeState.isDragging = false;
+            };
+
+            canvas.onmousedown = (e) => onPointerDown(e.clientX, e.clientY);
+            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onPointerUp);
+
+            canvas.ontouchstart = (e) => {
+                if (e.touches.length > 0) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchmove = (e) => {
+                if (e.touches.length > 0) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+            };
+            canvas.ontouchend = onPointerUp;
+
+            celebThreeState.scene = scene;
+            celebThreeState.camera = camera;
+            celebThreeState.renderer = renderer;
+            celebThreeState.characterGroup = group;
+            celebThreeState.leftArm = leftArm;
+            celebThreeState.rightArm = rightArm;
+            celebThreeState.headGroup = headGroup;
+
+            let t = 0;
+            function animate3D() {
+                celebThreeState.animId = requestAnimationFrame(animate3D);
+                t += 0.045;
+                celebThreeState.cheerBoost = Math.max(1.0, celebThreeState.cheerBoost - 0.012);
+
+                const bounceAmp = isHighScore ? 0.18 * celebThreeState.cheerBoost : 0.08 * celebThreeState.cheerBoost;
+                group.position.y = -1.05 + Math.abs(Math.sin(t * (isHighScore ? 1.8 : 1.1))) * bounceAmp;
+
+                if (!celebThreeState.isDragging) {
+                    celebThreeState.rotY += 0.005;
+                }
+                group.rotation.y = celebThreeState.rotY;
+                group.rotation.x = celebThreeState.rotX;
+
+                if (isHighScore) {
+                    leftArm.rotation.z = -2.35 + Math.sin(t * 2.8) * 0.35;
+                    rightArm.rotation.z = 2.25 - Math.sin(t * 2.8) * 0.35;
+                    headGroup.rotation.z = Math.sin(t * 1.8) * 0.12;
+                } else {
+                    leftArm.rotation.z = -0.35 + Math.sin(t * 1.4) * 0.14;
+                    rightArm.rotation.z = 1.45 + Math.sin(t * 1.6) * 0.25;
+                    headGroup.rotation.z = Math.sin(t * 1.2) * 0.08;
+                }
+
+                renderer.render(scene, camera);
+            }
+            animate3D();
+        }
+
+        function triggerCharacterCheer() {
+            celebThreeState.cheerBoost = 2.2;
+            showToast(celebThreeState.isHighScore
+                ? 'Karakter 3D ikut bersorak merayakan nilai bagusmu!'
+                : 'Semangat ya! Terus berlatih, kamu pasti bisa!');
+        }
+
+        function openCelebrationScreen(data) {
+            const isHigh = Number(data.finalScore80) >= 60;
+            const userName = userState ? userState.name : 'Peserta';
+
+            document.getElementById('celeb-user-name').textContent = userName;
+            document.getElementById('celeb-score-val').textContent = data.finalScore80;
+            document.getElementById('celeb-board-score').textContent = `${data.finalScore80}/80`;
+            document.getElementById('celeb-packet-label').textContent = `#${String(data.packetId).padStart(3, '0')}`;
+            document.getElementById('celeb-rt-label').textContent = `${data.avgRt} dtk`;
+
+            const moodPill = document.getElementById('celeb-mood-pill');
+            const heading = document.getElementById('celeb-heading');
+            const msgEl = document.getElementById('celeb-encouragement-msg');
+            const boardNote = document.getElementById('celeb-board-note');
+
+            if (isHigh) {
+                heading.innerHTML = `Luar Biasa &amp; Senang Sekali, <span class="text-[#B45309]">${userName}</span>!`;
+                moodPill.textContent = 'NILAI BAGUS • SELAMAT!';
+                moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+                msgEl.textContent = `Nilai ${data.finalScore80}/80 menunjukkan fokusmu sangat solid! Yuk cek rincian grafik dan kekuatan per kolom di halaman evaluasi.`;
+                boardNote.textContent = 'Hebat! Nilai bagus tercapai.';
+            } else {
+                heading.innerHTML = `Semangat Ya, <span class="text-[#B45309]">${userName}</span>!`;
+                moodPill.textContent = 'SEMANGAT YA!';
+                moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]';
+                msgEl.textContent = `Semangat ya! Soal kecermatan memang menantang. Nilai ${data.finalScore80}/80 ini jadi pijakan awal untuk terus naik di sesi berikutnya.`;
+                boardNote.textContent = 'Semangat ya! Terus melaju.';
+            }
+
+            switchView('celebration');
+            requestAnimationFrame(() => initCelebration3DScene(data));
+        }
+
+        function proceedToFullEvaluation() {
+            if (celebThreeState.animId) {
+                cancelAnimationFrame(celebThreeState.animId);
+                celebThreeState.animId = null;
+            }
+            if (lastEvaluationData) {
+                renderEvaluationReport(lastEvaluationData);
+            }
+            switchView('result');
+        }
+
+        function openHistoryEvaluation(histIdx) {
+            const hist = deviceLock.testHistory || [];
+            if (!hist[histIdx]) return;
+            lastEvaluationData = hist[histIdx];
+            selectedPentagonAxisIdx = 0;
+            renderEvaluationReport(lastEvaluationData);
+            switchView('result');
+        }
+
+        function injectResultAnimaticIcons() {
+            const slots = {
+                'res-hero-icon-slot': EVAL_ANIM_ICONS.heroTrophy,
+                'res-icon-chrono': EVAL_ANIM_ICONS.chrono,
+                'res-icon-peak': EVAL_ANIM_ICONS.peakStar,
+                'res-icon-drop': EVAL_ANIM_ICONS.dropTarget,
+                'res-icon-forecast': EVAL_ANIM_ICONS.forecastUp,
+                'res-icon-speed': EVAL_ANIM_ICONS.speedBolt,
+                'res-icon-acc': EVAL_ANIM_ICONS.accCrosshair,
+                'res-icon-endur': EVAL_ANIM_ICONS.endurShield,
+                'res-icon-raw': EVAL_ANIM_ICONS.rawCheck
+            };
+            Object.entries(slots).forEach(([id, svg]) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = svg;
+            });
+        }
+
+        function renderEvaluationReport(data) {
+            injectResultAnimaticIcons();
+
+            document.getElementById('res-packet-tag').textContent = `Paket #${String(data.packetId).padStart(3, '0')} • ${data.moduleName}`;
+            document.getElementById('res-participant-name').textContent = userState ? userState.name : 'Peserta';
+            document.getElementById('res-final-score-80').textContent = data.finalScore80;
+
+            const badge = document.getElementById('res-grade-badge');
+            badge.textContent = data.gradeText;
+            if (data.finalScore80 >= 60) {
+                badge.className = 'inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+            } else if (data.finalScore80 >= 50) {
+                badge.className = 'inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+            } else {
+                badge.className = 'inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800';
+            }
+
+            document.getElementById('res-avg-rt').textContent = `${data.avgRt} dtk`;
+            document.getElementById('res-rt-range').textContent = `Tercepat: ${data.minRt}s • Terlambat: ${data.maxRt}s`;
+
+            const bestC = data.colDetails[data.bestColIdx];
+            document.getElementById('res-best-col').textContent = `Kolom ${bestC.colNum}`;
+            document.getElementById('res-best-col-detail').textContent = `${bestC.correct} Benar • ${bestC.wrong} Salah • ${bestC.avgRt} dtk/soal`;
+
+            const worstC = data.colDetails[data.worstColIdx];
+            document.getElementById('res-worst-col').textContent = `Kolom ${worstC.colNum}`;
+            document.getElementById('res-worst-col-detail').textContent = `${worstC.correct} Benar • ${worstC.wrong} Salah • ${worstC.avgRt} dtk/soal`;
+
+            document.getElementById('res-forecast-score').textContent = `${data.forecastLow} – ${data.forecastHigh} / 80`;
+            document.getElementById('res-forecast-note').textContent =
+                `Targetkan respon < ${Math.max(0.85, (data.avgRt - 0.15)).toFixed(2)}s di Kolom ${worstC.colNum}`;
+
+            document.getElementById('res-sub-speed').textContent = `${data.pSpeed} / 36`;
+            document.getElementById('res-sub-accuracy').textContent = `${data.pAccuracy} / 28`;
+            document.getElementById('res-sub-endurance').textContent = `${data.pEndurance} / 16`;
+            document.getElementById('res-total-raw').textContent = `${data.totalCorrect} B / ${data.totalWrong} S`;
+
+            renderInteractiveChart(data.colDetails);
+
+            const pentagonDims = computePentagonDimensions(data);
+            const pentagonSlot = document.getElementById('result-pentagon-container');
+            if (pentagonSlot) pentagonSlot.innerHTML = buildPentagonSVG(pentagonDims, true);
+            selectPentagonAxis(selectedPentagonAxisIdx);
+
+            renderPostTestLeaderboard();
+            renderColumnBreakdownTable(data.colDetails, data.bestColIdx, data.worstColIdx);
+        }
+
+        function renderPostTestLeaderboard() {
+            const tbody = document.getElementById('result-leaderboard-tbody');
+            if (!tbody) return;
+            const rows = getTopScoresRows();
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-xs text-[#6E655D]">Belum ada rekaman skor.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = rows.map((r, i) => `
+                <tr class="${r.isSelf ? 'bg-[#FEF3C7]/45' : 'hover:bg-[#FAF8F4]'}">
+                    <td class="py-2.5 px-3 font-mono-code font-bold ${i === 0 ? 'text-[#B45309]' : 'text-[#1F1A17]'}">#${i + 1}</td>
+                    <td class="py-2.5 px-3 font-semibold text-[#1F1A17]">${r.name}</td>
+                    <td class="py-2.5 px-3 text-xs text-[#6E655D]">${r.region} • ${r.target}</td>
+                    <td class="py-2.5 px-3 text-xs font-mono-code">${r.moduleName}</td>
+                    <td class="py-2.5 px-3 text-right font-heading font-extrabold text-sm text-[#B45309]">${r.score80} / 80</td>
+                    <td class="py-2.5 px-3 text-right font-mono-code text-xs">${r.avgRt} dtk</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderInteractiveChart(colDetails) {
+            const container = document.getElementById('result-chart-container');
+            const w = 640;
+            const h = 230;
+            const padL = 38;
+            const padR = 34;
+            const padT = 22;
+            const padB = 32;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
+            const getX = (i) => padL + (i / 9) * plotW;
+            const getYCorrect = (val) => padT + plotH - (Math.min(50, val) / 50) * plotH;
+            const getYRt = (rt) => padT + plotH - (Math.min(3.5, rt) / 3.5) * plotH;
+
+            let gridLines = '';
+            for (let v = 0; v <= 50; v += 10) {
+                const y = getYCorrect(v);
+                gridLines += `
+                    <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#EAE4DA" stroke-dasharray="3,3" />
+                    <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#6E655D" font-family="JetBrains Mono">${v}</text>
+                `;
+            }
+
+            const correctPts = colDetails.map((c, i) => `${getX(i)},${getYCorrect(c.correct)}`).join(' ');
+            const rtPts = colDetails.map((c, i) => `${getX(i)},${getYRt(c.avgRt)}`).join(' ');
+
+            let interactiveNodes = '';
+            colDetails.forEach((c, i) => {
+                const cx = getX(i);
+                const cyC = getYCorrect(c.correct);
+                const cyR = getYRt(c.avgRt);
+
+                interactiveNodes += `
+                    <g class="cursor-pointer" onmouseenter="highlightChartCol(${i})" onclick="highlightChartCol(${i})">
+                        <rect x="${cx - 24}" y="${padT}" width="48" height="${plotH}" fill="transparent" />
+                        <circle cx="${cx}" cy="${cyR}" r="4.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5" />
+                        <circle cx="${cx}" cy="${cyC}" r="5.5" fill="#B45309" stroke="#FFFFFF" stroke-width="2" />
+                        <text x="${cx}" y="${h - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#1F1A17" font-family="JetBrains Mono">K${c.colNum}</text>
+                    </g>
+                `;
+            });
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[500px] h-auto select-none">
+                    ${gridLines}
+                    <polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-dasharray="5,3" points="${rtPts}" class="chart-line-anim" />
+                    <polyline fill="none" stroke="#B45309" stroke-width="3" points="${correctPts}" class="chart-line-anim" />
+                    ${interactiveNodes}
+                </svg>
+            `;
+        }
+
+        function highlightChartCol(idx) {
+            if (!lastEvaluationData) return;
+            const c = lastEvaluationData.colDetails[idx];
+            const readout = document.getElementById('chart-hover-readout');
+            readout.innerHTML = `
+                <span class="font-bold text-[#B45309]">KOLOM ${c.colNum}:</span>
+                <span class="font-mono-code text-[#1F1A17]">
+                    Benar: <strong>${c.correct}/50</strong> • Salah: <strong>${c.wrong}</strong> • Akurasi: <strong>${c.acc}%</strong> • Respon: <strong>${c.avgRt} dtk</strong>
+                </span>
+            `;
+        }
+
+        function renderColumnBreakdownTable(colDetails, bestIdx, worstIdx) {
+            const tbody = document.getElementById('res-columns-tbody');
+            tbody.innerHTML = colDetails.map((c, idx) => {
+                let statusBadge = `<span class="px-2 py-0.5 rounded bg-[#FAF8F4] text-[#6E655D]">Stabil</span>`;
+                if (idx === bestIdx) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">★ Kolom Paling Menonjol</span>`;
+                } else if (idx === worstIdx) {
+                    statusBadge = `<span class="px-2 py-0.5 rounded bg-amber-100 text-[#92400E] font-bold">⚠ Titik Drop / Perlu Latihan</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-[#FAF8F4]">
+                        <td class="py-2.5 px-3 font-mono-code font-bold text-[#1F1A17]">Kolom ${c.colNum}</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code font-semibold text-emerald-700">${c.correct}</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code text-red-600">${c.wrong}</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code">${c.acc}%</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code font-bold text-[#1F1A17]">${c.avgRt} dtk</td>
+                        <td class="py-2.5 px-3 text-right font-mono-code text-[#6E655D]">${c.minRt} dtk</td>
+                        <td class="py-2.5 px-3">${statusBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function backToDashboard() {
+            switchView('dashboard');
+            updateDashboardUI();
         }
 
         function openCoachingFromResult() {
@@ -2206,9 +4230,6 @@
             renderDashboardTabContent();
         }
 
-        /* =========================================================================
-           11. LOG PESERTA & ADMIN PANEL (PIN: 170208)
-           ========================================================================= */
         function upsertParticipantLog(entry) {
             const idx = participantLogs.findIndex(
                 p => p.name.toLowerCase() === entry.name.toLowerCase() && (p.deviceId || '') === deviceLock.deviceId
@@ -2320,9 +4341,6 @@
             showToast('Log peserta lokal berhasil dibersihkan.');
         }
 
-        /* =========================================================================
-           12. INISIALISASI SAAT HALAMAN DIMUAT
-           ========================================================================= */
         (function initApp() {
             const landingSlot = document.getElementById('landing-logo-slot');
             const dashSlot = document.getElementById('dash-logo-slot');
