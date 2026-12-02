@@ -8,6 +8,7 @@
         videoSources: [
             '/taruna-semangat.mp4',
             './taruna-semangat.mp4',
+            'https://cdn.jsdelivr.net/gh/fathir1717170208/PRECISION-CAT@main/taruna-semangat.mp4',
             'https://raw.githubusercontent.com/fathir1717170208/PRECISION-CAT/main/taruna-semangat.mp4',
             './media/taruna-semangat.mp4',
             './assets/taruna-semangat.mp4'
