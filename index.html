@@ -892,21 +892,17 @@
                             <span id="celeb-mute-label">Suara Aktif</span>
                         </button>
 
-                        <!-- Overlay Fallback jika file taruna-semangat.mp4 belum ditaruh di folder -->
-                        <div id="celeb-video-fallback" class="hidden absolute inset-0 bg-[#1E1916]/92 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center space-y-3" onclick="event.stopPropagation()">
-                            <div class="w-12 h-12 rounded-2xl bg-[#B45309]/30 border border-[#F59E0B]/50 text-[#FBBF24] flex items-center justify-center">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <!-- Overlay Cadangan Elegan jika Video Belum Tersedia / Koneksi Lambat (Tanpa Tombol Upload Peserta) -->
+                        <div id="celeb-video-fallback" class="hidden absolute inset-0 bg-gradient-to-br from-[#1E1916] via-[#2B1F19] to-[#17120F] flex flex-col items-center justify-center p-6 text-center space-y-3" onclick="event.stopPropagation()">
+                            <div class="w-16 h-16 rounded-2xl bg-[#B45309]/30 border border-[#F59E0B]/55 text-[#FBBF24] flex items-center justify-center shadow-lg">
+                                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.8"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 12H7M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="currentColor" stroke-width="1.8"/><path d="M12 15v4M8.5 19.5h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                             </div>
                             <div class="space-y-1 max-w-sm">
-                                <div class="font-heading font-bold text-sm text-white">Video <code class="font-mono-code text-[#FBBF24]">taruna-semangat.mp4</code> Belum Terdeteksi</div>
-                                <p class="text-[11.5px] text-stone-300 leading-relaxed">
-                                    Simpan file video Anda dengan nama <strong class="text-amber-200">taruna-semangat.mp4</strong> di folder yang sama dengan <code class="font-mono-code">index.html</code>, atau muat langsung dari perangkat Anda untuk uji coba sekarang:
+                                <div class="font-heading font-extrabold text-base text-white">Apresiasi Taruna Precision</div>
+                                <p class="text-xs text-stone-300 leading-relaxed">
+                                    Tetap fokus dan konsisten di setiap kolom. Setiap sesi latihan membawa Anda lebih dekat ke target seleksi!
                                 </p>
                             </div>
-                            <label class="btn-amber px-4 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer shadow-md">
-                                Pilih File Video MP4 Sekarang
-                                <input type="file" accept="video/mp4,video/webm,video/*" onchange="handleLocalCelebrationVideoUpload(event)" class="hidden">
-                            </label>
                         </div>
 
                         <!-- Petunjuk Interaktif Bawah -->
@@ -942,13 +938,6 @@
                         <button type="button" onclick="proceedToFullEvaluation()" class="flex-1 btn-amber py-3 px-5 rounded-xl text-xs sm:text-sm font-heading font-bold shadow-md cursor-pointer">
                             Lihat Evaluasi Lengkap &rarr;
                         </button>
-                    </div>
-
-                    <div class="pt-1 text-center">
-                        <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-400 hover:text-[#FBBF24] cursor-pointer transition">
-                            <span>Ganti pratinjau file video lokal (MP4/WebM)</span>
-                            <input type="file" accept="video/mp4,video/webm,video/*" onchange="handleLocalCelebrationVideoUpload(event)" class="hidden">
-                        </label>
                     </div>
                 </div>
             </div>
@@ -1459,6 +1448,28 @@
                     </div>
                 </div>
 
+                <!-- PENGATURAN VIDEO APRESIASI GLOBAL (OTOMATIS TAMPIL UNTUK SEMUA PESERTA) -->
+                <div class="p-5 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-3">
+                    <div>
+                        <span class="text-[10px] font-mono-code font-bold uppercase text-[#B45309]">MEDIA GLOBAL PASCA-TES</span>
+                        <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Sumber Video Apresiasi Taruna (Otomatis untuk Semua Peserta)</h4>
+                        <p class="text-[11.5px] text-[#6E655D] mt-0.5">
+                            Bawaan otomatis membaca file <code class="font-mono-code text-[#B45309]">taruna-semangat.mp4</code> di repositori GitHub Anda. Atau isi URL langsung (.mp4) dari Supabase Storage / CDN agar semua peserta melihat video yang sama tanpa perlu upload.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                        <div class="sm:col-span-9">
+                            <label class="block text-xs font-semibold text-[#6E655D] mb-1">URL Video MP4 Global (Kosongkan untuk pakai taruna-semangat.mp4 di GitHub)</label>
+                            <input type="url" id="adm-global-video-url" placeholder="https://.../taruna-semangat.mp4" class="w-full px-3 py-2 rounded-xl bg-white border border-[#D6CCBE] font-mono-code text-xs text-[#1F1A17] focus:outline-none focus:border-[#B45309]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="button" onclick="saveGlobalMediaUrlFromAdmin()" class="w-full py-2 px-3.5 rounded-xl bg-[#1E1916] hover:bg-[#332B26] text-white text-xs font-heading font-bold transition cursor-pointer">
+                                Simpan Video Global
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="p-5 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-4">
                     <h4 class="font-heading font-bold text-sm text-[#1F1A17]">Pengaturan Parameter Simulasi</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1619,6 +1630,8 @@
         const STORAGE_KEY_DEVICE = 'pcat_device_lock_v6';
         const STORAGE_KEY_CUSTOM_CLUSTERS = 'pcat_custom_image_clusters_v1';
         const STORAGE_KEY_MAINTENANCE = 'pcat_maintenance_config_v1';
+        const STORAGE_KEY_MEDIA = 'pcat_global_media_v1';
+        const DEFAULT_SUPABASE_VIDEO_URL = 'https://ydauobjtxtgalzbkhlbn.supabase.co/storage/v1/object/public/media/taruna-semangat.mp4.mp4';
 
         // Deklarasikan state global lebih dulu sebelum fungsi yang mengaksesnya dipanggil
         let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
@@ -1626,16 +1639,15 @@
             customGlyphs: []
         };
 
-        let customCatalogClusters = (() => {
+        let globalMediaConfig = (() => {
             try {
-                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_CLUSTERS));
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_MEDIA));
+                const savedUrl = (parsed && typeof parsed.videoUrl === 'string') ? parsed.videoUrl.trim() : '';
                 return {
-                    easy: Array.isArray(parsed && parsed.easy) ? parsed.easy : [],
-                    hard: Array.isArray(parsed && parsed.hard) ? parsed.hard : [],
-                    geo3: Array.isArray(parsed && parsed.geo3) ? parsed.geo3 : []
+                    videoUrl: savedUrl || DEFAULT_SUPABASE_VIDEO_URL
                 };
             } catch (e) {
-                return { easy: [], hard: [], geo3: [] };
+                return { videoUrl: DEFAULT_SUPABASE_VIDEO_URL };
             }
         })();
 
@@ -1653,6 +1665,19 @@
                     message: 'Sistem Precision sedang dalam pemeliharaan & pembaruan bank soal. Silakan kembali beberapa saat lagi.',
                     updatedAt: 0
                 };
+            }
+        })();
+
+        let customCatalogClusters = (() => {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_CLUSTERS));
+                return {
+                    easy: Array.isArray(parsed && parsed.easy) ? parsed.easy : [],
+                    hard: Array.isArray(parsed && parsed.hard) ? parsed.hard : [],
+                    geo3: Array.isArray(parsed && parsed.geo3) ? parsed.geo3 : []
+                };
+            } catch (e) {
+                return { easy: [], hard: [], geo3: [] };
             }
         })();
 
@@ -2240,9 +2265,50 @@
                 fetchDeviceLockFromCloud(),
                 fetchParticipantLogsFromCloud(),
                 fetchCustomClustersFromCloud(),
-                fetchMaintenanceFromCloud(false)
+                fetchMaintenanceFromCloud(false),
+                fetchGlobalMediaFromCloud()
             ]);
             showToast('Data cloud Supabase & Firebase berhasil diperbarui.');
+        }
+
+        async function syncGlobalMediaToCloud() {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/system_media.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        videoUrl: globalMediaConfig.videoUrl || '',
+                        updatedAt: Date.now()
+                    })
+                });
+            } catch (e) {}
+        }
+
+        async function fetchGlobalMediaFromCloud() {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/system_media.json`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data === 'object' && typeof data.videoUrl === 'string') {
+                    globalMediaConfig.videoUrl = data.videoUrl.trim();
+                    localStorage.setItem(STORAGE_KEY_MEDIA, JSON.stringify(globalMediaConfig));
+                    const inp = document.getElementById('adm-global-video-url');
+                    if (inp) inp.value = globalMediaConfig.videoUrl;
+                }
+            } catch (e) {}
+        }
+
+        function saveGlobalMediaUrlFromAdmin() {
+            const inp = document.getElementById('adm-global-video-url');
+            const urlVal = inp ? inp.value.trim() : '';
+            globalMediaConfig.videoUrl = urlVal;
+            localStorage.setItem(STORAGE_KEY_MEDIA, JSON.stringify(globalMediaConfig));
+            syncGlobalMediaToCloud();
+            showToast(urlVal
+                ? 'URL Video Apresiasi Global berhasil disimpan untuk semua peserta!'
+                : 'Reset ke bawaan repositori (taruna-semangat.mp4) untuk semua peserta.');
         }
 
         /* =====================================================================
@@ -4945,7 +5011,6 @@
            LAYAR VIDEO APRESIASI TARUNA & EFEK PETASAN PASCA-TES (SEBELUM EVALUASI)
            ========================================================================= */
         let celebrationMediaState = {
-            customBlobUrl: null,
             isHighScore: false,
             fwAnimId: null,
             fwIntervalId: null,
@@ -5129,53 +5194,54 @@
             updateCelebrationMuteButton();
         }
 
-        function handleLocalCelebrationVideoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            if (celebrationMediaState.customBlobUrl) {
-                URL.revokeObjectURL(celebrationMediaState.customBlobUrl);
-            }
-            celebrationMediaState.customBlobUrl = URL.createObjectURL(file);
-            const video = document.getElementById('celebration-video');
-            const fallback = document.getElementById('celeb-video-fallback');
-            if (video) {
-                video.src = celebrationMediaState.customBlobUrl;
-                video.muted = false;
-                video.currentTime = 0;
-                if (fallback) fallback.classList.add('hidden');
-                video.play().catch(() => {
-                    video.muted = true;
-                    video.play().catch(() => {});
-                }).finally(updateCelebrationMuteButton);
-                triggerCharacterCheer();
-            }
-            event.target.value = '';
-        }
-
         function initCelebrationVideoStage(data) {
             const video = document.getElementById('celebration-video');
             const fallback = document.getElementById('celeb-video-fallback');
             celebrationMediaState.isHighScore = Number(data.finalScore80) >= 60;
 
             if (video) {
+                const globalUrl = (globalMediaConfig && globalMediaConfig.videoUrl && globalMediaConfig.videoUrl.trim())
+                    ? globalMediaConfig.videoUrl.trim()
+                    : DEFAULT_SUPABASE_VIDEO_URL;
                 if (window.PrecisionMediaLoader && typeof window.PrecisionMediaLoader.attachAndPlay === 'function') {
                     window.PrecisionMediaLoader.attachAndPlay(
                         video,
                         fallback,
-                        celebrationMediaState.customBlobUrl,
+                        globalUrl,
                         updateCelebrationMuteButton
                     );
                 } else {
-                    // Fallback aman bila file media-apresiasi.js belum dimuat
-                    if (!celebrationMediaState.customBlobUrl && fallback) {
-                        fallback.classList.remove('hidden');
-                    } else if (celebrationMediaState.customBlobUrl) {
-                        if (fallback) fallback.classList.add('hidden');
-                        video.src = celebrationMediaState.customBlobUrl;
+                    // Fallback mandiri jika media-apresiasi.js belum dimuat: coba jalur Supabase & repositori
+                    const sources = [
+                        globalUrl,
+                        DEFAULT_SUPABASE_VIDEO_URL,
+                        './taruna-semangat.mp4',
+                        './media/taruna-semangat.mp4',
+                        './assets/taruna-semangat.mp4'
+                    ].filter(Boolean);
+                    let idx = 0;
+                    const tryNext = () => {
+                        if (idx >= sources.length) {
+                            if (fallback) fallback.classList.remove('hidden');
+                            updateCelebrationMuteButton();
+                            return;
+                        }
+                        video.onerror = () => tryNext();
+                        video.onloadeddata = () => {
+                            if (fallback) fallback.classList.add('hidden');
+                            updateCelebrationMuteButton();
+                        };
+                        video.src = sources[idx++];
+                        video.load();
                         video.currentTime = 0;
-                        video.play().catch(() => {});
-                    }
-                    updateCelebrationMuteButton();
+                        video.muted = false;
+                        video.play().catch(() => {
+                            video.muted = true;
+                            video.play().catch(() => {});
+                        }).finally(updateCelebrationMuteButton);
+                    };
+                    if (fallback) fallback.classList.add('hidden');
+                    tryNext();
                 }
             }
 
@@ -5677,6 +5743,9 @@
             document.getElementById('adm-col-seconds').value = sysSettings.columnSeconds;
             document.getElementById('adm-custom-glyphs').value = (sysSettings.customGlyphs || []).join(' ');
 
+            const mediaUrlInput = document.getElementById('adm-global-video-url');
+            if (mediaUrlInput) mediaUrlInput.value = (globalMediaConfig && globalMediaConfig.videoUrl) || '';
+
             renderMaintenanceAdminUI();
             renderUploadSlotPreviews();
             renderAdminCustomClustersList();
@@ -5734,6 +5803,7 @@
             fetchParticipantLogsFromCloud();
             fetchCustomClustersFromCloud();
             fetchMaintenanceFromCloud(false);
+            fetchGlobalMediaFromCloud();
 
             if (userState) {
                 switchView('dashboard');
@@ -5748,6 +5818,5 @@
     <script src="bank-soal.js"></script>
     <script src="bank-soal-level3-batch3.js"></script>
     <script src="media-apresiasi.js"></script>
-    <script src="taruna-semangat.mp4"></script>
 </body>
 </html>
