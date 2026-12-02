@@ -197,200 +197,13 @@
             display: block;
         }
 
-        /* ===================================================================== */
-        /* MOTION SISTEM, ANIMASI GRAFIK & ANIMATIC IKON PASCA-TES               */
-        /* ===================================================================== */
-        .fade-in {
-            animation: fadeIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .stagger-item {
-            animation: staggerUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes staggerUp {
-            from { opacity: 0; transform: translateY(14px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .chart-line-anim {
-            stroke-dasharray: 1200;
-            stroke-dashoffset: 1200;
-            animation: drawStroke 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes drawStroke {
-            to { stroke-dashoffset: 0; }
-        }
-
-        .area-fade-anim {
-            opacity: 0;
-            animation: areaFade 0.8s ease-out 0.25s forwards;
-        }
-
-        @keyframes areaFade {
-            to { opacity: 1; }
-        }
-
-        .chart-bar-anim {
-            transform-box: fill-box;
-            transform-origin: bottom center;
-            animation: barGrow 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes barGrow {
-            from { transform: scaleY(0.05); opacity: 0.2; }
-            to { transform: scaleY(1); opacity: 1; }
-        }
-
-        .radar-poly-anim {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: radarBloom 0.82s cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        @keyframes radarBloom {
-            from { transform: scale(0.15); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .pulse-ring {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        @keyframes pulseRing {
-            0%, 100% { transform: scale(1); opacity: 0.28; }
-            50% { transform: scale(1.45); opacity: 0.08; }
-        }
-
-        /* Animatic Motion untuk Ikon Evaluasi Pasca-Tes */
-        .eval-icon-pop {
-            animation: evalIconPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-        }
-
-        @keyframes evalIconPop {
-            0% { opacity: 0; transform: scale(0.45) rotate(-14deg); }
-            72% { opacity: 1; transform: scale(1.12) rotate(4deg); }
-            100% { opacity: 1; transform: scale(1) rotate(0deg); }
-        }
-
-        .anim-trophy-gleam {
-            transform-box: fill-box;
-            transform-origin: bottom center;
-            animation: trophySwing 3.4s ease-in-out 0.7s infinite;
-        }
-
-        @keyframes trophySwing {
-            0%, 72%, 100% { transform: rotate(0deg) scale(1); }
-            80% { transform: rotate(-7deg) scale(1.08); }
-            88% { transform: rotate(7deg) scale(1.08); }
-            94% { transform: rotate(-3deg) scale(1.02); }
-        }
-
-        .anim-chrono-needle {
-            transform-box: fill-box;
-            transform-origin: 12px 13px;
-            animation: chronoSweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        @keyframes chronoSweep {
-            0%, 100% { transform: rotate(0deg); }
-            45% { transform: rotate(42deg); }
-            75% { transform: rotate(-12deg); }
-        }
-
-        .anim-star-float {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: starFloat 2.6s ease-in-out infinite;
-        }
-
-        @keyframes starFloat {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-2.5px) scale(1.08); }
-        }
-
-        .anim-reticle-ping {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: reticlePing 2.2s ease-in-out infinite;
-        }
-
-        @keyframes reticlePing {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.18); opacity: 0.45; }
-        }
-
-        .anim-trend-surge {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: trendSurge 2.4s ease-in-out infinite;
-        }
-
-        @keyframes trendSurge {
-            0%, 100% { transform: translate(0px, 0px); }
-            50% { transform: translate(2px, -2.5px); }
-        }
-
-        .anim-bolt-pulse {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: boltPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes boltPulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.14); opacity: 0.78; }
-        }
-
-        .anim-shield-breath {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: shieldBreath 3s ease-in-out infinite;
-        }
-
-        @keyframes shieldBreath {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.07); }
-        }
-
-        .chart-dot {
-            transition: r 0.18s ease, stroke-width 0.18s ease;
-            cursor: pointer;
-        }
-
-        .chart-dot:hover {
-            r: 6.5;
-            stroke-width: 3;
-        }
-
-        @keyframes pulse-urgent {
-            0%, 100% { color: #DC2626; transform: scale(1); }
-            50% { color: #B45309; transform: scale(1.04); }
-        }
-
-        .urgent-timer {
-            animation: pulse-urgent 0.8s infinite;
-        }
-
-        /* Canvas 3D Karakter Interaktif Pasca-Tes (Sebelum Evaluasi) */
-        #celebration-3d-canvas {
+        .svg-geo-box img {
             width: 100%;
             height: 100%;
+            object-fit: cover;
             display: block;
-            touch-action: none;
-            cursor: grab;
-        }
-
-        #celebration-3d-canvas:active {
-            cursor: grabbing;
+            pointer-events: none;
+            user-select: none;
         }
 
         /* ===================================================================== */
@@ -553,6 +366,59 @@
             animation: championGlow 3.2s ease-in-out infinite;
         }
 
+        /* ===================================================================== */
+        /* LAYAR APRESIASI VIDEO TARUNA, MOTION CAHAYA & EFEK PETASAN            */
+        /* ===================================================================== */
+        .celeb-backdrop {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.24), transparent 46%),
+                radial-gradient(circle at 82% 28%, rgba(180, 83, 9, 0.28), transparent 48%),
+                radial-gradient(circle at 50% 90%, rgba(15, 118, 110, 0.16), transparent 52%),
+                linear-gradient(145deg, #17120F 0%, #261B15 48%, #1A1411 100%);
+        }
+
+        @keyframes celebStageReveal {
+            0% { opacity: 0; transform: translateY(22px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .celeb-stage-motion {
+            animation: celebStageReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes celebFrameGlow {
+            0%, 100% {
+                box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(245, 158, 11, 0.42), 0 0 28px rgba(245, 158, 11, 0.18);
+            }
+            50% {
+                box-shadow: 0 26px 56px -12px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(251, 191, 36, 0.78), 0 0 42px rgba(245, 158, 11, 0.34);
+            }
+        }
+
+        .celeb-video-frame {
+            animation: celebFrameGlow 3.4s ease-in-out infinite;
+        }
+
+        @keyframes celebBeamSweep {
+            0% { transform: translateX(-130%) skewX(-24deg); opacity: 0; }
+            25% { opacity: 0.35; }
+            55% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+            100% { transform: translateX(240%) skewX(-24deg); opacity: 0; }
+        }
+
+        .celeb-beam-overlay {
+            animation: celebBeamSweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s infinite;
+        }
+
+        @keyframes celebSpotlightPulse {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.08); }
+        }
+
+        .celeb-aura-orb {
+            animation: celebSpotlightPulse 4.6s ease-in-out infinite;
+        }
+
         ::-webkit-scrollbar {
             width: 7px;
             height: 7px;
@@ -575,7 +441,7 @@
 <body class="min-h-screen flex flex-col bg-[#F9F7F3] bg-precision-grid text-[#1F1A17] selection:bg-[#B45309] selection:text-white">
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: LANDING & REGISTRASI PESERTA (COMPACT LIST EDITION)           -->
+    <!-- VIEW 1: LANDING & REGISTRASI PESERTA / LOGIN ADMIN SATU BARIS         -->
     <!-- ===================================================================== -->
     <section id="view-landing" class="block min-h-screen flex flex-col justify-between">
         <header class="sticky top-0 z-30 bg-[#1E1916] text-white border-b border-white/10">
@@ -651,17 +517,29 @@
                     </div>
 
                     <div class="lg:col-span-6 fade-in">
-                        <article class="bg-white border border-[#EAE4DA] rounded-2xl p-6 sm:p-8 shadow-[0_8px_30px_rgba(30,25,22,0.06)] flex flex-col gap-6">
+                        <article class="bg-white border border-[#EAE4DA] rounded-2xl p-6 sm:p-8 shadow-[0_8px_30px_rgba(30,25,22,0.06)] flex flex-col gap-5">
                             <header class="flex items-start justify-between gap-4">
                                 <div class="flex flex-col gap-1">
                                     <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-[#1F1A17]">Masuk ke Workspace CAT</h2>
-                                    <p class="text-xs sm:text-sm text-[#6E655D]">Proteksi 1 perangkat = 1 username aktif</p>
+                                    <p class="text-xs sm:text-sm text-[#6E655D]">Pilih akses Login Peserta atau Administrator dalam satu baris</p>
                                 </div>
                                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F766E]/12 text-[#0F766E] border border-[#0F766E]/25 text-xs font-semibold shrink-0">
                                     <span class="w-1.5 h-1.5 rounded-full bg-[#0F766E]"></span>
                                     <span>1× Demo Gratis</span>
                                 </span>
                             </header>
+
+                            <!-- TAB LOGIN PESERTA & LOGIN ADMIN SATU BARIS -->
+                            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
+                                <button type="button" id="tab-login-peserta" onclick="switchLandingAuthTab('peserta')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold bg-[#1E1916] text-white shadow-xs transition cursor-pointer flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4 text-[#FBBF24]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    <span>Login Peserta</span>
+                                </button>
+                                <button type="button" id="tab-login-admin" onclick="switchLandingAuthTab('admin')" class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold text-[#6E655D] hover:text-[#1F1A17] transition cursor-pointer flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4 text-[#B45309]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                    <span>Login Admin</span>
+                                </button>
+                            </div>
 
                             <div id="device-bound-notice" role="alert" class="hidden flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#FEF3C7]/80 border border-[#FDE68A] text-[#92400E]">
                                 <div class="flex items-center gap-2.5 text-xs sm:text-sm">
@@ -753,7 +631,22 @@
                                 </button>
                             </form>
 
-                            <p class="text-xs text-[#6E655D] text-center leading-relaxed">
+                            <!-- FORM LOGIN ADMIN LANGSUNG DI LANDING -->
+                            <form id="landing-admin-form" onsubmit="handleLandingAdminLogin(event)" class="hidden flex flex-col gap-4">
+                                <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] text-xs text-[#6E655D] leading-relaxed">
+                                    Masuk ke <strong class="text-[#1F1A17]">Administrator &amp; Creator Console</strong> untuk mengunggah gambar soal ke Katalog 1–3, memantau peserta, serta mengaktifkan Mode Maintenance.
+                                </div>
+                                <label class="flex flex-col gap-1.5 w-full">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-[#6E655D]">Kode Otorisasi Admin (PIN) *</span>
+                                    <input type="password" id="landing-admin-pin" required placeholder="Masukkan PIN Administrator..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#D6CCBE] font-mono-code text-sm text-[#1F1A17] focus:bg-white focus:border-[#B45309] focus:ring-2 focus:ring-[#B45309]/15 focus:outline-none transition">
+                                </label>
+                                <button type="submit" class="w-full btn-amber inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-heading font-bold text-sm sm:text-base shadow-md cursor-pointer">
+                                    <span>Buka Admin Panel Precision</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                </button>
+                            </form>
+
+                            <p id="landing-policy-note" class="text-xs text-[#6E655D] text-center leading-relaxed">
                                 Kebijakan anti-spam: 1 perangkat terkunci pada 1 username, daerah &amp; instansi agar saldo &amp; kuota tidak terpecah.
                             </p>
                         </article>
@@ -937,27 +830,35 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3.5: LAYAR KARAKTER 3D INTERAKTIF PASCA-TES (SEBELUM EVALUASI)  -->
+    <!-- VIEW 3.5: LAYAR VIDEO APRESIASI TARUNA & EFEK PETASAN PASCA-TES       -->
     <!-- ===================================================================== -->
-    <section id="view-celebration" class="hidden min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 flex items-center">
-        <div class="max-w-5xl w-full mx-auto pro-card-static p-5 sm:p-8 border-t-4 border-[#B45309] space-y-6 fade-in">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE4DA] pb-4">
+    <section id="view-celebration" class="hidden relative min-h-screen py-6 sm:py-10 px-4 sm:px-6 lg:px-8 flex items-center overflow-hidden celeb-backdrop text-white">
+        <!-- Kanvas Efek Petasan / Kembang Api Layar Penuh -->
+        <canvas id="celebration-fireworks-canvas" class="pointer-events-none fixed inset-0 z-50 w-full h-full"></canvas>
+
+        <!-- Ornamen Cahaya Latar Sinematik -->
+        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#F59E0B]/20 blur-3xl celeb-aura-orb"></div>
+        <div class="pointer-events-none absolute -bottom-28 -right-20 w-96 h-96 rounded-full bg-[#B45309]/25 blur-3xl celeb-aura-orb" style="animation-delay: 1.5s"></div>
+
+        <div class="relative z-10 max-w-5xl w-full mx-auto rounded-3xl bg-[#1E1916]/85 backdrop-blur-md border border-[#F59E0B]/35 p-5 sm:p-8 shadow-2xl space-y-6 celeb-stage-motion">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
-                    <span class="px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] text-[#92400E] font-mono-code text-[11px] font-bold">
-                        SESI SELESAI • KALIBRASI APRESIASI KARAKTER 3D
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B45309]/35 border border-[#F59E0B]/50 text-[#FDE68A] font-mono-code text-[11px] font-bold">
+                        <span class="w-2 h-2 rounded-full bg-[#FBBF24] animate-ping"></span>
+                        <span>SESI SELESAI • APRESIASI TARUNA PRECISION</span>
                     </span>
-                    <h2 id="celeb-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-[#1F1A17] mt-1.5">
-                        Semangat ya, <span id="celeb-user-name" class="text-[#B45309]">Peserta</span>!
+                    <h2 id="celeb-heading" class="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                        Semangat ya, <span id="celeb-user-name" class="text-[#FBBF24]">Peserta</span>!
                     </h2>
-                    <p id="celeb-subtext" class="text-xs sm:text-sm text-[#6E655D] mt-0.5">
-                        Usap atau seret karakter 3D di bawah untuk memutar sudut pandangnya!
+                    <p id="celeb-subtext" class="text-xs sm:text-sm text-stone-300 mt-0.5">
+                        Ketuk layar video untuk meluncurkan petasan tambahan &amp; dengarkan semangat dari Taruna!
                     </p>
                 </div>
 
-                <div class="px-5 py-3.5 rounded-2xl bg-[#FAF8F4] border-2 border-[#B45309]/40 text-center min-w-[165px]">
-                    <span class="block text-[10px] font-mono-code uppercase tracking-wider text-[#6E655D]">Nilai Dibawa Karakter</span>
-                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-[#B45309] mt-0.5">
-                        <span id="celeb-score-val">0</span><span class="text-sm font-mono-code text-[#6E655D]"> / 80</span>
+                <div class="px-5 py-3.5 rounded-2xl bg-white/[0.06] border-2 border-[#F59E0B]/55 text-center min-w-[170px] shadow-lg">
+                    <span class="block text-[10px] font-mono-code uppercase tracking-wider text-amber-200/80">Nilai Akhir Sesi</span>
+                    <div class="font-heading text-3xl sm:text-4xl font-extrabold text-[#FBBF24] mt-0.5">
+                        <span id="celeb-score-val">0</span><span class="text-sm font-mono-code text-stone-300"> / 80</span>
                     </div>
                     <span id="celeb-mood-pill" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]">
                         SEMANGAT YA!
@@ -966,46 +867,88 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-[#D6CCBE] bg-gradient-to-b from-[#FAF8F4] to-[#EFE7DC] h-[310px] sm:h-[360px]">
-                    <canvas id="celebration-3d-canvas"></canvas>
+                <!-- Panggung Video 16:9 dengan Motion Sorot Cahaya -->
+                <div class="lg:col-span-7 space-y-3">
+                    <div id="celeb-video-stage" onclick="launchCelebrationBurstFromClick(event)" class="relative rounded-2xl overflow-hidden border-2 border-[#F59E0B]/60 bg-[#120E0C] aspect-video celeb-video-frame cursor-pointer group">
+                        <video id="celebration-video" playsinline preload="auto" class="w-full h-full object-cover"></video>
 
-                    <div class="pointer-events-none absolute top-3.5 left-3.5 px-3 py-2 rounded-xl bg-[#1E1916]/90 text-white border border-[#F59E0B]/40 shadow-md">
-                        <div class="text-[9.5px] font-mono-code uppercase text-amber-300">Papan Nilai Sesi</div>
-                        <div class="font-heading font-extrabold text-base text-white">Skor: <span id="celeb-board-score">0/80</span></div>
-                        <div id="celeb-board-note" class="text-[10px] text-stone-300">Semangat ya! Terus berproses.</div>
-                    </div>
+                        <!-- Efek Kilau Cahaya (Motion Sheen) -->
+                        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+                            <div class="w-1/3 h-full bg-gradient-to-r from-transparent via-amber-200/30 to-transparent celeb-beam-overlay"></div>
+                        </div>
 
-                    <div class="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/85 backdrop-blur border border-[#D6CCBE] text-[10.5px] font-medium text-[#6E655D] whitespace-nowrap">
-                        Seret / Sentuh 3D untuk memutar • Ketuk karakter untuk reaksi
+                        <!-- Vignette Halus di Bawah & Atas agar Teks Terbaca Jelas -->
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+
+                        <!-- Papan Skor Melayang -->
+                        <div class="pointer-events-none absolute top-3 left-3 px-3 py-2 rounded-xl bg-[#1E1916]/85 backdrop-blur-sm text-white border border-[#F59E0B]/45 shadow-md">
+                            <div class="text-[9px] font-mono-code uppercase text-amber-300">Papan Nilai Sesi</div>
+                            <div class="font-heading font-extrabold text-sm sm:text-base text-white">Skor: <span id="celeb-board-score">0/80</span></div>
+                            <div id="celeb-board-note" class="text-[10px] text-stone-300">Semangat ya! Terus melaju.</div>
+                        </div>
+
+                        <!-- Kontrol Suara Video -->
+                        <button type="button" id="celeb-mute-btn" onclick="event.stopPropagation(); toggleCelebrationVideoMute()" class="absolute top-3 right-3 px-3 py-1.5 rounded-xl bg-[#1E1916]/85 hover:bg-[#B45309] backdrop-blur-sm border border-white/20 text-[11px] font-heading font-bold text-white transition cursor-pointer flex items-center gap-1.5">
+                            <span id="celeb-mute-label">Suara Aktif</span>
+                        </button>
+
+                        <!-- Overlay Fallback jika file taruna-semangat.mp4 belum ditaruh di folder -->
+                        <div id="celeb-video-fallback" class="hidden absolute inset-0 bg-[#1E1916]/92 backdrop-blur-sm flex flex-col items-center justify-center p-5 text-center space-y-3" onclick="event.stopPropagation()">
+                            <div class="w-12 h-12 rounded-2xl bg-[#B45309]/30 border border-[#F59E0B]/50 text-[#FBBF24] flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div class="space-y-1 max-w-sm">
+                                <div class="font-heading font-bold text-sm text-white">Video <code class="font-mono-code text-[#FBBF24]">taruna-semangat.mp4</code> Belum Terdeteksi</div>
+                                <p class="text-[11.5px] text-stone-300 leading-relaxed">
+                                    Simpan file video Anda dengan nama <strong class="text-amber-200">taruna-semangat.mp4</strong> di folder yang sama dengan <code class="font-mono-code">index.html</code>, atau muat langsung dari perangkat Anda untuk uji coba sekarang:
+                                </p>
+                            </div>
+                            <label class="btn-amber px-4 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer shadow-md">
+                                Pilih File Video MP4 Sekarang
+                                <input type="file" accept="video/mp4,video/webm,video/*" onchange="handleLocalCelebrationVideoUpload(event)" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- Petunjuk Interaktif Bawah -->
+                        <div class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/65 backdrop-blur border border-white/15 text-[10px] font-medium text-amber-100 whitespace-nowrap">
+                            Ketuk video untuk ledakkan petasan tambahan
+                        </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="p-4 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA] space-y-2">
-                        <div class="text-xs font-mono-code font-bold text-[#B45309] uppercase">Pesan Pendamping Sesi</div>
-                        <p id="celeb-encouragement-msg" class="text-sm text-[#1F1A17] font-medium leading-relaxed">
+                    <div class="p-4 rounded-2xl bg-white/[0.06] border border-white/10 space-y-2">
+                        <div class="text-xs font-mono-code font-bold text-[#FBBF24] uppercase">Pesan Pendamping Taruna</div>
+                        <p id="celeb-encouragement-msg" class="text-sm text-stone-100 font-medium leading-relaxed">
                             Semangat ya! Setiap soal yang sulit melatih ketahanan fokusmu. Terus berproses, kamu pasti bisa!
                         </p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
-                            <span class="text-[#6E655D] block text-[10.5px]">Paket Dikerjakan</span>
-                            <strong id="celeb-packet-label" class="font-mono-code text-sm text-[#1F1A17]">#001</strong>
+                        <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
+                            <span class="text-stone-400 block text-[10.5px]">Paket Dikerjakan</span>
+                            <strong id="celeb-packet-label" class="font-mono-code text-sm text-white">#001</strong>
                         </div>
-                        <div class="p-3.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
-                            <span class="text-[#6E655D] block text-[10.5px]">Kecepatan Respon</span>
-                            <strong id="celeb-rt-label" class="font-mono-code text-sm text-[#0F766E]">0.00 dtk</strong>
+                        <div class="p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
+                            <span class="text-stone-400 block text-[10.5px]">Kecepatan Respon</span>
+                            <strong id="celeb-rt-label" class="font-mono-code text-sm text-emerald-300">0.00 dtk</strong>
                         </div>
                     </div>
 
                     <div class="flex flex-wrap gap-2.5">
-                        <button type="button" onclick="triggerCharacterCheer()" class="flex-1 py-2.5 px-4 rounded-xl border border-[#D6CCBE] bg-white hover:bg-[#FAF8F4] text-xs font-heading font-bold text-[#1F1A17] transition cursor-pointer">
-                            Sapa Karakter 3D
+                        <button type="button" onclick="triggerCharacterCheer()" class="flex-1 py-2.5 px-4 rounded-xl border border-[#F59E0B]/45 bg-white/[0.07] hover:bg-white/[0.14] text-xs font-heading font-bold text-[#FDE68A] transition cursor-pointer">
+                            Putar Ulang &amp; Petasan
                         </button>
                         <button type="button" onclick="proceedToFullEvaluation()" class="flex-1 btn-amber py-3 px-5 rounded-xl text-xs sm:text-sm font-heading font-bold shadow-md cursor-pointer">
                             Lihat Evaluasi Lengkap &rarr;
                         </button>
+                    </div>
+
+                    <div class="pt-1 text-center">
+                        <label class="inline-flex items-center gap-1.5 text-[11px] text-stone-400 hover:text-[#FBBF24] cursor-pointer transition">
+                            <span>Ganti pratinjau file video lokal (MP4/WebM)</span>
+                            <input type="file" accept="video/mp4,video/webm,video/*" onchange="handleLocalCelebrationVideoUpload(event)" class="hidden">
+                        </label>
                     </div>
                 </div>
             </div>
@@ -1329,29 +1272,6 @@
             <button id="btn-process-qris" onclick="addBalance()" class="w-full btn-amber py-3 rounded-xl font-heading font-bold text-sm shadow-md cursor-pointer">
                 Lanjutkan Pembayaran QRIS (Rp 77.000)
             </button>
-                <button onclick="selectTopupNominal(135000, this)" class="topup-nominal-btn w-full p-3.5 rounded-xl border-2 border-[#EAE4DA] bg-[#FAF8F4] flex items-center justify-between text-left transition cursor-pointer">
-                    <div>
-                        <div class="font-heading font-bold text-sm text-[#1F1A17]">Rp 135.000</div>
-                        <div class="text-[11px] text-[#6E655D]">Cukup untuk Paket Simbol Sulit (30× Tes)</div>
-                    </div>
-                    <span class="text-xs font-mono-code font-bold text-[#6E655D]">Pilih</span>
-                </button>
-                <button onclick="selectTopupNominal(200000, this)" class="topup-nominal-btn w-full p-3.5 rounded-xl border-2 border-[#EAE4DA] bg-[#FAF8F4] flex items-center justify-between text-left transition cursor-pointer">
-                    <div>
-                        <div class="font-heading font-bold text-sm text-[#1F1A17]">Rp 200.000</div>
-                        <div class="text-[11px] text-[#6E655D]">Cukup untuk Paket Multi-Pola Kompleks (40× Tes)</div>
-                    </div>
-                    <span class="text-xs font-mono-code font-bold text-[#6E655D]">Pilih</span>
-                </button>
-            </div>
-
-            <div class="bg-[#FAF8F4] border border-[#EAE4DA] rounded-xl p-3 text-[11px] text-[#6E655D] leading-relaxed">
-                <strong>Proteksi Transaksi:</strong> Saldo hanya bertambah setelah pembayaran QRIS terverifikasi lunas oleh Payment Gateway (Midtrans).
-            </div>
-
-            <button id="btn-process-qris" onclick="addBalance()" class="w-full btn-amber py-3 rounded-xl font-heading font-bold text-sm shadow-md cursor-pointer">
-                Lanjutkan Pembayaran QRIS (Rp 75.000)
-            </button>
 
             <div id="qris-sim-box" class="hidden p-4 rounded-xl bg-[#FAF8F4] border-2 border-[#B45309] space-y-3 text-center">
                 <div class="text-xs font-mono-code font-bold text-[#B45309]">MODE SIMULASI QRIS UJI COBA</div>
@@ -1373,8 +1293,8 @@
     <!-- ===================================================================== -->
     <!-- MODAL ADMIN PANEL (PIN: 170208)                                       -->
     <!-- ===================================================================== -->
-    <div id="modal-admin" class="hidden fixed inset-0 z-50 bg-[#1E1916]/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="pro-card-static max-w-4xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto space-y-6 fade-in">
+    <div id="modal-admin" class="hidden fixed inset-0 z-[70] bg-[#1E1916]/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="pro-card-static max-w-5xl w-full p-6 sm:p-8 shadow-2xl max-h-[92vh] overflow-y-auto space-y-6 fade-in">
             <div class="flex items-center justify-between border-b border-[#EAE4DA] pb-4">
                 <div>
                     <span class="text-[11px] font-mono-code uppercase text-[#B45309] font-bold">ADMINISTRATOR &amp; CREATOR CONSOLE</span>
@@ -1409,6 +1329,133 @@
                     <div class="p-4 rounded-2xl bg-[#FAF8F4] border border-[#EAE4DA]">
                         <span class="text-[11px] font-mono-code text-[#6E655D]">RATA-RATA RESPON</span>
                         <div id="adm-stat-avg-rt" class="font-heading text-2xl font-extrabold text-[#0F766E] mt-1">0.00s</div>
+                    </div>
+                </div>
+
+                <!-- KONTROL MODE MAINTENANCE (ANTI-EROR SAAT PEMBARUAN) -->
+                <div class="p-5 rounded-2xl bg-[#1E1916] text-white border border-[#F59E0B]/40 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="adm-maint-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                <span class="text-[10.5px] font-mono-code uppercase tracking-wider text-[#FBBF24] font-bold">SISTEM MAINTENANCE &amp; PROTEKSI EROR</span>
+                            </div>
+                            <h4 class="font-heading font-bold text-sm sm:text-base mt-1">Kendali Mode Pemeliharaan Sistem</h4>
+                            <p class="text-[11.5px] text-stone-300 mt-0.5">
+                                Aktifkan saat Anda sedang mengunggah soal baru atau memperbarui sistem agar peserta tidak mengalami eror mendadak.
+                            </p>
+                        </div>
+                        <button type="button" id="adm-maint-toggle-btn" onclick="toggleMaintenanceModeFromAdmin()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-heading font-bold shrink-0 transition cursor-pointer">
+                            Status: ONLINE (Aktifkan Maintenance)
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end pt-2 border-t border-white/10">
+                        <div class="sm:col-span-9">
+                            <label class="block text-[11px] font-semibold text-stone-300 mb-1">Pesan Informasi untuk Peserta Saat Maintenance</label>
+                            <input type="text" id="adm-maint-message" placeholder="Sistem Precision sedang dalam pemeliharaan & pembaruan bank soal..." class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder:text-stone-400 focus:outline-none focus:border-[#FBBF24]">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="button" onclick="saveMaintenanceMessage()" class="w-full py-2 px-3.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-heading font-bold transition cursor-pointer">
+                                Simpan Pesan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WADAH UPLOAD SOAL GAMBAR (JPG/PNG/WEBP/SVG) & INTEGRASI KATALOG 1, 2, 3 -->
+                <div class="p-5 rounded-2xl bg-[#FAF8F4] border-2 border-[#B45309]/30 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#EAE4DA] pb-3">
+                        <div>
+                            <span class="text-[10px] font-mono-code font-bold uppercase text-[#B45309]">CONTENT MANAGEMENT • UPLOAD SOAL GAMBAR</span>
+                            <h4 class="font-heading font-bold text-base text-[#1F1A17]">Input 1 Rumpun Kolom (5 Gambar A–E) ke Katalog Tujuan</h4>
+                            <p class="text-[11.5px] text-[#6E655D]">Mendukung format JPG, PNG, WebP, GIF, dan SVG. Otomatis terkompresi ringan &amp; masuk ke mesin soal CAT.</p>
+                        </div>
+                        <span id="adm-custom-total-badge" class="px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FDE68A] font-mono-code text-[11px] font-bold text-[#92400E] shrink-0">
+                            0 Rumpun Tersimpan
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-5">
+                            <label class="block text-xs font-semibold text-[#6E655D] mb-1">Katalog Tujuan Soal *</label>
+                            <select id="adm-upload-catalog" class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6CCBE] text-xs font-semibold text-[#1F1A17] focus:outline-none focus:border-[#B45309]">
+                                <option value="easy">Katalog 1 — Simbol &amp; Karakter Kembar (Rp 77.000)</option>
+                                <option value="hard">Katalog 2 — Simbol Sulit &amp; Glif (Rp 140.000)</option>
+                                <option value="geo3" selected>Katalog 3 — Integrasi Multi-Pola Kompleks (Rp 215.000)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-7">
+                            <label class="block text-xs font-semibold text-[#6E655D] mb-1">Nama Rumpun / Label Kolom</label>
+                            <input type="text" id="adm-upload-title" placeholder="Contoh: Rumpun Pola AKPOL #1" class="w-full px-3 py-2.5 rounded-xl bg-white border border-[#D6CCBE] text-xs text-[#1F1A17] focus:outline-none focus:border-[#B45309]">
+                        </div>
+                    </div>
+
+                    <!-- 2 Mode Unggah: 1 File (5 Frame A-E) atau 5 File Terpisah -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="py-3 px-4 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-heading font-bold text-center cursor-pointer transition flex items-center justify-center gap-2 shadow-xs">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm4 0v14m4-14v14m4-14v14"/></svg>
+                            <span>+ Unggah 1 File (5 Frame A–E) — Auto Potong</span>
+                            <input type="file" id="adm-strip-file-input" accept="image/*" onchange="handleStrip5FrameUpload(event)" class="hidden">
+                        </label>
+                        <label class="py-3 px-4 rounded-xl bg-[#1E1916] hover:bg-[#332B26] text-white text-xs font-heading font-bold text-center cursor-pointer transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 shrink-0 text-[#FBBF24]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>+ Pilih 5 File Gambar Terpisah (A–E)</span>
+                            <input type="file" id="adm-bulk-file-input" accept="image/*" multiple onchange="handleBulkClusterImages(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Panel Kalibrasi Potongan Otomatis 1 File -> 5 Frame -->
+                    <div id="adm-strip-calibrator" class="hidden p-3.5 rounded-xl bg-white border border-[#F59E0B]/50 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] font-mono-code font-bold text-[#92400E]">KALIBRASI AUTO-POTONG 1 FILE → 5 FRAME (A–E)</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="applyStripPreset(0, 2)" class="px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#D6CCBE] text-[10.5px] font-bold text-[#1F1A17] cursor-pointer">Tanpa Header (0%)</button>
+                                <button type="button" onclick="applyStripPreset(20, 3)" class="px-2.5 py-1 rounded-lg bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B]/50 text-[10.5px] font-bold text-[#92400E] cursor-pointer">Ada Header A–E (20%)</button>
+                                <button type="button" onclick="applyStripPreset(12, 4)" class="px-2.5 py-1 rounded-lg bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#D6CCBE] text-[10.5px] font-bold text-[#1F1A17] cursor-pointer">Bingkai Tebal (12%)</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <label class="flex flex-col gap-1">
+                                <span class="flex justify-between text-[11px] text-[#6E655D]">
+                                    <span>Potong Header Atas</span>
+                                    <strong id="adm-strip-top-val" class="font-mono-code text-[#B45309]">0%</strong>
+                                </span>
+                                <input type="range" id="adm-strip-top-range" min="0" max="35" value="0" oninput="resliceLoadedStripImage()" class="accent-[#B45309] cursor-pointer">
+                            </label>
+                            <label class="flex flex-col gap-1">
+                                <span class="flex justify-between text-[11px] text-[#6E655D]">
+                                    <span>Pangkas Garis Tepi / Jarak Frame</span>
+                                    <strong id="adm-strip-margin-val" class="font-mono-code text-[#B45309]">2%</strong>
+                                </span>
+                                <input type="range" id="adm-strip-margin-range" min="0" max="12" value="2" oninput="resliceLoadedStripImage()" class="accent-[#B45309] cursor-pointer">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 5 Slot Pratinjau Gambar A - E (Bisa Ganti Per Slot) -->
+                    <div id="adm-upload-slots-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EAE4DA]">
+                        <button type="button" onclick="resetUploadClusterDraft()" class="px-3.5 py-2 rounded-xl border border-[#D6CCBE] bg-white hover:bg-[#FAF8F4] text-xs font-semibold text-[#6E655D] cursor-pointer">
+                            Bersihkan Slot A–E
+                        </button>
+                        <button type="button" onclick="saveCustomImageCluster()" class="btn-amber px-5 py-2.5 rounded-xl text-xs font-heading font-bold shadow-sm cursor-pointer">
+                            Simpan &amp; Kirim Rumpun ke Katalog Tujuan
+                        </button>
+                    </div>
+
+                    <!-- Daftar Rumpun Gambar yang Sudah Terintegrasi ke Katalog -->
+                    <div class="pt-3 border-t border-[#EAE4DA] space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h5 class="font-heading font-bold text-xs sm:text-sm text-[#1F1A17]">Bank Rumpun Gambar Terintegrasi</h5>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="filterAdminCustomCatalog('all')" data-cat-filter="all" class="adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#1E1916] text-white cursor-pointer">Semua</button>
+                                <button type="button" onclick="filterAdminCustomCatalog('easy')" data-cat-filter="easy" class="adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-[#D6CCBE] text-[#6E655D] cursor-pointer">Katalog 1</button>
+                                <button type="button" onclick="filterAdminCustomCatalog('hard')" data-cat-filter="hard" class="adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-[#D6CCBE] text-[#6E655D] cursor-pointer">Katalog 2</button>
+                                <button type="button" onclick="filterAdminCustomCatalog('geo3')" data-cat-filter="geo3" class="adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-[#D6CCBE] text-[#6E655D] cursor-pointer">Katalog 3</button>
+                            </div>
+                        </div>
+                        <div id="adm-saved-clusters-list" class="space-y-2.5 max-h-[260px] overflow-y-auto pr-1"></div>
                     </div>
                 </div>
 
@@ -1454,6 +1501,34 @@
                         </table>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- OVERLAY MODE MAINTENANCE (PROTEKSI ANTI-EROR PESERTA)                 -->
+    <!-- ===================================================================== -->
+    <div id="maintenance-overlay" class="hidden fixed inset-0 z-[60] bg-[#1E1916]/95 backdrop-blur-md flex items-center justify-center p-4 text-white">
+        <div class="max-w-lg w-full rounded-3xl bg-[#27211D] border border-[#F59E0B]/40 p-7 sm:p-8 text-center space-y-5 shadow-2xl fade-in">
+            <div class="w-16 h-16 rounded-2xl bg-[#B45309]/25 border border-[#F59E0B]/50 text-[#FBBF24] flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#B45309]/30 border border-[#F59E0B]/40 text-[#FDE68A] font-mono-code text-[11px] font-bold">
+                    SYSTEM MAINTENANCE ACTIVE
+                </span>
+                <h2 class="font-heading text-2xl font-extrabold text-white">Sistem Sedang Dalam Pemeliharaan</h2>
+                <p id="maintenance-overlay-msg" class="text-sm text-stone-300 leading-relaxed">
+                    Sistem Precision sedang dalam pemeliharaan &amp; pembaruan bank soal. Silakan kembali beberapa saat lagi.
+                </p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="fetchMaintenanceFromCloud(true)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-heading font-bold text-white transition cursor-pointer">
+                    Cek Status Lagi
+                </button>
+                <button type="button" onclick="openAdminModal()" class="px-4 py-2.5 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-xs font-heading font-bold text-white transition cursor-pointer">
+                    Akses Admin (PIN)
+                </button>
             </div>
         </div>
     </div>
@@ -1526,7 +1601,7 @@
     <!-- ===================================================================== -->
     <!-- TOAST NOTIFIKASI                                                      -->
     <!-- ===================================================================== -->
-    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-[#1E1916]/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-xs font-medium flex items-center gap-2.5 fade-in">
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-[80] max-w-sm bg-[#1E1916]/95 backdrop-blur text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-xs font-medium flex items-center gap-2.5 fade-in">
         <span class="w-2 h-2 rounded-full bg-[#FBBF24] shrink-0"></span>
         <span id="toast-message">Notifikasi sistem</span>
     </div>
@@ -1542,12 +1617,48 @@
         const STORAGE_KEY_LOGS = 'pcat_admin_logs_v6';
         const STORAGE_KEY_SETTINGS = 'pcat_sys_settings_v6';
         const STORAGE_KEY_DEVICE = 'pcat_device_lock_v6';
+        const STORAGE_KEY_CUSTOM_CLUSTERS = 'pcat_custom_image_clusters_v1';
+        const STORAGE_KEY_MAINTENANCE = 'pcat_maintenance_config_v1';
 
         // Deklarasikan state global lebih dulu sebelum fungsi yang mengaksesnya dipanggil
         let sysSettings = JSON.parse(localStorage.getItem(STORAGE_KEY_SETTINGS)) || {
             columnSeconds: 60,
             customGlyphs: []
         };
+
+        let customCatalogClusters = (() => {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_CLUSTERS));
+                return {
+                    easy: Array.isArray(parsed && parsed.easy) ? parsed.easy : [],
+                    hard: Array.isArray(parsed && parsed.hard) ? parsed.hard : [],
+                    geo3: Array.isArray(parsed && parsed.geo3) ? parsed.geo3 : []
+                };
+            } catch (e) {
+                return { easy: [], hard: [], geo3: [] };
+            }
+        })();
+
+        let maintenanceConfig = (() => {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_MAINTENANCE));
+                return {
+                    enabled: Boolean(parsed && parsed.enabled),
+                    message: (parsed && parsed.message) || 'Sistem Precision sedang dalam pemeliharaan & pembaruan bank soal. Silakan kembali beberapa saat lagi.',
+                    updatedAt: (parsed && parsed.updatedAt) || 0
+                };
+            } catch (e) {
+                return {
+                    enabled: false,
+                    message: 'Sistem Precision sedang dalam pemeliharaan & pembaruan bank soal. Silakan kembali beberapa saat lagi.',
+                    updatedAt: 0
+                };
+            }
+        })();
+
+        let uploadClusterDraft = [null, null, null, null, null];
+        let loadedStripSourceImage = null;
+        let activeAdminCatalogFilter = 'all';
 
         let userState = JSON.parse(localStorage.getItem(STORAGE_KEY_USER)) || null;
         let participantLogs = JSON.parse(localStorage.getItem(STORAGE_KEY_LOGS)) || [];
@@ -2127,9 +2238,519 @@
                 fetchDeviceAccountFromSupabase(),
                 fetchLeaderboardFromSupabase(),
                 fetchDeviceLockFromCloud(),
-                fetchParticipantLogsFromCloud()
+                fetchParticipantLogsFromCloud(),
+                fetchCustomClustersFromCloud(),
+                fetchMaintenanceFromCloud(false)
             ]);
             showToast('Data cloud Supabase & Firebase berhasil diperbarui.');
+        }
+
+        /* =====================================================================
+           SISTEM MAINTENANCE, LOGIN SATU BARIS & MANAJEMEN UPLOAD SOAL GAMBAR
+           ===================================================================== */
+        function switchLandingAuthTab(mode) {
+            const btnPeserta = document.getElementById('tab-login-peserta');
+            const btnAdmin = document.getElementById('tab-login-admin');
+            const formPeserta = document.getElementById('registration-form');
+            const formAdmin = document.getElementById('landing-admin-form');
+            const notice = document.getElementById('device-bound-notice');
+            const policyNote = document.getElementById('landing-policy-note');
+
+            if (mode === 'admin') {
+                if (btnAdmin) btnAdmin.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold bg-[#1E1916] text-white shadow-xs transition cursor-pointer flex items-center justify-center gap-2';
+                if (btnPeserta) btnPeserta.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold text-[#6E655D] hover:text-[#1F1A17] transition cursor-pointer flex items-center justify-center gap-2';
+                if (formPeserta) formPeserta.classList.add('hidden');
+                if (notice) notice.classList.add('hidden');
+                if (formAdmin) formAdmin.classList.remove('hidden');
+                if (policyNote) policyNote.textContent = 'Akses khusus administrator untuk mengelola bank soal gambar, katalog, dan mode maintenance.';
+                const pinInput = document.getElementById('landing-admin-pin');
+                if (pinInput) {
+                    pinInput.value = '';
+                    pinInput.focus();
+                }
+            } else {
+                if (btnPeserta) btnPeserta.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold bg-[#1E1916] text-white shadow-xs transition cursor-pointer flex items-center justify-center gap-2';
+                if (btnAdmin) btnAdmin.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-heading font-bold text-[#6E655D] hover:text-[#1F1A17] transition cursor-pointer flex items-center justify-center gap-2';
+                if (formAdmin) formAdmin.classList.add('hidden');
+                if (formPeserta) formPeserta.classList.remove('hidden');
+                if (policyNote) policyNote.textContent = 'Kebijakan anti-spam: 1 perangkat terkunci pada 1 username, daerah & instansi agar saldo & kuota tidak terpecah.';
+                updateLandingLockUI();
+            }
+        }
+
+        function handleLandingAdminLogin(e) {
+            e.preventDefault();
+            const pinInput = document.getElementById('landing-admin-pin');
+            const val = pinInput ? pinInput.value.trim() : '';
+            if (val === '170208') {
+                adminUnlocked = true;
+                if (pinInput) pinInput.value = '';
+                openAdminModal();
+                showToast('Login Admin berhasil! Console Manajemen terbuka.');
+            } else {
+                showToast('Kode otorisasi Admin salah!');
+            }
+        }
+
+        function saveMaintenanceLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_MAINTENANCE, JSON.stringify(maintenanceConfig));
+            } catch (e) {}
+        }
+
+        async function syncMaintenanceToCloud() {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/system_maintenance.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(maintenanceConfig)
+                });
+            } catch (e) {}
+        }
+
+        async function fetchMaintenanceFromCloud(notifyUser = false) {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/system_maintenance.json`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data === 'object' && typeof data.enabled === 'boolean') {
+                    maintenanceConfig = {
+                        enabled: Boolean(data.enabled),
+                        message: data.message || maintenanceConfig.message,
+                        updatedAt: data.updatedAt || Date.now()
+                    };
+                    saveMaintenanceLocal();
+                    applyMaintenanceOverlay();
+                    renderMaintenanceAdminUI();
+                    if (notifyUser) {
+                        showToast(maintenanceConfig.enabled ? 'Sistem masih dalam mode maintenance.' : 'Sistem sudah kembali online!');
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function applyMaintenanceOverlay() {
+            const overlay = document.getElementById('maintenance-overlay');
+            const msgEl = document.getElementById('maintenance-overlay-msg');
+            if (msgEl) msgEl.textContent = maintenanceConfig.message;
+
+            const isPrivileged = adminUnlocked || (userState && userState.isOwner);
+            if (overlay) {
+                if (maintenanceConfig.enabled && !isPrivileged) {
+                    overlay.classList.remove('hidden');
+                } else {
+                    overlay.classList.add('hidden');
+                }
+            }
+        }
+
+        function renderMaintenanceAdminUI() {
+            const dot = document.getElementById('adm-maint-dot');
+            const btn = document.getElementById('adm-maint-toggle-btn');
+            const msgInput = document.getElementById('adm-maint-message');
+
+            if (msgInput) msgInput.value = maintenanceConfig.message || '';
+            if (maintenanceConfig.enabled) {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 animate-ping';
+                if (btn) {
+                    btn.className = 'px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-heading font-bold shrink-0 transition cursor-pointer';
+                    btn.textContent = 'Status: MAINTENANCE AKTIF (Matikan)';
+                }
+            } else {
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                if (btn) {
+                    btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-heading font-bold shrink-0 transition cursor-pointer';
+                    btn.textContent = 'Status: ONLINE (Aktifkan Maintenance)';
+                }
+            }
+        }
+
+        function toggleMaintenanceModeFromAdmin() {
+            const msgInput = document.getElementById('adm-maint-message');
+            maintenanceConfig.enabled = !maintenanceConfig.enabled;
+            if (msgInput && msgInput.value.trim()) {
+                maintenanceConfig.message = msgInput.value.trim();
+            }
+            maintenanceConfig.updatedAt = Date.now();
+            saveMaintenanceLocal();
+            syncMaintenanceToCloud();
+            renderMaintenanceAdminUI();
+            applyMaintenanceOverlay();
+            showToast(maintenanceConfig.enabled
+                ? 'Mode Maintenance DIAKTIFKAN. Peserta dialihkan ke layar pemeliharaan.'
+                : 'Mode Maintenance DIMATIKAN. Sistem kembali online untuk peserta.');
+        }
+
+        function saveMaintenanceMessage() {
+            const msgInput = document.getElementById('adm-maint-message');
+            const text = msgInput ? msgInput.value.trim() : '';
+            if (!text) {
+                showToast('Pesan maintenance tidak boleh kosong.');
+                return;
+            }
+            maintenanceConfig.message = text;
+            maintenanceConfig.updatedAt = Date.now();
+            saveMaintenanceLocal();
+            syncMaintenanceToCloud();
+            applyMaintenanceOverlay();
+            showToast('Pesan maintenance berhasil diperbarui.');
+        }
+
+        function compressImageFileToDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type || !file.type.startsWith('image/')) {
+                    reject(new Error('Format file harus berupa gambar (JPG, PNG, WebP, SVG).'));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                reader.onload = (ev) => {
+                    const rawUrl = ev.target.result;
+                    const img = new Image();
+                    img.onerror = () => reject(new Error('Gambar rusak atau tidak valid.'));
+                    img.onload = () => {
+                        try {
+                            const maxDim = 220;
+                            const canvas = document.createElement('canvas');
+                            canvas.width = maxDim;
+                            canvas.height = maxDim;
+                            const ctx = canvas.getContext('2d');
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.fillRect(0, 0, maxDim, maxDim);
+
+                            const scale = Math.min(maxDim / img.width, maxDim / img.height);
+                            const drawW = img.width * scale;
+                            const drawH = img.height * scale;
+                            const dx = (maxDim - drawW) / 2;
+                            const dy = (maxDim - drawH) / 2;
+                            ctx.drawImage(img, dx, dy, drawW, drawH);
+
+                            let compressed = canvas.toDataURL('image/webp', 0.82);
+                            if (!compressed || !compressed.startsWith('data:image/webp')) {
+                                compressed = canvas.toDataURL('image/jpeg', 0.82);
+                            }
+                            resolve(compressed);
+                        } catch (err) {
+                            resolve(rawUrl);
+                        }
+                    };
+                    img.src = rawUrl;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderUploadSlotPreviews() {
+            const grid = document.getElementById('adm-upload-slots-grid');
+            if (!grid) return;
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            grid.innerHTML = letters.map((lbl, idx) => {
+                const imgData = uploadClusterDraft[idx];
+                return `
+                    <div class="p-2.5 rounded-xl bg-white border ${imgData ? 'border-[#B45309]' : 'border-dashed border-[#D6CCBE]'} flex flex-col items-center gap-2">
+                        <div class="w-full flex items-center justify-between">
+                            <span class="w-6 h-5 rounded bg-[#1E1916] text-white font-heading font-bold text-[10.5px] flex items-center justify-center">${lbl}</span>
+                            ${imgData ? `<button type="button" onclick="clearSingleUploadSlot(${idx})" class="text-[10px] text-red-600 hover:underline cursor-pointer">Hapus</button>` : `<span class="text-[10px] text-[#6E655D]">Kosong</span>`}
+                        </div>
+                        <label class="w-full aspect-square rounded-lg bg-[#FAF8F4] border border-[#EAE4DA] flex items-center justify-center overflow-hidden cursor-pointer hover:border-[#B45309] transition">
+                            ${imgData
+                                ? `<img src="${imgData}" alt="Slot ${lbl}" class="w-full h-full object-contain"/>`
+                                : `<span class="text-[10.5px] text-[#6E655D] text-center px-2">+ Unggah<br/>Gambar ${lbl}</span>`
+                            }
+                            <input type="file" accept="image/*" onchange="handleSingleSlotImage(event, ${idx})" class="hidden">
+                        </label>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleSingleSlotImage(event, slotIdx) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            try {
+                const dataUrl = await compressImageFileToDataUrl(file);
+                uploadClusterDraft[slotIdx] = dataUrl;
+                renderUploadSlotPreviews();
+            } catch (err) {
+                showToast(err.message || 'Gagal memuat gambar.');
+            }
+            event.target.value = '';
+        }
+
+        async function handleBulkClusterImages(event) {
+            const files = Array.from(event.target.files || []).slice(0, 5);
+            if (files.length === 0) return;
+            try {
+                loadedStripSourceImage = null;
+                const calBox = document.getElementById('adm-strip-calibrator');
+                if (calBox) calBox.classList.add('hidden');
+                for (let i = 0; i < files.length; i++) {
+                    uploadClusterDraft[i] = await compressImageFileToDataUrl(files[i]);
+                }
+                renderUploadSlotPreviews();
+                showToast(`${files.length} gambar berhasil dimuat ke slot A–E.`);
+            } catch (err) {
+                showToast(err.message || 'Sebagian gambar gagal diproses.');
+            }
+            event.target.value = '';
+        }
+
+        /**
+         * Memuat 1 file gambar horizontal berisi 5 frame (A-E) lalu otomatis
+         * memotongnya menjadi 5 gambar terpisah siap masuk katalog.
+         */
+        function handleStrip5FrameUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type || !file.type.startsWith('image/')) {
+                showToast('Format file harus berupa gambar (JPG, PNG, WebP, atau SVG).');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onerror = () => showToast('Gagal membaca file gambar 5 frame.');
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onerror = () => showToast('Gambar rusak atau tidak dapat diproses.');
+                img.onload = () => {
+                    loadedStripSourceImage = img;
+                    // Deteksi otomatis rasio: jika tinggi relatif besar dibanding 1/5 lebar, kemungkinan ada header A-E
+                    const frameW = img.width / 5;
+                    const aspectRatio = img.height / Math.max(1, frameW);
+                    const defaultTop = aspectRatio > 1.12 ? 18 : 0;
+                    const topRange = document.getElementById('adm-strip-top-range');
+                    const marginRange = document.getElementById('adm-strip-margin-range');
+                    if (topRange) topRange.value = defaultTop;
+                    if (marginRange) marginRange.value = 3;
+
+                    const calBox = document.getElementById('adm-strip-calibrator');
+                    if (calBox) calBox.classList.remove('hidden');
+
+                    const titleInput = document.getElementById('adm-upload-title');
+                    if (titleInput && !titleInput.value.trim()) {
+                        titleInput.value = file.name.replace(/\.[^/.]+$/, '').slice(0, 36);
+                    }
+
+                    resliceLoadedStripImage();
+                    showToast('1 file gambar berhasil dipotong otomatis menjadi 5 frame (A–E)! Sesuaikan slider jika perlu.');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function applyStripPreset(topPct, marginPct) {
+            const topRange = document.getElementById('adm-strip-top-range');
+            const marginRange = document.getElementById('adm-strip-margin-range');
+            if (topRange) topRange.value = topPct;
+            if (marginRange) marginRange.value = marginPct;
+            resliceLoadedStripImage();
+        }
+
+        function resliceLoadedStripImage() {
+            if (!loadedStripSourceImage) return;
+            const topPct = Number((document.getElementById('adm-strip-top-range') || {}).value || 0);
+            const marginPct = Number((document.getElementById('adm-strip-margin-range') || {}).value || 2);
+
+            const topValEl = document.getElementById('adm-strip-top-val');
+            const marginValEl = document.getElementById('adm-strip-margin-val');
+            if (topValEl) topValEl.textContent = `${topPct}%`;
+            if (marginValEl) marginValEl.textContent = `${marginPct}%`;
+
+            const img = loadedStripSourceImage;
+            const segW = img.width / 5;
+            const cropTopPx = img.height * (topPct / 100);
+            const availH = Math.max(10, img.height - cropTopPx);
+            const padX = segW * (marginPct / 100);
+            const padY = availH * (marginPct / 100);
+            const srcW = Math.max(10, segW - padX * 2);
+            const srcH = Math.max(10, availH - padY * 2);
+
+            const outSize = 220;
+            for (let i = 0; i < 5; i++) {
+                const canvas = document.createElement('canvas');
+                canvas.width = outSize;
+                canvas.height = outSize;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, outSize, outSize);
+
+                const sx = i * segW + padX;
+                const sy = cropTopPx + padY;
+
+                // Pertahankan proporsi asli di dalam kotak 220x220
+                const scale = Math.min(outSize / srcW, outSize / srcH);
+                const dw = srcW * scale;
+                const dh = srcH * scale;
+                const dx = (outSize - dw) / 2;
+                const dy = (outSize - dh) / 2;
+                ctx.drawImage(img, sx, sy, srcW, srcH, dx, dy, dw, dh);
+
+                let dataUrl = canvas.toDataURL('image/webp', 0.84);
+                if (!dataUrl || !dataUrl.startsWith('data:image/webp')) {
+                    dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                }
+                uploadClusterDraft[i] = dataUrl;
+            }
+            renderUploadSlotPreviews();
+        }
+
+        function clearSingleUploadSlot(slotIdx) {
+            uploadClusterDraft[slotIdx] = null;
+            renderUploadSlotPreviews();
+        }
+
+        function resetUploadClusterDraft() {
+            uploadClusterDraft = [null, null, null, null, null];
+            loadedStripSourceImage = null;
+            const calBox = document.getElementById('adm-strip-calibrator');
+            if (calBox) calBox.classList.add('hidden');
+            const titleInput = document.getElementById('adm-upload-title');
+            if (titleInput) titleInput.value = '';
+            renderUploadSlotPreviews();
+        }
+
+        function saveCustomClustersLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEY_CUSTOM_CLUSTERS, JSON.stringify(customCatalogClusters));
+                return true;
+            } catch (e) {
+                showToast('Penyimpanan lokal penuh. Hapus rumpun lama sebelum menambah gambar baru.');
+                return false;
+            }
+        }
+
+        async function syncCustomClustersToCloud() {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                await fetch(`${FIREBASE_DB_URL}/custom_catalog_clusters.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(customCatalogClusters)
+                });
+            } catch (e) {}
+        }
+
+        async function fetchCustomClustersFromCloud() {
+            if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes('GANTI_')) return;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/custom_catalog_clusters.json`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    customCatalogClusters = {
+                        easy: Array.isArray(data.easy) ? data.easy : [],
+                        hard: Array.isArray(data.hard) ? data.hard : [],
+                        geo3: Array.isArray(data.geo3) ? data.geo3 : []
+                    };
+                    saveCustomClustersLocal();
+                    renderAdminCustomClustersList();
+                }
+            } catch (e) {}
+        }
+
+        function saveCustomImageCluster() {
+            const missingSlots = uploadClusterDraft
+                .map((v, i) => v ? null : ['A', 'B', 'C', 'D', 'E'][i])
+                .filter(Boolean);
+            if (missingSlots.length > 0) {
+                showToast(`Lengkapi 5 gambar (slot ${missingSlots.join(', ')} masih kosong).`);
+                return;
+            }
+
+            const catKey = (document.getElementById('adm-upload-catalog') || {}).value || 'geo3';
+            const titleRaw = ((document.getElementById('adm-upload-title') || {}).value || '').trim();
+            const catNames = { easy: 'Katalog 1', hard: 'Katalog 2', geo3: 'Katalog 3' };
+            const nextNum = (customCatalogClusters[catKey] || []).length + 1;
+
+            const newCluster = {
+                id: `IMG-${Date.now()}`,
+                catalog: catKey,
+                title: titleRaw || `Rumpun Gambar ${catNames[catKey]} #${nextNum}`,
+                images: [...uploadClusterDraft],
+                createdAt: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+            };
+
+            customCatalogClusters[catKey] = customCatalogClusters[catKey] || [];
+            customCatalogClusters[catKey].unshift(newCluster);
+
+            if (!saveCustomClustersLocal()) {
+                customCatalogClusters[catKey].shift();
+                return;
+            }
+
+            syncCustomClustersToCloud();
+            resetUploadClusterDraft();
+            renderAdminCustomClustersList();
+            showToast(`Rumpun "${newCluster.title}" berhasil dikirim ke ${catNames[catKey]}!`);
+        }
+
+        function deleteCustomImageCluster(catKey, clusterId) {
+            if (!customCatalogClusters[catKey]) return;
+            customCatalogClusters[catKey] = customCatalogClusters[catKey].filter(c => c.id !== clusterId);
+            saveCustomClustersLocal();
+            syncCustomClustersToCloud();
+            renderAdminCustomClustersList();
+            showToast('Rumpun gambar berhasil dihapus dari katalog.');
+        }
+
+        function filterAdminCustomCatalog(filterKey) {
+            activeAdminCatalogFilter = filterKey;
+            document.querySelectorAll('.adm-cat-filter-btn').forEach(btn => {
+                const isAct = btn.getAttribute('data-cat-filter') === filterKey;
+                btn.className = isAct
+                    ? 'adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#1E1916] text-white cursor-pointer'
+                    : 'adm-cat-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-[#D6CCBE] text-[#6E655D] cursor-pointer';
+            });
+            renderAdminCustomClustersList();
+        }
+
+        function renderAdminCustomClustersList() {
+            const container = document.getElementById('adm-saved-clusters-list');
+            const badge = document.getElementById('adm-custom-total-badge');
+            const allList = [
+                ...(customCatalogClusters.easy || []).map(c => ({ ...c, catKey: 'easy', catLabel: 'Katalog 1 (Rp 77rb)' })),
+                ...(customCatalogClusters.hard || []).map(c => ({ ...c, catKey: 'hard', catLabel: 'Katalog 2 (Rp 140rb)' })),
+                ...(customCatalogClusters.geo3 || []).map(c => ({ ...c, catKey: 'geo3', catLabel: 'Katalog 3 (Rp 215rb)' }))
+            ];
+
+            if (badge) badge.textContent = `${allList.length} Rumpun Tersimpan`;
+            if (!container) return;
+
+            const filtered = activeAdminCatalogFilter === 'all'
+                ? allList
+                : allList.filter(c => c.catKey === activeAdminCatalogFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-4 rounded-xl bg-white border border-dashed border-[#D6CCBE] text-center text-xs text-[#6E655D]">Belum ada rumpun gambar unggahan pada filter ini.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => `
+                <div class="p-3 rounded-xl bg-white border border-[#EAE4DA] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] font-mono-code text-[10px] font-bold">${c.catLabel}</span>
+                            <span class="font-heading font-bold text-xs text-[#1F1A17] truncate">${c.title}</span>
+                            <span class="text-[10px] font-mono-code text-[#6E655D]">${c.createdAt || ''}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${(c.images || []).map((src, i) => `
+                                <div class="w-9 h-9 rounded-md border border-[#1E1916] overflow-hidden bg-white shrink-0" title="Item ${['A','B','C','D','E'][i]}">
+                                    <img src="${src}" alt="Mini ${i}" class="w-full h-full object-contain"/>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteCustomImageCluster('${c.catKey}', '${c.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold shrink-0 cursor-pointer">
+                        Hapus
+                    </button>
+                </div>
+            `).join('');
         }
 
         function updateLandingLockUI() {
@@ -3836,6 +4457,20 @@
                     effectiveType = colIndex % 3 === 0 ? 'easy' : colIndex % 3 === 1 ? 'hard' : 'geo3';
                 }
 
+                // Integrasi otomatis rumpun gambar unggahan Admin untuk Katalog 1, 2, atau 3
+                const customImgsForCatalog = (customCatalogClusters && Array.isArray(customCatalogClusters[effectiveType]))
+                    ? customCatalogClusters[effectiveType].filter(c => Array.isArray(c.images) && c.images.length === 5)
+                    : [];
+
+                // Prioritaskan rumpun unggahan Admin muncul pada kolom ujian (kolom genap atau sesuai jumlah rumpun yang diunggah)
+                if (customImgsForCatalog.length > 0 && (colIndex < customImgsForCatalog.length || (packetId + colIndex) % 2 === 0)) {
+                    const pickedCluster = customImgsForCatalog[(packetId + colIndex) % customImgsForCatalog.length];
+                    const imgTags = pickedCluster.images.map((src, idx) =>
+                        `<img src="${src}" alt="Stimulus ${idx + 1}" draggable="false" />`
+                    );
+                    return { isSvg: true, items: shuffleWithRng(imgTags) };
+                }
+
                 if (effectiveType === 'easy') {
                     const pool = [...BANK_SOAL_KECERMATAN.mudah];
                     const row = pool[(packetId + colIndex * 3) % pool.length];
@@ -3881,6 +4516,12 @@
 
         function startExamSession(typeKey) {
             if (!userState) return;
+
+            if (maintenanceConfig.enabled && !adminUnlocked && !userState.isOwner) {
+                applyMaintenanceOverlay();
+                showToast('Sistem sedang dalam mode maintenance. Mohon tunggu sebentar.');
+                return;
+            }
 
             if (!userState.isOwner) {
                 if (typeKey === 'demo' && (userState.quotas.demo <= 0 || deviceLock.demoConsumed)) {
@@ -4301,283 +4942,257 @@
         }
 
         /* =========================================================================
-           LAYAR KARAKTER 3D INTERAKTIF SETELAH SELESAI TES (SEBELUM EVALUASI)
+           LAYAR VIDEO APRESIASI TARUNA & EFEK PETASAN PASCA-TES (SEBELUM EVALUASI)
            ========================================================================= */
-        let celebThreeState = {
-            animId: null,
-            scene: null,
-            camera: null,
-            renderer: null,
-            characterGroup: null,
-            leftArm: null,
-            rightArm: null,
-            headGroup: null,
-            isDragging: false,
-            prevX: 0,
-            prevY: 0,
-            rotY: 0,
-            rotX: 0.08,
-            cheerBoost: 1.0,
-            isHighScore: false
+        let celebrationMediaState = {
+            customBlobUrl: null,
+            isHighScore: false,
+            fwAnimId: null,
+            fwIntervalId: null,
+            rockets: [],
+            particles: [],
+            resizeBound: false
         };
 
-        function createScoreSignTexture(score80, isHighScore, subtitleText) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 512;
-            canvas.height = 256;
-            const ctx = canvas.getContext('2d');
-
-            ctx.fillStyle = isHighScore ? '#1E1916' : '#29221E';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = isHighScore ? '#FBBF24' : '#F59E0B';
-            ctx.lineWidth = 10;
-            ctx.strokeRect(12, 12, canvas.width - 24, canvas.height - 24);
-
-            ctx.fillStyle = '#FBBF24';
-            ctx.font = 'bold 28px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.fillText(isHighScore ? 'SKOR MANTAP!' : 'SEMANGAT YA!', canvas.width / 2, 64);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '800 86px "Plus Jakarta Sans", sans-serif';
-            ctx.fillText(`${score80} / 80`, canvas.width / 2, 158);
-
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = '600 24px "Inter", sans-serif';
-            ctx.fillText(subtitleText, canvas.width / 2, 210);
-
-            const tex = new THREE.CanvasTexture(canvas);
-            tex.needsUpdate = true;
-            return tex;
+        function resizeFireworksCanvas() {
+            const canvas = document.getElementById('celebration-fireworks-canvas');
+            if (!canvas) return;
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
 
-        function initCelebration3DScene(data) {
-            const canvas = document.getElementById('celebration-3d-canvas');
-            if (!canvas || typeof THREE === 'undefined') return;
+        function spawnFireworkExplosion(x, y, particleCount = 46) {
+            const palette = ['#FBBF24', '#F59E0B', '#FDE68A', '#FFFFFF', '#FB7185', '#34D399', '#38BDF8'];
+            const primary = palette[Math.floor(Math.random() * palette.length)];
+            const secondary = palette[Math.floor(Math.random() * palette.length)];
 
-            if (celebThreeState.animId) {
-                cancelAnimationFrame(celebThreeState.animId);
-                celebThreeState.animId = null;
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (Math.PI * 2 * i) / particleCount + (Math.random() - 0.5) * 0.25;
+                const speed = 2.2 + Math.random() * 5.8;
+                celebrationMediaState.particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.013 + Math.random() * 0.014,
+                    size: 1.8 + Math.random() * 2.6,
+                    color: i % 3 === 0 ? secondary : primary,
+                    sparkle: Math.random() > 0.45
+                });
             }
-            if (celebThreeState.renderer) {
-                celebThreeState.renderer.dispose();
-            }
+        }
 
-            const width = canvas.clientWidth || 520;
-            const height = canvas.clientHeight || 340;
-            const isHighScore = Number(data.finalScore80) >= 60;
-            celebThreeState.isHighScore = isHighScore;
-            celebThreeState.rotY = 0;
-            celebThreeState.rotX = 0.06;
-            celebThreeState.cheerBoost = 1.0;
+        function launchFireworkRocket(targetX, targetY) {
+            const w = window.innerWidth || 1024;
+            const h = window.innerHeight || 720;
+            const tx = typeof targetX === 'number' ? targetX : (w * 0.14 + Math.random() * w * 0.72);
+            const ty = typeof targetY === 'number' ? targetY : (h * 0.12 + Math.random() * h * 0.42);
+            const sx = tx + (Math.random() - 0.5) * 140;
+            const sy = h + 10;
 
-            const scene = new THREE.Scene();
-            const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-            camera.position.set(0.15, 1.35, 5.8);
-            camera.lookAt(0, 1.05, 0);
+            celebrationMediaState.rockets.push({
+                x: sx,
+                y: sy,
+                tx,
+                ty,
+                vx: (tx - sx) / 26,
+                vy: (ty - sy) / 26,
+                life: 0,
+                maxLife: 26,
+                color: Math.random() > 0.4 ? '#FBBF24' : '#FDE68A'
+            });
+        }
 
-            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-            renderer.setSize(width, height, false);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        function startCelebrationFireworks() {
+            stopCelebrationFireworks();
+            const canvas = document.getElementById('celebration-fireworks-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
-            const ambient = new THREE.AmbientLight(0xfffbeb, 0.95);
-            scene.add(ambient);
-
-            const keyLight = new THREE.DirectionalLight(0xfbbf24, 1.15);
-            keyLight.position.set(3, 5, 4);
-            scene.add(keyLight);
-
-            const rimLight = new THREE.DirectionalLight(0xd97706, 0.55);
-            rimLight.position.set(-4, 2, -2);
-            scene.add(rimLight);
-
-            const group = new THREE.Group();
-            group.position.set(-0.78, -1.08, 0);
-            scene.add(group);
-
-            const uniformMat = new THREE.MeshStandardMaterial({ color: 0x3b2c25, roughness: 0.5, metalness: 0.08 });
-            const pantsMat = new THREE.MeshStandardMaterial({ color: 0x2a1f1a, roughness: 0.56, metalness: 0.06 });
-            const goldTrimMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.68 });
-            const skinMat = new THREE.MeshStandardMaterial({ color: 0xd99b6c, roughness: 0.5 });
-            const hairMat = new THREE.MeshStandardMaterial({ color: 0x181412, roughness: 0.62 });
-            const eyeMat = new THREE.MeshStandardMaterial({ color: 0x1a1412, roughness: 0.25 });
-            const eyebrowMat = new THREE.MeshStandardMaterial({ color: 0x221b17, roughness: 0.6 });
-            const shoeMat = new THREE.MeshStandardMaterial({ color: 0x121010, roughness: 0.18, metalness: 0.42 });
-            const epauletMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.45 });
-
-            const leftShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
-            leftShoe.position.set(-0.22, 0.07, 0.06);
-            const rightShoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.44), shoeMat);
-            rightShoe.position.set(0.22, 0.07, 0.06);
-
-            const legGeo = new THREE.CylinderGeometry(0.145, 0.125, 0.98, 20);
-            const leftLeg = new THREE.Mesh(legGeo, pantsMat);
-            leftLeg.position.set(-0.22, 0.58, 0);
-            const rightLeg = new THREE.Mesh(legGeo, pantsMat);
-            rightLeg.position.set(0.22, 0.58, 0);
-            group.add(leftShoe, rightShoe, leftLeg, rightLeg);
-
-            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.49, 1.06, 26), uniformMat);
-            torso.position.y = 1.52;
-            const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.245, 0.275, 0.17, 22), uniformMat);
-            collar.position.y = 2.08;
-            const collarGold = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.032, 0.04), goldTrimMat);
-            collarGold.position.set(0, 2.08, 0.23);
-
-            const leftEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
-            leftEpaulet.position.set(-0.46, 2.02, 0);
-            leftEpaulet.rotation.z = -0.18;
-            const rightEpaulet = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.065, 0.15), epauletMat);
-            rightEpaulet.position.set(0.46, 2.02, 0);
-            rightEpaulet.rotation.z = 0.18;
-
-            group.add(torso, collar, collarGold, leftEpaulet, rightEpaulet);
-
-            for (let b = 0; b < 4; b++) {
-                const btn = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 14), goldTrimMat);
-                btn.position.set(0, 1.84 - b * 0.2, 0.45);
-                group.add(btn);
+            resizeFireworksCanvas();
+            if (!celebrationMediaState.resizeBound) {
+                window.addEventListener('resize', resizeFireworksCanvas);
+                celebrationMediaState.resizeBound = true;
             }
 
-            const headGroup = new THREE.Group();
-            headGroup.position.y = 2.45;
-            group.add(headGroup);
+            // Gelombang pembuka petasan saat layar muncul
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => launchFireworkRocket(), i * 240);
+            }
 
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 28), skinMat);
-            head.scale.set(0.94, 1.08, 0.96);
-            headGroup.add(head);
-
-            const hair = new THREE.Mesh(new THREE.SphereGeometry(0.358, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.56), hairMat);
-            hair.position.set(0, 0.04, -0.02);
-            headGroup.add(hair);
-
-            const leftBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
-            leftBrow.position.set(-0.11, 0.095, 0.315);
-            const rightBrow = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.024, 0.03), eyebrowMat);
-            rightBrow.position.set(0.11, 0.095, 0.315);
-
-            const leftEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
-            leftEye.position.set(-0.11, 0.02, 0.31);
-            const rightEye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 12), eyeMat);
-            rightEye.position.set(0.11, 0.02, 0.31);
-
-            const smile = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 10, 20, Math.PI), eyeMat);
-            smile.position.set(0, -0.11, 0.31);
-            smile.rotation.z = Math.PI;
-            headGroup.add(leftBrow, rightBrow, leftEye, rightEye, smile);
-
-            const armGeo = new THREE.CylinderGeometry(0.1, 0.09, 0.78, 16);
-            const handGeo = new THREE.SphereGeometry(0.1, 14, 14);
-
-            const leftArm = new THREE.Group();
-            leftArm.position.set(-0.54, 1.92, 0);
-            const lSleeve = new THREE.Mesh(armGeo, uniformMat);
-            lSleeve.position.y = -0.35;
-            const lHand = new THREE.Mesh(handGeo, skinMat);
-            lHand.position.y = -0.76;
-            leftArm.add(lSleeve, lHand);
-
-            const rightArm = new THREE.Group();
-            rightArm.position.set(0.54, 1.92, 0);
-            const rSleeve = new THREE.Mesh(armGeo, uniformMat);
-            rSleeve.position.y = -0.35;
-            const rHand = new THREE.Mesh(handGeo, skinMat);
-            rHand.position.y = -0.76;
-            rightArm.add(rSleeve, rHand);
-
-            group.add(leftArm, rightArm);
-
-            const signGroup = new THREE.Group();
-            signGroup.position.set(1.36, 1.48, 0.25);
-            group.add(signGroup);
-
-            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.55, 12), goldTrimMat);
-            pole.position.set(-0.78, -0.35, -0.05);
-            signGroup.add(pole);
-
-            const signTex = createScoreSignTexture(
-                data.finalScore80,
-                isHighScore,
-                isHighScore ? 'Keren! Pertahankan!' : 'Semangat ya!'
-            );
-            const signMat = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.35 });
-            const signBoard = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.92, 0.08), signMat);
-            signGroup.add(signBoard);
-
-            const onPointerDown = (clientX, clientY) => {
-                celebThreeState.isDragging = true;
-                celebThreeState.prevX = clientX;
-                celebThreeState.prevY = clientY;
-                celebThreeState.cheerBoost = Math.min(2.2, celebThreeState.cheerBoost + 0.65);
-            };
-            const onPointerMove = (clientX, clientY) => {
-                if (!celebThreeState.isDragging) return;
-                const dx = clientX - celebThreeState.prevX;
-                const dy = clientY - celebThreeState.prevY;
-                celebThreeState.rotY += dx * 0.012;
-                celebThreeState.rotX = Math.max(-0.45, Math.min(0.45, celebThreeState.rotX + dy * 0.008));
-                celebThreeState.prevX = clientX;
-                celebThreeState.prevY = clientY;
-            };
-            const onPointerUp = () => {
-                celebThreeState.isDragging = false;
-            };
-
-            canvas.onmousedown = (e) => onPointerDown(e.clientX, e.clientY);
-            window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY));
-            window.addEventListener('mouseup', onPointerUp);
-
-            canvas.ontouchstart = (e) => {
-                if (e.touches.length > 0) onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchmove = (e) => {
-                if (e.touches.length > 0) onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
-            };
-            canvas.ontouchend = onPointerUp;
-
-            celebThreeState.scene = scene;
-            celebThreeState.camera = camera;
-            celebThreeState.renderer = renderer;
-            celebThreeState.characterGroup = group;
-            celebThreeState.leftArm = leftArm;
-            celebThreeState.rightArm = rightArm;
-            celebThreeState.headGroup = headGroup;
-
-            let t = 0;
-            function animate3D() {
-                celebThreeState.animId = requestAnimationFrame(animate3D);
-                t += 0.045;
-                celebThreeState.cheerBoost = Math.max(1.0, celebThreeState.cheerBoost - 0.012);
-
-                const bounceAmp = isHighScore ? 0.18 * celebThreeState.cheerBoost : 0.08 * celebThreeState.cheerBoost;
-                group.position.y = -1.05 + Math.abs(Math.sin(t * (isHighScore ? 1.8 : 1.1))) * bounceAmp;
-
-                if (!celebThreeState.isDragging) {
-                    celebThreeState.rotY += 0.005;
+            // Luncurkan petasan berkala selama layar apresiasi terbuka
+            celebrationMediaState.fwIntervalId = setInterval(() => {
+                launchFireworkRocket();
+                if (Math.random() > 0.45) {
+                    setTimeout(() => launchFireworkRocket(), 180);
                 }
-                group.rotation.y = celebThreeState.rotY;
-                group.rotation.x = celebThreeState.rotX;
+            }, 1050);
 
-                if (isHighScore) {
-                    leftArm.rotation.z = -2.35 + Math.sin(t * 2.8) * 0.35;
-                    rightArm.rotation.z = 2.25 - Math.sin(t * 2.8) * 0.35;
-                    headGroup.rotation.z = Math.sin(t * 1.8) * 0.12;
+            function tickFireworks() {
+                celebrationMediaState.fwAnimId = requestAnimationFrame(tickFireworks);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Update & gambar roket petasan
+                for (let i = celebrationMediaState.rockets.length - 1; i >= 0; i--) {
+                    const r = celebrationMediaState.rockets[i];
+                    r.x += r.vx;
+                    r.y += r.vy;
+                    r.life += 1;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+                    ctx.fillStyle = r.color;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = '#F59E0B';
+                    ctx.fill();
+                    ctx.restore();
+
+                    if (r.life >= r.maxLife) {
+                        spawnFireworkExplosion(r.x, r.y, celebrationMediaState.isHighScore ? 56 : 42);
+                        celebrationMediaState.rockets.splice(i, 1);
+                    }
+                }
+
+                // Update & gambar percikan ledakan petasan
+                for (let i = celebrationMediaState.particles.length - 1; i >= 0; i--) {
+                    const p = celebrationMediaState.particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vx *= 0.965;
+                    p.vy = p.vy * 0.965 + 0.075;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        celebrationMediaState.particles.splice(i, 1);
+                        continue;
+                    }
+
+                    const flicker = p.sparkle && Math.random() > 0.6 ? 0.55 : 1;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha * flicker);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+            tickFireworks();
+        }
+
+        function stopCelebrationFireworks() {
+            if (celebrationMediaState.fwAnimId) {
+                cancelAnimationFrame(celebrationMediaState.fwAnimId);
+                celebrationMediaState.fwAnimId = null;
+            }
+            if (celebrationMediaState.fwIntervalId) {
+                clearInterval(celebrationMediaState.fwIntervalId);
+                celebrationMediaState.fwIntervalId = null;
+            }
+            celebrationMediaState.rockets = [];
+            celebrationMediaState.particles = [];
+            const canvas = document.getElementById('celebration-fireworks-canvas');
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function launchCelebrationBurstFromClick(event) {
+            if (!event) {
+                launchFireworkRocket();
+                return;
+            }
+            spawnFireworkExplosion(event.clientX, event.clientY, 54);
+            launchFireworkRocket();
+        }
+
+        function updateCelebrationMuteButton() {
+            const video = document.getElementById('celebration-video');
+            const lbl = document.getElementById('celeb-mute-label');
+            if (!video || !lbl) return;
+            lbl.textContent = video.muted ? 'Nyalakan Suara' : 'Suara Aktif';
+        }
+
+        function toggleCelebrationVideoMute() {
+            const video = document.getElementById('celebration-video');
+            if (!video) return;
+            video.muted = !video.muted;
+            if (video.paused) {
+                video.play().catch(() => {});
+            }
+            updateCelebrationMuteButton();
+        }
+
+        function handleLocalCelebrationVideoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (celebrationMediaState.customBlobUrl) {
+                URL.revokeObjectURL(celebrationMediaState.customBlobUrl);
+            }
+            celebrationMediaState.customBlobUrl = URL.createObjectURL(file);
+            const video = document.getElementById('celebration-video');
+            const fallback = document.getElementById('celeb-video-fallback');
+            if (video) {
+                video.src = celebrationMediaState.customBlobUrl;
+                video.muted = false;
+                video.currentTime = 0;
+                if (fallback) fallback.classList.add('hidden');
+                video.play().catch(() => {
+                    video.muted = true;
+                    video.play().catch(() => {});
+                }).finally(updateCelebrationMuteButton);
+                triggerCharacterCheer();
+            }
+            event.target.value = '';
+        }
+
+        function initCelebrationVideoStage(data) {
+            const video = document.getElementById('celebration-video');
+            const fallback = document.getElementById('celeb-video-fallback');
+            celebrationMediaState.isHighScore = Number(data.finalScore80) >= 60;
+
+            if (video) {
+                if (window.PrecisionMediaLoader && typeof window.PrecisionMediaLoader.attachAndPlay === 'function') {
+                    window.PrecisionMediaLoader.attachAndPlay(
+                        video,
+                        fallback,
+                        celebrationMediaState.customBlobUrl,
+                        updateCelebrationMuteButton
+                    );
                 } else {
-                    leftArm.rotation.z = -0.35 + Math.sin(t * 1.4) * 0.14;
-                    rightArm.rotation.z = 1.45 + Math.sin(t * 1.6) * 0.25;
-                    headGroup.rotation.z = Math.sin(t * 1.2) * 0.08;
+                    // Fallback aman bila file media-apresiasi.js belum dimuat
+                    if (!celebrationMediaState.customBlobUrl && fallback) {
+                        fallback.classList.remove('hidden');
+                    } else if (celebrationMediaState.customBlobUrl) {
+                        if (fallback) fallback.classList.add('hidden');
+                        video.src = celebrationMediaState.customBlobUrl;
+                        video.currentTime = 0;
+                        video.play().catch(() => {});
+                    }
+                    updateCelebrationMuteButton();
                 }
-
-                renderer.render(scene, camera);
             }
-            animate3D();
+
+            startCelebrationFireworks();
         }
 
         function triggerCharacterCheer() {
-            celebThreeState.cheerBoost = 2.2;
-            showToast(celebThreeState.isHighScore
-                ? 'Karakter 3D ikut bersorak merayakan nilai bagusmu!'
+            const video = document.getElementById('celebration-video');
+            if (video) {
+                video.currentTime = 0;
+                video.play().catch(() => {});
+            }
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => launchFireworkRocket(), i * 180);
+            }
+            showToast(celebrationMediaState.isHighScore
+                ? 'Keren! Petasan & sorakan Taruna merayakan nilai bagusmu!'
                 : 'Semangat ya! Terus berlatih, kamu pasti bisa!');
         }
 
@@ -4585,7 +5200,8 @@
             const isHigh = Number(data.finalScore80) >= 60;
             const userName = userState ? userState.name : 'Peserta';
 
-            document.getElementById('celeb-user-name').textContent = userName;
+            const nameEl = document.getElementById('celeb-user-name');
+            if (nameEl) nameEl.textContent = userName;
             document.getElementById('celeb-score-val').textContent = data.finalScore80;
             document.getElementById('celeb-board-score').textContent = `${data.finalScore80}/80`;
             document.getElementById('celeb-packet-label').textContent = `#${String(data.packetId).padStart(3, '0')}`;
@@ -4597,13 +5213,13 @@
             const boardNote = document.getElementById('celeb-board-note');
 
             if (isHigh) {
-                heading.innerHTML = `Luar Biasa &amp; Senang Sekali, <span class="text-[#B45309]">${userName}</span>!`;
+                heading.innerHTML = `Luar Biasa &amp; Bangga Sekali, <span class="text-[#FBBF24]">${userName}</span>!`;
                 moodPill.textContent = 'NILAI BAGUS • SELAMAT!';
                 moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
                 msgEl.textContent = `Nilai ${data.finalScore80}/80 menunjukkan fokusmu sangat solid! Yuk cek rincian grafik dan kekuatan per kolom di halaman evaluasi.`;
                 boardNote.textContent = 'Hebat! Nilai bagus tercapai.';
             } else {
-                heading.innerHTML = `Semangat Ya, <span class="text-[#B45309]">${userName}</span>!`;
+                heading.innerHTML = `Semangat Ya, <span class="text-[#FBBF24]">${userName}</span>!`;
                 moodPill.textContent = 'SEMANGAT YA!';
                 moodPill.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]';
                 msgEl.textContent = `Semangat ya! Soal kecermatan memang menantang. Nilai ${data.finalScore80}/80 ini jadi pijakan awal untuk terus naik di sesi berikutnya.`;
@@ -4611,14 +5227,15 @@
             }
 
             switchView('celebration');
-            requestAnimationFrame(() => initCelebration3DScene(data));
+            requestAnimationFrame(() => initCelebrationVideoStage(data));
         }
 
         function proceedToFullEvaluation() {
-            if (celebThreeState.animId) {
-                cancelAnimationFrame(celebThreeState.animId);
-                celebThreeState.animId = null;
+            const video = document.getElementById('celebration-video');
+            if (video) {
+                try { video.pause(); } catch (e) {}
             }
+            stopCelebrationFireworks();
             if (lastEvaluationData) {
                 renderEvaluationReport(lastEvaluationData);
             }
@@ -4950,17 +5567,20 @@
         }
 
         function backToDashboard() {
+            stopCelebrationFireworks();
             switchView('dashboard');
             updateDashboardUI();
         }
 
         function openCoachingFromResult() {
+            stopCelebrationFireworks();
             activeDashTab = 'coaching';
             switchView('dashboard');
             updateDashboardUI();
         }
 
         function retrySameModule() {
+            stopCelebrationFireworks();
             startExamSession(examSession.typeKey || 'demo');
         }
 
@@ -5020,6 +5640,7 @@
 
         function closeAdminModal() {
             document.getElementById('modal-admin').classList.add('hidden');
+            applyMaintenanceOverlay();
         }
 
         function verifyAdminPassword(e) {
@@ -5029,6 +5650,7 @@
                 adminUnlocked = true;
                 document.getElementById('admin-auth-gate').classList.add('hidden');
                 document.getElementById('admin-dashboard-content').classList.remove('hidden');
+                applyMaintenanceOverlay();
                 refreshAllCloudData();
                 renderAdminDashboard();
                 showToast('Akses Admin Panel berhasil dibuka.');
@@ -5054,6 +5676,10 @@
 
             document.getElementById('adm-col-seconds').value = sysSettings.columnSeconds;
             document.getElementById('adm-custom-glyphs').value = (sysSettings.customGlyphs || []).join(' ');
+
+            renderMaintenanceAdminUI();
+            renderUploadSlotPreviews();
+            renderAdminCustomClustersList();
 
             const tbody = document.getElementById('admin-logs-tbody');
             if (participantLogs.length === 0) {
@@ -5101,10 +5727,13 @@
             if (dashSlot) dashSlot.innerHTML = renderPrecisionLogoMarkup('dash');
 
             updateLandingLockUI();
+            applyMaintenanceOverlay();
             fetchDeviceAccountFromSupabase();
             fetchLeaderboardFromSupabase();
             fetchDeviceLockFromCloud();
             fetchParticipantLogsFromCloud();
+            fetchCustomClustersFromCloud();
+            fetchMaintenanceFromCloud(false);
 
             if (userState) {
                 switchView('dashboard');
@@ -5114,9 +5743,10 @@
             }
         })();
     </script>
-     <script src="bank-soal.js"></script>
-    <script src="bank-soal-level3-batch3.js"></script>
+    <!-- Bank Soal & Media Eksternal Terpisah & Terstruktur -->
     <script src="bank-soal-level1-2.js"></script>
-    
+    <script src="bank-soal.js"></script>
+    <script src="bank-soal-level3-batch3.js"></script>
+    <script src="media-apresiasi.js"></script>
 </body>
 </html>
