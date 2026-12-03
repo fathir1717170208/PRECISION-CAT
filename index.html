@@ -1051,7 +1051,7 @@
 
             <!-- 2. RINCIAN KOLOM (KIRI) & GRAFIK BATANG JAWABAN BENAR PER KOLOM (KANAN) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Tabel Rincian Kolom 1-10 + Baris Total (Bergaya Presisi Ringkas) -->
+                <!-- Tabel Rincian Kolom 1-10 + Baris Total -->
                 <div class="lg:col-span-6 pro-card-static p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div class="flex items-center justify-between">
                         <div>
@@ -1114,7 +1114,7 @@
                         <div class="p-3 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA]">
                             <span class="text-[10px] font-mono-code uppercase font-bold text-[#0F766E] block">Proyeksi Berikutnya</span>
                             <div id="res-forecast-score" class="font-heading font-extrabold text-sm text-[#1F1A17] mt-0.5">0 – 0 / 80</div>
-                            <p id="res-forecast-note" class="text-[10.5px] text-[#6E655D] mt-0.5 truncate">Jaga ritme K6–K10</p>
+                            <p id="res-forecast-note" class="text-[10px] text-[#6E655D] mt-0.5 truncate">Jaga ritme K6–K10</p>
                         </div>
                     </div>
                 </div>
@@ -1217,7 +1217,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MODAL TOP-UP SALDO QRIS (MIDTRANS + SIMULASI UJI COBA)                -->
+    <!-- MODAL TOP-UP SALDO QRIS (MIDTRANS QRIS)                               -->
     <!-- ===================================================================== -->
     <div id="modal-topup" class="hidden fixed inset-0 z-50 bg-[#1E1916]/65 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="pro-card-static max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 fade-in">
@@ -1262,19 +1262,9 @@
                 Lanjutkan Pembayaran QRIS (Rp 77.000)
             </button>
 
-            <div id="qris-sim-box" class="hidden p-4 rounded-xl bg-[#FAF8F4] border-2 border-[#B45309] space-y-3 text-center">
-                <div class="text-xs font-mono-code font-bold text-[#B45309]">MODE SIMULASI QRIS UJI COBA</div>
-                <p id="qris-sim-info" class="text-xs text-[#6E655D]">
-                    Gateway pembayaran dalam mode simulasi uji coba. Konfirmasi pembayaran simulasi di bawah untuk menguji penambahan saldo &amp; pembelian paket.
-                </p>
-                <div class="flex gap-2">
-                    <button type="button" onclick="cancelSimulatedQris()" class="flex-1 py-2 rounded-lg border border-[#D6CCBE] text-xs font-semibold text-[#1F1A17] cursor-pointer">
-                        Batal
-                    </button>
-                    <button type="button" onclick="confirmSimulatedQris()" class="flex-1 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer">
-                        Konfirmasi Lunas
-                    </button>
-                </div>
+            <div id="qris-error-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 space-y-1.5">
+                <div class="font-heading font-bold text-red-900">Gagal Membuka Pop-Up QRIS Midtrans</div>
+                <p id="qris-error-detail" class="leading-relaxed"></p>
             </div>
         </div>
     </div>
@@ -4285,12 +4275,13 @@
         async function addBalance() {
             if (!userState) return;
             const btn = document.getElementById('btn-process-qris');
-            const simBox = document.getElementById('qris-sim-box');
+            const errBox = document.getElementById('qris-error-box');
+            const errDetail = document.getElementById('qris-error-detail');
             if (btn) {
                 btn.disabled = true;
-                btn.textContent = 'Menghubungkan ke Gateway QRIS...';
+                btn.textContent = 'Menghubungkan ke Midtrans QRIS...';
             }
-            if (simBox) simBox.classList.add('hidden');
+            if (errBox) errBox.classList.add('hidden');
 
             try {
                 const response = await fetch('/api/create-payment', {
@@ -4305,55 +4296,43 @@
 
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok) {
-                    throw new Error(data.error || `Server error (${response.status})`);
+                    throw new Error(data.error || `Endpoint /api/create-payment gagal (${response.status})`);
                 }
 
-                if (!data.token) {
-                    throw new Error('Token QRIS tidak diterima dari server.');
-                }
-
-                if (data.simulated || String(data.token).startsWith('SIM-')) {
-                    if (simBox) {
-                        const infoEl = document.getElementById('qris-sim-info');
-                        if (infoEl) {
-                            infoEl.textContent = `Order ${data.order_id || 'SIM'} • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
-                        }
-                        simBox.classList.remove('hidden');
-                    }
-                    return;
+                if (!data.token || String(data.token).startsWith('SIM-')) {
+                    throw new Error('Server belum mengembalikan Snap Token asli dari Midtrans.');
                 }
 
                 if (typeof window.snap === 'undefined') {
-                    throw new Error('Script Midtrans Snap belum dimuat.');
+                    throw new Error('Script Midtrans Snap belum termuat. Periksa koneksi internet atau Client Key.');
                 }
 
+                // Tutup modal pilihan nominal dulu agar pop-up QRIS Midtrans tampil di lapisan paling atas
+                closeTopupModal();
+
                 window.snap.pay(data.token, {
-                    onSuccess: function() {
+                    onSuccess: function(result) {
                         userState.balance = Number(userState.balance || 0) + selectedTopupAmount;
                         saveUserState();
                         updateDashboardUI();
-                        closeTopupModal();
-                        showToast(`Pembayaran Lunas! Saldo +Rp ${selectedTopupAmount.toLocaleString('id-ID')} ditambahkan.`);
+                        showToast(`Pembayaran QRIS Lunas! Saldo +Rp ${selectedTopupAmount.toLocaleString('id-ID')} ditambahkan.`);
                     },
-                    onPending: function() {
-                        showToast('Pembayaran menunggu penyelesaian QRIS. Saldo belum ditambahkan.');
+                    onPending: function(result) {
+                        showToast('Transaksi QRIS dibuat di Midtrans (Pending). Selesaikan scan QRIS untuk menambah saldo.');
                     },
-                    onError: function() {
-                        showToast('Pembayaran QRIS gagal atau dibatalkan.');
+                    onError: function(result) {
+                        showToast('Pembayaran QRIS gagal atau ditolak oleh Midtrans.');
                     },
                     onClose: function() {
-                        showToast('Jendela QRIS ditutup sebelum pembayaran selesai.');
+                        showToast('Pop-up QRIS ditutup sebelum pembayaran selesai.');
                     }
                 });
             } catch (err) {
-                if (simBox) {
-                    const infoEl = document.getElementById('qris-sim-info');
-                    if (infoEl) {
-                        infoEl.textContent = `Mode simulasi aktif (${err.message || 'gateway uji coba'}) • Nominal Rp ${selectedTopupAmount.toLocaleString('id-ID')}. Klik "Konfirmasi Lunas" untuk menguji saldo masuk.`;
-                    }
-                    simBox.classList.remove('hidden');
+                if (errBox && errDetail) {
+                    errDetail.textContent = err.message || 'Terjadi kesalahan saat menghubungi Midtrans.';
+                    errBox.classList.remove('hidden');
                 }
-                showToast('Mode simulasi QRIS aktif: klik "Konfirmasi Lunas" untuk menambah saldo.');
+                showToast('Gagal membuka pop-up QRIS Midtrans. Cek detail pesan di modal.');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -4440,23 +4419,6 @@
                     <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-mono-code font-bold">Opsi ${labels[missingIdx]}</span>
                 `;
             }
-        }
-
-        function cancelSimulatedQris() {
-            const simBox = document.getElementById('qris-sim-box');
-            if (simBox) simBox.classList.add('hidden');
-            showToast('Pembayaran simulasi dibatalkan.');
-        }
-
-        function confirmSimulatedQris() {
-            if (!userState) return;
-            userState.balance = Number(userState.balance || 0) + selectedTopupAmount;
-            saveUserState();
-            updateDashboardUI();
-            const simBox = document.getElementById('qris-sim-box');
-            if (simBox) simBox.classList.add('hidden');
-            closeTopupModal();
-            showToast(`Simulasi QRIS Lunas! Saldo +Rp ${selectedTopupAmount.toLocaleString('id-ID')} ditambahkan.`);
         }
 
         function purchasePackage(typeKey, price, quotaAdd) {
