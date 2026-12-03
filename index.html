@@ -487,6 +487,30 @@
             animation: urgentPulse 0.8s ease-in-out infinite;
         }
 
+        /* ===================================================================== */
+        /* PENINGKATAN VISUAL PASCA-TES (HERO RING, SHIMMER & INTERAKTIF)        */
+        /* ===================================================================== */
+        @keyframes scoreRingDraw {
+            from { stroke-dashoffset: 339.292; }
+        }
+
+        .score-ring-progress {
+            transition: stroke-dashoffset 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes heroBorderGlow {
+            0%, 100% { box-shadow: 0 22px 44px -16px rgba(30, 25, 22, 0.55), 0 0 0 1px rgba(245, 158, 11, 0.32); }
+            50% { box-shadow: 0 26px 52px -14px rgba(180, 83, 9, 0.38), 0 0 0 1.5px rgba(251, 191, 36, 0.65); }
+        }
+
+        .result-hero-card {
+            animation: heroBorderGlow 4s ease-in-out infinite;
+        }
+
+        .metric-bar-fill {
+            transition: width 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
         ::-webkit-scrollbar {
             width: 7px;
             height: 7px;
@@ -703,7 +727,7 @@
     <!-- ===================================================================== -->
     <!-- VIEW 2: DASHBOARD PESERTA & KATALOG TRYOUT                            -->
     <!-- ===================================================================== -->
-    <section id="view-dashboard" class="hidden min-h-screen flex-1 flex-col lg:flex-row">
+    <section id="view-dashboard" class="hidden min-h-screen flex flex-col lg:flex-row">
         <aside class="w-full lg:w-[256px] lg:shrink-0 bg-[#1E1916] text-white flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
             <div class="p-4 sm:p-5 space-y-5">
                 <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
@@ -991,84 +1015,111 @@
     <!-- ===================================================================== -->
     <section id="view-result" class="hidden min-h-screen bg-[#F9F7F3] py-6 sm:py-8 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto space-y-6 fade-in">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="pro-card-static p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                         <span class="text-xs font-mono-code uppercase tracking-wider text-[#B45309] font-bold">LAPORAN EVALUASI PSIKOMETRIK CAT</span>
                         <span id="res-attempt-label" class="text-[10.5px] font-mono-code font-bold px-2.5 py-0.5 rounded-full bg-[#1E1916] text-[#FDE68A]">SESI #1</span>
                     </div>
-                    <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-[#1F1A17]">Hasil &amp; Analisis Performa Ujian</h2>
+                    <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-[#1F1A17] mt-0.5">Hasil &amp; Analisis Performa Ujian</h2>
                 </div>
-                <div class="flex items-center gap-2.5">
-                    <button onclick="switchView('dashboard'); updateDashboardUI();" class="btn-amber px-5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm shadow-sm cursor-pointer">
-                        Kembali ke Dashboard
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="retrySameModuleFromResult()" class="px-4 py-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#D6CCBE] font-heading font-bold text-xs text-[#92400E] transition cursor-pointer">
+                        ↻ Ulangi Modul
+                    </button>
+                    <button type="button" onclick="openCoachingFromResult()" class="px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] font-heading font-bold text-xs text-white transition cursor-pointer shadow-xs">
+                        Coaching Sains
+                    </button>
+                    <button type="button" onclick="switchView('dashboard'); updateDashboardUI();" class="btn-amber px-5 py-2.5 rounded-xl font-heading font-bold text-xs shadow-sm cursor-pointer">
+                        Dashboard →
                     </button>
                 </div>
             </div>
 
             <!-- Kartu Skor Utama & Ringkasan Diagnostik -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-5 pro-card-static p-6 bg-gradient-to-br from-[#1E1916] via-[#2A221D] to-[#1E1916] text-white flex flex-col justify-between relative overflow-hidden">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
-                            <span id="res-packet-tag" class="text-[11px] font-mono-code px-2.5 py-1 rounded-full bg-white/10 text-amber-200">Paket #001</span>
-                            <h3 id="res-participant-name" class="font-heading font-bold text-lg mt-2.5">Nama Peserta</h3>
-                            <span id="res-grade-badge" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-200">EVALUASI</span>
+                <div class="lg:col-span-5 pro-card-static result-hero-card p-6 bg-gradient-to-br from-[#1E1916] via-[#2B211B] to-[#171310] text-white flex flex-col justify-between relative overflow-hidden">
+                    <!-- Ornamen Cahaya Emas Halus di Sudut -->
+                    <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#F59E0B]/20 blur-2xl"></div>
+                    <div class="pointer-events-none absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-[#0F766E]/20 blur-2xl"></div>
+
+                    <div class="relative z-10 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <span id="res-packet-tag" class="inline-block text-[11px] font-mono-code px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-amber-200 truncate max-w-full">Paket #001</span>
+                            <h3 id="res-participant-name" class="font-heading font-extrabold text-xl mt-2.5 truncate">Nama Peserta</h3>
+                            <span id="res-grade-badge" class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-400/20 text-amber-200">EVALUASI</span>
                         </div>
-                        <div id="res-hero-icon-slot" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#B45309] text-[#FEF3C7] flex items-center justify-center shrink-0 shadow-lg border border-amber-300/40"></div>
+                        <div id="res-hero-icon-slot" class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#B45309] text-[#FEF3C7] flex items-center justify-center shrink-0 shadow-lg border border-amber-300/40"></div>
                     </div>
 
-                    <div class="my-5 flex items-end justify-between gap-4">
-                        <div class="flex items-baseline gap-2.5">
-                            <span id="res-final-score-80" class="font-heading font-extrabold text-6xl sm:text-7xl text-[#FBBF24] leading-none">0</span>
-                            <div class="text-xs font-mono-code text-stone-300 leading-tight">
-                                <div>SKALA</div>
-                                <div class="text-white font-bold">1 – 80</div>
+                    <!-- Gauge Lingkaran Skor 1 - 80 -->
+                    <div class="relative z-10 my-5 flex items-center justify-between gap-4">
+                        <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+                                <circle id="res-score-ring-circle" cx="60" cy="60" r="52" fill="none" stroke="url(#res-amber-ring-grad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.725" stroke-dashoffset="326.725" class="score-ring-progress"/>
+                                <defs>
+                                    <linearGradient id="res-amber-ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#FDE68A"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                <span id="res-final-score-80" class="font-heading font-extrabold text-4xl sm:text-5xl text-[#FBBF24] leading-none">0</span>
+                                <span class="text-[10px] font-mono-code font-bold text-stone-300 mt-1">SKALA 1–80</span>
                             </div>
                         </div>
-                        <div class="text-right font-mono-code">
-                            <div class="text-[10px] uppercase tracking-wider text-stone-400">Indeks Komposit</div>
-                            <div class="text-lg font-bold text-emerald-300"><span id="res-composite-100">0.00</span><span class="text-xs text-stone-400">/100</span></div>
+
+                        <div class="flex-1 space-y-2.5 text-right font-mono-code">
+                            <div class="p-3 rounded-2xl bg-white/[0.06] border border-white/10">
+                                <div class="text-[10px] uppercase tracking-wider text-stone-400">Indeks Komposit</div>
+                                <div class="text-xl font-extrabold text-emerald-300 mt-0.5"><span id="res-composite-100">0.00</span><span class="text-xs text-stone-400">/100</span></div>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] text-amber-200">
+                                Ambang Syarat: <strong>≥ 60 / 80</strong>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="res-timestamp-sub" class="text-xs text-stone-300/90 border-t border-white/10 pt-3">
+                    <div id="res-timestamp-sub" class="relative z-10 text-xs text-stone-300/90 border-t border-white/10 pt-3">
                         Kombinasi Kecepatan (45%), Ketelitian (35%), dan Ketahanan Fokus (20%).
                     </div>
                 </div>
 
                 <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="pro-card p-5 flex flex-col justify-between">
+                    <div class="pro-card p-5 flex flex-col justify-between border-l-4 border-l-emerald-600 stagger-item" style="animation-delay: 60ms">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-mono-code uppercase text-[#6E655D] font-semibold">Kolom Terkuat</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">PUNCAK</span>
+                            <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">★ PUNCAK</span>
                         </div>
                         <div id="res-best-col" class="font-heading font-extrabold text-2xl text-[#1F1A17] mt-2">Kolom 1</div>
                         <div id="res-best-col-detail" class="text-xs text-[#6E655D] mt-1">-</div>
                     </div>
 
-                    <div class="pro-card p-5 flex flex-col justify-between">
+                    <div class="pro-card p-5 flex flex-col justify-between border-l-4 border-l-[#D97706] stagger-item" style="animation-delay: 120ms">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-mono-code uppercase text-[#6E655D] font-semibold">Titik Penurunan Fokus</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">FOKUS LATIHAN</span>
+                            <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">FOKUS LATIHAN</span>
                         </div>
                         <div id="res-worst-col" class="font-heading font-extrabold text-2xl text-[#B45309] mt-2">Kolom 1</div>
                         <div id="res-worst-col-detail" class="text-xs text-[#6E655D] mt-1">-</div>
                     </div>
 
-                    <div class="pro-card p-5 flex flex-col justify-between">
+                    <div class="pro-card p-5 flex flex-col justify-between border-l-4 border-l-[#0F766E] stagger-item" style="animation-delay: 180ms">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-mono-code uppercase text-[#6E655D] font-semibold">Proyeksi Skor Berikutnya</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold">TARGET</span>
+                            <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 font-bold">TARGET NAIK</span>
                         </div>
                         <div id="res-forecast-score" class="font-heading font-extrabold text-2xl text-[#0F766E] mt-2">- / 80</div>
                         <div id="res-forecast-note" class="text-xs text-[#6E655D] mt-1">-</div>
                     </div>
 
-                    <div class="pro-card p-5 flex flex-col justify-between">
+                    <div class="pro-card p-5 flex flex-col justify-between border-l-4 border-l-[#1E1916] stagger-item" style="animation-delay: 240ms">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-mono-code uppercase text-[#6E655D] font-semibold">Kecepatan Respon (RT)</span>
-                            <span class="text-[11px] px-2 py-0.5 rounded bg-stone-100 text-stone-700 font-bold">DETIK / SOAL</span>
+                            <span class="text-[10.5px] px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700 font-bold">DETIK / SOAL</span>
                         </div>
                         <div id="res-avg-rt" class="font-heading font-extrabold text-lg text-[#1F1A17] mt-2">Respon: 0.00 dtk</div>
                         <div class="text-xs text-[#6E655D] mt-1">Semakin singkat &amp; akurat semakin tinggi indeksnya</div>
@@ -1077,38 +1128,58 @@
             </div>
 
             <!-- 4 Indikator Komponen Utama (Kecepatan, Ketelitian, Ketahanan, Total Benar/Salah/Kosong) -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="pro-card p-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="pro-card p-4 space-y-2 stagger-item" style="animation-delay: 80ms">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-mono-code text-[#6E655D]">INDEKS KECEPATAN (45%)</span>
-                        <span id="res-icon-speed" class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center"></span>
+                        <span class="text-[11px] font-mono-code text-[#6E655D] font-semibold">KECEPATAN (45%)</span>
+                        <span id="res-icon-speed" class="w-8 h-8 rounded-xl bg-[#FEF3C7] text-[#B45309] flex items-center justify-center icon-3d-badge"></span>
                     </div>
-                    <div id="res-sub-speed" class="font-heading font-extrabold text-2xl text-[#1F1A17] mt-1.5">0.00</div>
-                    <div class="text-[11px] text-[#6E655D]">Skala 0 – 100</div>
+                    <div class="flex items-baseline justify-between">
+                        <div id="res-sub-speed" class="font-heading font-extrabold text-2xl text-[#1F1A17]">0.00</div>
+                        <span class="text-[11px] font-mono-code text-[#6E655D]">/ 100</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#FAF8F4] border border-[#EAE4DA] overflow-hidden">
+                        <div id="res-bar-speed" class="h-full rounded-full bg-gradient-to-r from-[#B45309] to-[#F59E0B] metric-bar-fill" style="width: 0%"></div>
+                    </div>
                 </div>
-                <div class="pro-card p-4">
+
+                <div class="pro-card p-4 space-y-2 stagger-item" style="animation-delay: 140ms">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-mono-code text-[#6E655D]">INDEKS KETELITIAN (35%)</span>
-                        <span id="res-icon-acc" class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"></span>
+                        <span class="text-[11px] font-mono-code text-[#6E655D] font-semibold">KETELITIAN (35%)</span>
+                        <span id="res-icon-acc" class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center icon-3d-badge"></span>
                     </div>
-                    <div id="res-sub-accuracy" class="font-heading font-extrabold text-2xl text-emerald-700 mt-1.5">0.00</div>
-                    <div class="text-[11px] text-[#6E655D]">Skala 0 – 100</div>
+                    <div class="flex items-baseline justify-between">
+                        <div id="res-sub-accuracy" class="font-heading font-extrabold text-2xl text-emerald-700">0.00</div>
+                        <span class="text-[11px] font-mono-code text-[#6E655D]">/ 100</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#FAF8F4] border border-[#EAE4DA] overflow-hidden">
+                        <div id="res-bar-accuracy" class="h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400 metric-bar-fill" style="width: 0%"></div>
+                    </div>
                 </div>
-                <div class="pro-card p-4">
+
+                <div class="pro-card p-4 space-y-2 stagger-item" style="animation-delay: 200ms">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-mono-code text-[#6E655D]">INDEKS KETAHANAN (20%)</span>
-                        <span id="res-icon-endur" class="w-8 h-8 rounded-xl bg-teal-100 text-[#0F766E] flex items-center justify-center"></span>
+                        <span class="text-[11px] font-mono-code text-[#6E655D] font-semibold">KETAHANAN (20%)</span>
+                        <span id="res-icon-endur" class="w-8 h-8 rounded-xl bg-teal-100 text-[#0F766E] flex items-center justify-center icon-3d-badge"></span>
                     </div>
-                    <div id="res-sub-endurance" class="font-heading font-extrabold text-2xl text-[#0F766E] mt-1.5">0.00</div>
-                    <div class="text-[11px] text-[#6E655D]">Stabilitas Kolom 1–10</div>
+                    <div class="flex items-baseline justify-between">
+                        <div id="res-sub-endurance" class="font-heading font-extrabold text-2xl text-[#0F766E]">0.00</div>
+                        <span class="text-[11px] font-mono-code text-[#6E655D]">/ 100</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#FAF8F4] border border-[#EAE4DA] overflow-hidden">
+                        <div id="res-bar-endurance" class="h-full rounded-full bg-gradient-to-r from-[#0F766E] to-teal-400 metric-bar-fill" style="width: 0%"></div>
+                    </div>
                 </div>
-                <div class="pro-card p-4">
+
+                <div class="pro-card p-4 space-y-2 stagger-item" style="animation-delay: 260ms">
                     <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-mono-code text-[#6E655D]">TOTAL BENAR / SALAH / KOSONG</span>
-                        <span id="res-icon-raw" class="w-8 h-8 rounded-xl bg-amber-100 text-[#92400E] flex items-center justify-center"></span>
+                        <span class="text-[11px] font-mono-code text-[#6E655D] font-semibold">BENAR / SALAH / KOSONG</span>
+                        <span id="res-icon-raw" class="w-8 h-8 rounded-xl bg-amber-100 text-[#92400E] flex items-center justify-center icon-3d-badge"></span>
                     </div>
-                    <div id="res-total-raw" class="font-mono-code font-bold text-lg sm:text-xl text-[#1F1A17] mt-2">0 B / 0 S / 500 K</div>
-                    <div class="text-[11px] text-[#6E655D]">Dari 500 soal (10×50)</div>
+                    <div id="res-total-raw" class="font-mono-code font-bold text-lg sm:text-xl text-[#1F1A17]">0 B / 0 S / 500 K</div>
+                    <div class="w-full h-2 rounded-full bg-[#FAF8F4] border border-[#EAE4DA] overflow-hidden">
+                        <div id="res-bar-raw" class="h-full rounded-full bg-gradient-to-r from-[#1E1916] to-[#B45309] metric-bar-fill" style="width: 0%"></div>
+                    </div>
                 </div>
             </div>
 
@@ -1152,13 +1223,17 @@
 
             <!-- Grafik Kolom, Grafik Segi Lima Kognitif (5 Dimensi) & Papan Skor Tertinggi -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <div class="lg:col-span-5 pro-card-flat p-5 sm:p-6 flex flex-col justify-between">
+                <div class="lg:col-span-5 pro-card-flat p-5 sm:p-6 flex flex-col justify-between gap-3">
                     <div>
                         <h3 class="font-heading font-bold text-base text-[#1F1A17]">Grafik Jawaban Benar Per Kolom (1 – 10)</h3>
-                        <p class="text-xs text-[#6E655D] mt-0.5">Jumlah jawaban benar tiap kolom (maksimal 50 soal/kolom).</p>
+                        <p class="text-xs text-[#6E655D] mt-0.5">Ketuk atau sorot batang kolom untuk inspeksi detail tiap kolom.</p>
                     </div>
-                    <div id="result-chart-container" class="mt-4 w-full overflow-x-auto"></div>
-                    <div class="mt-3 pt-3 border-t border-[#EAE4DA] flex items-center justify-between text-[11px] text-[#6E655D]">
+                    <div id="result-col-inspect-banner" class="px-3.5 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#EAE4DA] flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold text-[#1F1A17]">Sorot batang kolom untuk detail</span>
+                        <span class="font-mono-code text-[#6E655D]">50 Soal/Kolom</span>
+                    </div>
+                    <div id="result-chart-container" class="w-full overflow-x-auto"></div>
+                    <div class="pt-3 border-t border-[#EAE4DA] flex items-center justify-between text-[11px] text-[#6E655D]">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#1E1916] inline-block"></span> Kolom Normal</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D97706] inline-block"></span> Titik Penurunan Fokus</span>
                     </div>
@@ -5313,11 +5388,26 @@
 
             document.getElementById('res-packet-tag').textContent = `Paket #${String(data.packetId).padStart(3, '0')} • ${data.moduleName}`;
             document.getElementById('res-participant-name').textContent = userState ? userState.name : 'Peserta';
-            document.getElementById('res-final-score-80').textContent = data.finalScore80;
+
+            const finalScoreNum = Math.min(80, Math.max(0, Number(data.finalScore80) || 0));
+            const scoreEl = document.getElementById('res-final-score-80');
+            if (scoreEl) {
+                animateScoreCounter(scoreEl, finalScoreNum, 750);
+            }
+
+            const ringCircle = document.getElementById('res-score-ring-circle');
+            if (ringCircle) {
+                const circumference = 2 * Math.PI * 52;
+                const targetOffset = circumference - (finalScoreNum / 80) * circumference;
+                ringCircle.style.strokeDashoffset = `${circumference}`;
+                requestAnimationFrame(() => {
+                    ringCircle.style.strokeDashoffset = `${targetOffset.toFixed(2)}`;
+                });
+            }
 
             const compEl = document.getElementById('res-composite-100');
             if (compEl) {
-                const compVal = data.composite100 || ((Number(data.finalScore80) / 80) * 100).toFixed(2);
+                const compVal = data.composite100 || ((finalScoreNum / 80) * 100).toFixed(2);
                 compEl.textContent = compVal;
             }
 
@@ -5356,7 +5446,20 @@
             const emptyTotal = data.totalEmpty ?? Math.max(0, 500 - (data.totalCorrect + data.totalWrong));
             document.getElementById('res-total-raw').textContent = `${data.totalCorrect} B / ${data.totalWrong} S / ${emptyTotal} K`;
 
+            requestAnimationFrame(() => {
+                const barSpeed = document.getElementById('res-bar-speed');
+                const barAcc = document.getElementById('res-bar-accuracy');
+                const barEndur = document.getElementById('res-bar-endurance');
+                const barRaw = document.getElementById('res-bar-raw');
+                if (barSpeed) barSpeed.style.width = `${Math.min(100, Math.max(0, Number(data.pSpeed) || 0))}%`;
+                if (barAcc) barAcc.style.width = `${Math.min(100, Math.max(0, Number(data.pAccuracy) || 0))}%`;
+                if (barEndur) barEndur.style.width = `${Math.min(100, Math.max(0, Number(data.pEndurance) || 0))}%`;
+                if (barRaw) barRaw.style.width = `${Math.min(100, Math.max(0, Math.round(((Number(data.totalCorrect) || 0) / 500) * 100)))}%`;
+            });
+
+            selectedResultColIdx = data.bestColIdx || 0;
             renderInteractiveChart(data.colDetails, data.worstColIdx);
+            inspectResultChartColumn(selectedResultColIdx);
             renderAttemptsCombinedChart(history);
 
             const pentagonDims = computePentagonDimensions(data);
@@ -5481,6 +5584,52 @@
             `;
         }
 
+        let selectedResultColIdx = 0;
+
+        function animateScoreCounter(el, targetVal, durationMs = 750) {
+            if (!el) return;
+            const start = performance.now();
+            function step(now) {
+                const progress = Math.min(1, (now - start) / durationMs);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = Math.round(eased * targetVal);
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = targetVal;
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function inspectResultChartColumn(idx) {
+            selectedResultColIdx = idx;
+            if (!lastEvaluationData || !Array.isArray(lastEvaluationData.colDetails)) return;
+            const c = lastEvaluationData.colDetails[idx];
+            if (!c) return;
+            const banner = document.getElementById('result-col-inspect-banner');
+            if (banner) {
+                banner.innerHTML = `
+                    <span class="font-heading font-bold text-[#B45309]">Kolom ${c.colNum}</span>
+                    <span class="font-mono-code text-[#1F1A17]">
+                        <strong>${c.correct}</strong> Benar • <strong>${c.wrong}</strong> Salah • <strong>${c.empty}</strong> Kosong • <strong>${c.avgRt}s</strong>
+                    </span>
+                `;
+            }
+            renderInteractiveChart(lastEvaluationData.colDetails, lastEvaluationData.worstColIdx);
+        }
+
+        function retrySameModuleFromResult() {
+            const typeKey = (lastEvaluationData && lastEvaluationData.typeKey) || (examSession && examSession.typeKey) || 'demo';
+            startExamSession(typeKey);
+        }
+
+        function openCoachingFromResult() {
+            activeDashTab = 'coaching';
+            switchView('dashboard');
+            updateDashboardUI();
+        }
+
         function renderInteractiveChart(colDetails, worstIdx) {
             const container = document.getElementById('result-chart-container');
             const w = 540;
@@ -5511,13 +5660,15 @@
                         const barH = (Math.min(50, val) / 50) * plotH;
                         const y = padT + plotH - barH;
                         const isWorst = idx === worstIdx && (c.correct + c.wrong) > 0;
-                        const barFill = isWorst ? '#D97706' : '#1E1916';
+                        const isSelected = idx === selectedResultColIdx;
+                        const barFill = isSelected ? '#B45309' : (isWorst ? '#D97706' : '#1E1916');
 
                         return `
-                            <g>
-                                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="${barFill}" opacity="${Number(c.correct || 0) === 0 ? '0.25' : '0.9'}"/>
-                                <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F1A17" font-family="'JetBrains Mono', monospace">${Number(c.correct || 0)}</text>
-                                <text x="${(x + barW / 2).toFixed(1)}" y="${(h - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6E655D" font-family="'JetBrains Mono', monospace">K${c.colNum}</text>
+                            <g onclick="inspectResultChartColumn(${idx})" onmouseenter="inspectResultChartColumn(${idx})" class="cursor-pointer">
+                                ${isSelected ? `<rect x="${(x - 4).toFixed(1)}" y="${padT - 4}" width="${(barW + 8).toFixed(1)}" height="${plotH + 8}" rx="7" fill="#B45309" opacity="0.12"/>` : ''}
+                                <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="5" fill="${barFill}" opacity="${Number(c.correct || 0) === 0 ? '0.28' : '0.94'}" class="chart-bar-anim" style="animation-delay:${idx * 35}ms"/>
+                                <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="${isSelected ? '#B45309' : '#1F1A17'}" font-family="'JetBrains Mono', monospace">${Number(c.correct || 0)}</text>
+                                <text x="${(x + barW / 2).toFixed(1)}" y="${(h - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="${isSelected ? '800' : '600'}" fill="${isSelected ? '#B45309' : '#6E655D'}" font-family="'JetBrains Mono', monospace">K${c.colNum}</text>
                             </g>
                         `;
                     }).join('')}
