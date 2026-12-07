@@ -1702,8 +1702,6 @@
         <span id="toast-message">Notifikasi sistem</span>
     </div>
 
-    <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-amyO2ZZDayJlQlN_"></script>
-
     <script>
         const SUPABASE_URL = 'https://ydauobjtxtgalzbkhlbn.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_RM6hN_bAOqxpBo80iZKJUQ_y5TPypDo';
@@ -4367,55 +4365,17 @@
             if (errBox) errBox.classList.add('hidden');
 
             try {
-                const response = await fetch('/api/create-payment', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        userId: deviceLock.deviceId,
-                        fullName: userState.name,
-                        amount: amountToPay
-                    })
-                });
-
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) {
-                    throw new Error(data.error || `Endpoint /api/create-payment gagal (${response.status})`);
-                }
-
-                if (!data.token || String(data.token).startsWith('SIM-')) {
-                    throw new Error('Server belum mengembalikan Snap Token asli dari Midtrans.');
-                }
-
-                if (typeof window.snap === 'undefined') {
-                    throw new Error('Script Midtrans Snap belum termuat. Periksa koneksi internet atau Client Key.');
-                }
 
                 // Tutup modal pilihan nominal dulu agar pop-up QRIS Midtrans tampil di lapisan paling atas
                 closeTopupModal();
-
-                window.snap.pay(data.token, {
-                    onSuccess: function(result) {
-                        userState.balance = Number(userState.balance || 0) + amountToPay;
-                        saveUserState();
-                        updateDashboardUI();
-                        showToast(`Pembayaran QRIS Lunas! Saldo +Rp ${amountToPay.toLocaleString('id-ID')} ditambahkan.`);
-                    },
-                    onPending: function(result) {
-                        showToast('Transaksi QRIS dibuat di Midtrans (Pending). Selesaikan scan QRIS untuk menambah saldo.');
-                    },
-                    onError: function(result) {
-                        showToast('Pembayaran QRIS gagal atau ditolak oleh Midtrans.');
-                    },
-                    onClose: function() {
-                        showToast('Pop-up QRIS ditutup sebelum pembayaran selesai.');
-                    }
-                });
-            } catch (err) {
+                window.open('https://pay.doku.com/p-link/p/DfLIJKl5SP', '_blank', 'noopener,noreferrer');
+showToast('Mengarahkan ke halaman pembayaran DOKU. Pastikan isi Nomor WA yang sama dengan akun Anda.');
+              } catch (err) {
                 if (errBox && errDetail) {
-                    errDetail.textContent = err.message || 'Terjadi kesalahan saat menghubungi Midtrans.';
+                    errDetail.textContent = err.message || 'Terjadi kesalahan saat menghubungi DOKU.';
                     errBox.classList.remove('hidden');
                 }
-                showToast('Gagal membuka pop-up QRIS Midtrans. Cek detail pesan di modal.');
+                showToast('Gagal membuka pop-up QRIS DOKU. Cek detail pesan di modal.');
             } finally {
                 if (btn) {
                     btn.disabled = false;
