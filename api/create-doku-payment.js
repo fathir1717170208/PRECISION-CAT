@@ -1,6 +1,6 @@
-const crypto = require('crypto');
+import crypto from 'crypto';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method not allowed' });
     }
@@ -61,7 +61,6 @@ module.exports = async function handler(req, res) {
         const hmac = crypto.createHmac('sha256', SECRET_KEY).update(componentSignature).digest('base64');
         const signature = `HMACSHA256=${hmac}`;
 
-        // 1. Simpan transaksi PENDING di Firebase agar webhook tahu milik akun mana
         await fetch(`${FIREBASE_DB_URL}/doku_transactions/${invoiceNumber}.json`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
@@ -75,7 +74,6 @@ module.exports = async function handler(req, res) {
             })
         });
 
-        // 2. Request link pembayaran ke DOKU Checkout API
         const dokuRes = await fetch(`${baseUrl}${requestTarget}`, {
             method: 'POST',
             headers: {
@@ -102,4 +100,4 @@ module.exports = async function handler(req, res) {
     } catch (err) {
         return res.status(500).json({ error: err.message || 'Internal Server Error' });
     }
-};
+}
