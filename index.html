@@ -1286,45 +1286,54 @@
     <!-- ===================================================================== -->
     <!-- MODAL TOP-UP SALDO QRIS (NOMINAL BEBAS SIMPEL)                        -->
     <!-- ===================================================================== -->
+   <!-- ===================================================================== -->
+    <!-- MODAL TOP-UP SALDO VIA DOKU (3 PAKET TETAP + NOMINAL BEBAS)           -->
+    <!-- ===================================================================== -->
     <div id="modal-topup" class="hidden fixed inset-0 z-50 bg-[#1E1916]/65 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="pro-card-static max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5 fade-in">
             <div class="flex items-center justify-between border-b border-[#EAE4DA] pb-3">
                 <div>
-                    <h3 class="font-heading text-lg font-extrabold text-[#1F1A17]">Top-Up Saldo via QRIS</h3>
-                    <p class="text-xs text-[#6E655D]">Masukkan nominal berapapun (minimal Rp 1.000)</p>
+                    <h3 class="font-heading text-lg font-extrabold text-[#1F1A17]">Top-Up Saldo via DOKU</h3>
+                    <p class="text-xs text-[#6E655D]">Pilih paket langsung atau nominal bebas (tanpa isi ulang)</p>
                 </div>
                 <button onclick="closeTopupModal()" class="text-[#6E655D] hover:text-[#1F1A17] text-2xl font-bold cursor-pointer">&times;</button>
             </div>
 
-            <div class="space-y-3">
-                <label class="flex flex-col gap-1.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-[#6E655D]">Nominal Top-Up (Rupiah) *</span>
-                    <input type="number" id="topup-custom-amount" min="1000" step="1000" value="77000" oninput="handleCustomTopupInput(this.value)" placeholder="Contoh: 50000 atau 125000" class="w-full px-4 py-3 rounded-xl bg-[#FAF8F4] border-2 border-[#D6CCBE] font-mono-code text-base font-bold text-[#1F1A17] focus:bg-white focus:border-[#B45309] focus:outline-none transition">
-                </label>
+            <div class="space-y-2.5">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-[#6E655D]">Pilih Nominal Top-Up *</span>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" data-topup-opt="77000" onclick="selectTopupOption(77000)" class="topup-opt-btn text-left p-3 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7]/60 border-2 border-[#EAE4DA] transition cursor-pointer">
+                        <div class="font-mono-code font-extrabold text-sm text-[#1F1A17]">Rp 77.000</div>
+                        <div class="text-[11px] text-[#6E655D] mt-0.5">Paket Level 1 (8× Tes)</div>
+                    </button>
 
-                <div class="grid grid-cols-3 gap-2">
-                    <button type="button" onclick="applyQuickTopupPreset(25000)" class="py-2 px-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#EAE4DA] text-xs font-mono-code font-bold text-[#1F1A17] transition cursor-pointer">
-                        Rp 25.000
+                    <button type="button" data-topup-opt="140000" onclick="selectTopupOption(140000)" class="topup-opt-btn text-left p-3 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7]/60 border-2 border-[#EAE4DA] transition cursor-pointer">
+                        <div class="font-mono-code font-extrabold text-sm text-[#1F1A17]">Rp 140.000</div>
+                        <div class="text-[11px] text-[#6E655D] mt-0.5">Paket Level 2 (13× Tes)</div>
                     </button>
-                    <button type="button" onclick="applyQuickTopupPreset(77000)" class="py-2 px-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#EAE4DA] text-xs font-mono-code font-bold text-[#1F1A17] transition cursor-pointer">
-                        Rp 77.000
+
+                    <button type="button" data-topup-opt="215000" onclick="selectTopupOption(215000)" class="topup-opt-btn text-left p-3 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7]/60 border-2 border-[#EAE4DA] transition cursor-pointer">
+                        <div class="font-mono-code font-extrabold text-sm text-[#1F1A17]">Rp 215.000</div>
+                        <div class="text-[11px] text-[#6E655D] mt-0.5">Paket Level 3 (21× Tes)</div>
                     </button>
-                    <button type="button" onclick="applyQuickTopupPreset(150000)" class="py-2 px-2.5 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7] border border-[#EAE4DA] text-xs font-mono-code font-bold text-[#1F1A17] transition cursor-pointer">
-                        Rp 150.000
+
+                    <button type="button" data-topup-opt="custom" onclick="selectTopupOption('custom')" class="topup-opt-btn text-left p-3 rounded-xl bg-[#FAF8F4] hover:bg-[#FEF3C7]/60 border-2 border-[#EAE4DA] transition cursor-pointer">
+                        <div class="font-heading font-extrabold text-sm text-[#B45309]">Nominal Bebas</div>
+                        <div class="text-[11px] text-[#6E655D] mt-0.5">Isi berapapun di DOKU</div>
                     </button>
                 </div>
             </div>
 
             <div class="bg-[#FAF8F4] border border-[#EAE4DA] rounded-xl p-3 text-[11px] text-[#6E655D] leading-relaxed">
-                <strong>Proteksi Transaksi:</strong> Saldo hanya bertambah setelah pembayaran QRIS terverifikasi lunas oleh Payment Gateway (Midtrans).
+                <strong>Panduan Pembayaran:</strong> Pastikan mengisi <strong>Nomor WA yang terdaftar di akun Anda</strong> pada halaman DOKU agar saldo cepat diproses.
             </div>
 
             <button id="btn-process-qris" onclick="addBalance()" class="w-full btn-amber py-3 rounded-xl font-heading font-bold text-sm shadow-md cursor-pointer">
-                Lanjutkan Pembayaran QRIS (Rp 77.000)
+                Lanjutkan Pembayaran DOKU (Rp 77.000)
             </button>
 
             <div id="qris-error-box" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-800 space-y-1.5">
-                <div class="font-heading font-bold text-red-900">Gagal Membuka Pop-Up QRIS Midtrans</div>
+                <div class="font-heading font-bold text-red-900">Gagal Membuka Halaman Pembayaran DOKU</div>
                 <p id="qris-error-detail" class="leading-relaxed"></p>
             </div>
         </div>
@@ -4307,18 +4316,48 @@
             `;
             init3DTiltCards();
         }
+const DOKU_PAYMENT_LINKS = {
+            77000: 'https://pay.doku.com/p-link/p/Pwnobhk3Y5',
+            140000: 'https://pay.doku.com/p-link/p/CDcWuJbDl4',
+            215000: 'https://pay.doku.com/p-link/p/oExPNJtosW',
+            custom: 'https://pay.doku.com/p-link/p/DfLIJKl5SP'
+        };
 
-        function openTopupModal() {
+        function selectTopupOption(optionKey) {
+            selectedTopupAmount = optionKey;
+
+            document.querySelectorAll('.topup-opt-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-topup-opt') === String(optionKey);
+                if (isSelected) {
+                    btn.classList.add('border-[#B45309]', 'bg-[#FEF3C7]/60');
+                    btn.classList.remove('border-[#EAE4DA]', 'bg-[#FAF8F4]');
+                } else {
+                    btn.classList.remove('border-[#B45309]', 'bg-[#FEF3C7]/60');
+                    btn.classList.add('border-[#EAE4DA]', 'bg-[#FAF8F4]');
+                }
+            });
+
+            const procBtn = document.getElementById('btn-process-qris');
+            if (procBtn) {
+                if (optionKey === 'custom') {
+                    procBtn.textContent = 'Lanjutkan Top-Up Nominal Bebas (DOKU)';
+                } else {
+                    procBtn.textContent = `Lanjutkan Pembayaran DOKU (Rp ${Number(optionKey).toLocaleString('id-ID')})`;
+                }
+            }
+        }
+
+        function openTopupModal(presetOption) {
             if (!userState) {
                 showToast('Silakan registrasi nama peserta terlebih dahulu.');
                 return;
             }
-            const amountInput = document.getElementById('topup-custom-amount');
-            const initialVal = Math.max(1000, Math.round(Number((amountInput && amountInput.value) || selectedTopupAmount || 77000)));
-            selectedTopupAmount = initialVal;
-            if (amountInput) amountInput.value = String(initialVal);
-            const procBtn = document.getElementById('btn-process-qris');
-            if (procBtn) procBtn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${initialVal.toLocaleString('id-ID')})`;
+            const initialOption = (presetOption && DOKU_PAYMENT_LINKS[presetOption])
+                ? presetOption
+                : (DOKU_PAYMENT_LINKS[selectedTopupAmount] ? selectedTopupAmount : 77000);
+
+            selectTopupOption(initialOption);
+
             const errBox = document.getElementById('qris-error-box');
             if (errBox) errBox.classList.add('hidden');
             document.getElementById('modal-topup').classList.remove('hidden');
@@ -4328,58 +4367,35 @@
             document.getElementById('modal-topup').classList.add('hidden');
         }
 
-        function handleCustomTopupInput(rawVal) {
-            const parsed = Math.max(0, Math.round(Number(rawVal) || 0));
-            selectedTopupAmount = parsed;
-            const procBtn = document.getElementById('btn-process-qris');
-            if (procBtn) {
-                procBtn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${parsed.toLocaleString('id-ID')})`;
-            }
-        }
-
-        function applyQuickTopupPreset(amount) {
-            const input = document.getElementById('topup-custom-amount');
-            if (input) input.value = String(amount);
-            handleCustomTopupInput(amount);
-        }
-
         async function addBalance() {
             if (!userState) return;
-            const amountInput = document.getElementById('topup-custom-amount');
-            const amountToPay = Math.round(Number((amountInput && amountInput.value) || selectedTopupAmount || 0));
 
-            if (!amountToPay || amountToPay < 1000) {
-                showToast('Masukkan nominal top-up minimal Rp 1.000.');
-                if (amountInput) amountInput.focus();
-                return;
-            }
-            selectedTopupAmount = amountToPay;
+            const chosenKey = DOKU_PAYMENT_LINKS[selectedTopupAmount] ? selectedTopupAmount : 'custom';
+            const targetUrl = DOKU_PAYMENT_LINKS[chosenKey];
 
             const btn = document.getElementById('btn-process-qris');
             const errBox = document.getElementById('qris-error-box');
             const errDetail = document.getElementById('qris-error-detail');
             if (btn) {
                 btn.disabled = true;
-                btn.textContent = 'Menghubungkan ke Midtrans QRIS...';
+                btn.textContent = 'Membuka halaman DOKU...';
             }
             if (errBox) errBox.classList.add('hidden');
 
             try {
-
-                // Tutup modal pilihan nominal dulu agar pop-up QRIS Midtrans tampil di lapisan paling atas
                 closeTopupModal();
-                window.open('https://pay.doku.com/p-link/p/DfLIJKl5SP', '_blank', 'noopener,noreferrer');
-showToast('Mengarahkan ke halaman pembayaran DOKU. Pastikan isi Nomor WA yang sama dengan akun Anda.');
-              } catch (err) {
+                window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                showToast('Mengarahkan ke halaman pembayaran DOKU. Pastikan isi Nomor WA yang sama dengan akun Anda.');
+            } catch (err) {
                 if (errBox && errDetail) {
                     errDetail.textContent = err.message || 'Terjadi kesalahan saat menghubungi DOKU.';
                     errBox.classList.remove('hidden');
                 }
-                showToast('Gagal membuka pop-up QRIS DOKU. Cek detail pesan di modal.');
+                showToast('Gagal membuka halaman pembayaran DOKU.');
             } finally {
                 if (btn) {
                     btn.disabled = false;
-                    btn.textContent = `Lanjutkan Pembayaran QRIS (Rp ${amountToPay.toLocaleString('id-ID')})`;
+                    selectTopupOption(chosenKey);
                 }
             }
         }
