@@ -219,31 +219,64 @@
     // =========================================================================
     // 3. KONTROL AKUN PERMANEN (RESET SALDO, RESET NILAI, HAPUS AKUN CLOUD)
     // =========================================================================
-    window.adminResetAccountBalance = async function (targetName) {
+   // =========================================================================
+    // 3. KONTROL AKUN PERMANEN (RESET SALDO 0, RESET NILAI, HAPUS AKUN & RANKING)
+    // =========================================================================
+    window.adminResetAccountBalance = async function (targetName, devId) {
         if (!confirm(`Reset saldo akun "${targetName}" menjadi Rp 0?`)) return;
-        await applyBalanceChangeToParticipant(targetName, 0, 'set');
-        // Pastikan nilai 0 tersimpan (override minimal 1000 di fungsi lama)
-        if (deviceLock && String(deviceLock.boundUsername || '').toLowerCase() === targetName.toLowerCase()) {
-            deviceLock.boundBalance = 0;
-            if (userState && !userState.isOwner) userState.balance = 0;
-            saveDeviceLock();
-            saveUserState();
-            updateDashboardUI();
+        const cleanTarget = String(targetName || '').trim();
+        try {
+            // 1. Update langsung ke Supabase (lewati batas min Rp 1.000)
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+                await fetch(`${SUPABASE_URL}/rest/v1/device_accounts?username=ilike.${encodeURIComponent(cleanTarget)}`, {
+                    method: 'PATCH',
+                    headers: getSupabaseHeaders({ 'Prefer': 'return=minimal' }),
+                    body: JSON.stringify({ balance: 0, updated_at: new Date().toISOString() })
+                });
+            }
+
+            // 2. Update langsung ke Firebase device_locks
+            if (FIREBASE_DB_URL && !FIREBASE_DB_URL.includes('GANTI_')) {
+                if (devId && devId !== 'DEV-LOCAL') {
+                    await fetch(`${FIREBASE_DB_URL}/device_locks/${encodeURIComponent(devId)}.json`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ boundBalance: 0, updatedAt: Date.now() })
+                    });
+                }
+            }
+
+            // 3. Update lokal jika perangkat yang sama
+            if (deviceLock && (deviceLock.deviceId === devId || String(deviceLock.boundUsername || '').toLowerCase() === cleanTarget.toLowerCase())) {
+                deviceLock.boundBalance = 0;
+                localStorage.setItem(STORAGE_KEY_DEVICE, JSON.stringify(deviceLock));
+                if (userState && !userState.isOwner) {
+                    userState.balance = 0;
+                    localStorage.setItem(STORAGE_KEY_USER, JSON.stringify(userState));
+                    updateDashboardUI();
+                }
+            }
+
+            participantLogs = participantLogs.map(p =>
+                String(p.name || '').toLowerCase() === cleanTarget.toLowerCase() ? { ...p, balance: 0 } : p
+            );
+            saveLogs();
+            renderAdminDashboard();
+            showToast(`Saldo "${cleanTarget}" berhasil dikosongkan ke Rp 0 (Cloud & Lokal).`);
+        } catch (e) {
+            showToast('Gagal mengosongkan saldo di cloud.');
         }
-        showToast(`Saldo "${targetName}" berhasil direset ke Rp 0.`);
     };
 
     window.adminResetAccountScores = async function (targetName, devId) {
-        if (!confirm(`Reset nilai rata-rata & riwayat latihan akun "${targetName}"?`)) return;
+        if (!confirm(`Reset nilai rata-rata & ranking akun "${targetName}"?`)) return;
         try {
-            // Hapus dari Supabase Leaderboard
             if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
                 await fetch(`${SUPABASE_URL}/rest/v1/leaderboard_scores?username=ilike.${encodeURIComponent(targetName)}`, {
                     method: 'DELETE',
                     headers: getSupabaseHeaders()
                 });
             }
-            // Reset skor di Firebase participant_logs
             const safeKey = encodeURIComponent(`${devId}_${targetName.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`);
             if (FIREBASE_DB_URL && !FIREBASE_DB_URL.includes('GANTI_')) {
                 await fetch(`${FIREBASE_DB_URL}/participant_logs/${safeKey}.json`, {
@@ -252,11 +285,10 @@
                     body: JSON.stringify({ score80: 0, avgRt: 0, status: 'Nilai Direset Admin', updatedAt: Date.now() })
                 });
             }
-            // Reset lokal jika perangkat sama
             if (deviceLock && deviceLock.deviceId === devId) {
                 deviceLock.testHistory = [];
                 deviceLock.lastEvaluation = null;
-                saveDeviceLock();
+                localStorage.setItem(STORAGE_KEY_DEVICE, JSON.stringify(deviceLock));
             }
             participantLogs = participantLogs.map(p =>
                 (p.name.toLowerCase() === targetName.toLowerCase() && (p.deviceId || '') === devId)
@@ -264,16 +296,18 @@
                     : p
             );
             saveLogs();
+            globalSupabaseLeaderboard = globalSupabaseLeaderboard.filter(r => String(r.name || '').toLowerCase() !== targetName.toLowerCase());
             await fetchLeaderboardFromSupabase();
             renderAdminDashboard();
-            showToast(`Nilai & riwayat latihan "${targetName}" berhasil direset.`);
+            if (userState) updateDashboardUI();
+            showToast(`Nilai & ranking "${targetName}" berhasil direset.`);
         } catch (e) {
             showToast('Gagal mereset nilai di cloud.');
         }
     };
 
     window.adminDeleteAccountPermanently = async function (targetName, devId) {
-        if (!confirm(`HAPUS PERMANEN akun "${targetName}" (${devId}) dari log login, Firebase, dan Supabase?`)) return;
+        if (!confirm(`HAPUS PERMANEN akun "${targetName}" (${devId}) dari Cloud, Ranking, dan Browser?`)) return;
         try {
             const safeKey = encodeURIComponent(`${devId}_${targetName.toLowerCase().replace(/[^a-z0-9_-]/g, '_')}`);
             if (FIREBASE_DB_URL && !FIREBASE_DB_URL.includes('GANTI_')) {
@@ -294,29 +328,58 @@
                     })
                 ]);
             }
+
+            // Hapus dari memori lokal & ranking
             participantLogs = participantLogs.filter(p => !(p.name.toLowerCase() === targetName.toLowerCase() && (p.deviceId || 'DEV-LOCAL') === devId));
+            globalSupabaseLeaderboard = globalSupabaseLeaderboard.filter(r => String(r.name || '').toLowerCase() !== targetName.toLowerCase());
             saveLogs();
+
+            // PENTING: Jika yang dihapus adalah akun trial di perangkat Anda sendiri, bersihkan kunci perangkat lokal!
+            if (deviceLock && deviceLock.deviceId === devId) {
+                deviceLock.boundUsername = null;
+                deviceLock.boundRegion = null;
+                deviceLock.boundTarget = null;
+                deviceLock.boundBalance = 0;
+                deviceLock.testHistory = [];
+                deviceLock.lastEvaluation = null;
+                localStorage.setItem(STORAGE_KEY_DEVICE, JSON.stringify(deviceLock));
+            }
+
             await fetchLeaderboardFromSupabase();
             renderAdminDashboard();
-            showToast(`Akun "${targetName}" berhasil dihapus permanen dari cloud & lokal.`);
+            if (userState) updateDashboardUI();
+            showToast(`Akun "${targetName}" dihapus permanen dari Cloud, Ranking & Lokal.`);
         } catch (e) {
             showToast('Terjadi kendala saat menghapus akun dari cloud.');
         }
     };
 
-    // Perbaiki tombol "Reset Log Lokal" agar juga menghapus log di Firebase
+    // Reset SEMUA Log Login + Kosongkan Papan Ranking (Firebase + Supabase + Lokal)
     window.clearParticipantLogs = async function () {
-        if (!confirm('Hapus SEMUA log aktivitas login (termasuk di Cloud Firebase)?')) return;
+        if (!confirm('Hapus SEMUA log aktivitas login & kosongkan seluruh papan ranking (Cloud + Lokal)?')) return;
         try {
             if (FIREBASE_DB_URL && !FIREBASE_DB_URL.includes('GANTI_')) {
                 await fetch(`${FIREBASE_DB_URL}/participant_logs.json`, { method: 'DELETE' });
             }
+            if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+                await fetch(`${SUPABASE_URL}/rest/v1/leaderboard_scores?score_80=gte.0`, {
+                    method: 'DELETE',
+                    headers: getSupabaseHeaders()
+                });
+            }
             participantLogs = [];
+            globalSupabaseLeaderboard = [];
+            if (deviceLock) {
+                deviceLock.testHistory = [];
+                deviceLock.lastEvaluation = null;
+                localStorage.setItem(STORAGE_KEY_DEVICE, JSON.stringify(deviceLock));
+            }
             saveLogs();
             renderAdminDashboard();
-            showToast('Semua log aktivitas login (Lokal & Cloud) berhasil dibersihkan permanen!');
+            if (userState) updateDashboardUI();
+            showToast('Semua log login & papan ranking berhasil dikosongkan permanen!');
         } catch (e) {
-            showToast('Gagal menghapus log di cloud.');
+            showToast('Gagal mengosongkan data di cloud.');
         }
     };
 
@@ -493,7 +556,7 @@
                             <td class="py-2.5 px-3 text-right font-bold text-[#B45309]">${p.score80 > 0 ? p.score80 + ' / 80' : '-'}</td>
                             <td class="py-2.5 px-3 text-right">
                                 <div class="flex flex-wrap justify-end gap-1">
-                                    <button type="button" onclick="adminResetAccountBalance('${safeName}')" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 text-[10px] font-bold cursor-pointer" title="Reset Saldo ke Rp 0">0 Saldo</button>
+                                    <button type="button" onclick="adminResetAccountBalance('${safeName}', '${safeDev}')" class="px-2 py-1 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 text-[10px] font-bold cursor-pointer" title="Reset Saldo ke Rp 0">0 Saldo</button>
                                     <button type="button" onclick="adminResetAccountScores('${safeName}', '${safeDev}')" class="px-2 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[10px] font-bold cursor-pointer" title="Reset Nilai & Riwayat">Reset Nilai</button>
                                     <button type="button" onclick="adminDeleteAccountPermanently('${safeName}', '${safeDev}')" class="px-2 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 text-[10px] font-bold cursor-pointer" title="Hapus Akun Permanen">Hapus</button>
                                 </div>
