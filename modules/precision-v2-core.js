@@ -36,9 +36,32 @@
     };
 
     // Timpa buildPacketColumnSets agar PASTI mengulang Kolom 1-5 ke Kolom 6-10
+   // Helper penyimpanan Anti-Repeat (Shuffle Bag) per tipe & variasi paket
+    const STORAGE_KEY_V2_DECK = 'pcat_v2_antirepeat_deck_v1';
+
+    function loadV2Deck() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_V2_DECK);
+            const parsed = raw ? JSON.parse(raw) : {};
+            return {
+                bags: parsed.bags || {},
+                lastUsed: parsed.lastUsed || {}
+            };
+        } catch (e) {
+            return { bags: {}, lastUsed: {} };
+        }
+    }
+
+    function saveV2Deck(deck) {
+        try {
+            localStorage.setItem(STORAGE_KEY_V2_DECK, JSON.stringify(deck));
+        } catch (e) {}
+    }
+
+    // Timpa buildPacketColumnSets: 5-Kolom Mirror + Anti-Repeat Antar Sesi + 2 Variasi Paket
     window.buildPacketColumnSets = function (typeKey, packetId) {
         const accountSig = `${(userState && userState.name) || 'guest'}_${(deviceLock && deviceLock.deviceId) || 'dev'}`;
-        const uniqueSeed = (packetId * 9973) ^ hashStringToSeed(`${accountSig}_${typeKey}_${activePacketVariation}`);
+        const uniqueSeed = (packetId * 9973) ^ hashStringToSeed(`${accountSig}_${typeKey}_${activePacketVariation}_${Date.now()}`);
         const rng = mulberry32(uniqueSeed >>> 0);
 
         const shuffleWithRng = (arr) => {
@@ -50,79 +73,136 @@
             return copy;
         };
 
-        const sets = [];
-        const usedClusterIndexes = new Set();
-
-        const pickFiveSymbols = (colIndex) => {
-            let effectiveType = typeKey;
-            if (typeKey === 'demo') {
-                effectiveType = colIndex % 3 === 0 ? 'easy' : colIndex % 3 === 1 ? 'hard' : 'geo3';
-            }
-
+        const buildPoolForType = (effectiveType) => {
             const adminClusters = (customCatalogClusters && Array.isArray(customCatalogClusters[effectiveType]))
-                ? customCatalogClusters[effectiveType].filter(c => Array.isArray(c.images) && c.images.length === 5)
+                ? customCatalogClusters[effectiveType]
+                    .filter(c => Array.isArray(c.images) && c.images.length === 5)
+                    .map((c, idx) => ({
+                        key: `adm_${effectiveType}_${c.id || idx}`,
+                        isSvg: true,
+                        items: c.images.map((src, i) => `<img src="${src}" alt="Stimulus ${i + 1}" draggable="false" />`)
+                    }))
                 : [];
 
-            // VARIASI 1: Murni Unggahan Admin
+            // VARIASI 1: Murni Unggahan Admin (jika sudah ada rumpun yang diunggah)
             if (activePacketVariation === 'admin_only' && adminClusters.length > 0) {
-                const picked = adminClusters[(colIndex + packetId) % adminClusters.length];
-                const imgTags = picked.images.map((src, idx) =>
-                    `<img src="${src}" alt="Stimulus ${idx + 1}" draggable="false" />`
-                );
-                return { isSvg: true, items: shuffleWithRng(imgTags) };
+                return adminClusters;
             }
 
-            // VARIASI 2: Gabungan Rumpun 1 - 31 (Utuh per rumpun, tidak dicampur acak lintas rumpun)
+            // VARIASI 2: Gabungan Bank Soal Bawaan + Unggahan Admin
             if (effectiveType === 'easy') {
-                const pool = [...BANK_SOAL_KECERMATAN.mudah];
-                const row = pool[(uniqueSeed + colIndex * 3) % pool.length];
-                return { isSvg: false, items: shuffleWithRng(row) };
+                const base = (BANK_SOAL_KECERMATAN.mudah || []).map((row, idx) => ({
+                    key: `easy_${idx}`,
+                    isSvg: false,
+                    items: row.slice(0, 5)
+                }));
+                return [...base, ...adminClusters];
             }
 
             if (effectiveType === 'hard') {
-                const pool = [...BANK_SOAL_KECERMATAN.sulit];
+                const base = (BANK_SOAL_KECERMATAN.sulit || []).map((row, idx) => ({
+                    key: `hard_${idx}`,
+                    isSvg: false,
+                    items: row.slice(0, 5)
+                }));
                 if (sysSettings.customGlyphs && sysSettings.customGlyphs.length >= 5) {
-                    pool.push(sysSettings.customGlyphs.slice(0, 5));
+                    base.push({
+                        key: 'hard_custom_glyphs',
+                        isSvg: false,
+                        items: sysSettings.customGlyphs.slice(0, 5)
+                    });
                 }
-                const row = pool[(uniqueSeed + colIndex * 3) % pool.length];
-                return { isSvg: false, items: shuffleWithRng(row) };
+                return [...base, ...adminClusters];
             }
 
-            // Gabungkan seluruh rumpun polaDasar (1-31) + rumpun gambar admin jika ada
-            const combinedPool = [
-                ...(BANK_SOAL_KECERMATAN.polaDasar || []).map(r => ({ isSvg: true, items: r.simbol })),
-                ...adminClusters.map(c => ({
+            const geoBase = (BANK_SOAL_KECERMATAN.polaDasar || [])
+                .filter(r => r && Array.isArray(r.simbol) && r.simbol.length >= 5)
+                .map((r, idx) => ({
+                    key: `geo3_${r.id != null ? r.id : idx}_${idx}`,
                     isSvg: true,
-                    items: c.images.map((src, i) => `<img src="${src}" alt="Stimulus ${i + 1}" draggable="false" />`)
-                }))
-            ];
+                    items: r.simbol.slice(0, 5)
+                }));
 
-            let pickIdx = Math.floor(rng() * combinedPool.length);
-            let guard = 0;
-            while (usedClusterIndexes.has(pickIdx) && guard < combinedPool.length) {
-                pickIdx = (pickIdx + 1) % combinedPool.length;
-                guard++;
-            }
-            usedClusterIndexes.add(pickIdx);
-
-            const chosenCluster = combinedPool[pickIdx] || combinedPool[0];
-            return { isSvg: true, items: shuffleWithRng(chosenCluster.items) };
+            return [...geoBase, ...adminClusters];
         };
 
-        // KOLOM 1 - 5: 5 Rumpun Unik
-        for (let c = 0; c < 5; c++) {
-            sets.push(pickFiveSymbols(c));
+        const deck = loadV2Deck();
+
+        const drawAntiRepeat = (effectiveType, count) => {
+            const pool = buildPoolForType(effectiveType);
+            if (pool.length === 0) return [];
+
+            const bagKey = `${effectiveType}_${activePacketVariation}`;
+            const poolMap = new Map(pool.map(p => [p.key, p]));
+            const allKeys = pool.map(p => p.key);
+            const lastKeys = new Set(deck.lastUsed[bagKey] || []);
+
+            let bag = Array.isArray(deck.bags[bagKey])
+                ? deck.bags[bagKey].filter(k => poolMap.has(k))
+                : [];
+
+            // Masukkan rumpun baru yang belum ada di bag agar langsung ikut teracak
+            const bagSet = new Set(bag);
+            const newlyAdded = allKeys.filter(k => !bagSet.has(k) && !lastKeys.has(k));
+            if (newlyAdded.length > 0) {
+                bag = shuffleWithRng([...bag, ...newlyAdded]);
+            }
+
+            const drawn = [];
+            const drawnKeys = new Set();
+
+            while (drawn.length < count) {
+                if (bag.length === 0) {
+                    let fresh = allKeys.filter(k => !lastKeys.has(k) && !drawnKeys.has(k));
+                    if (fresh.length === 0) fresh = allKeys.filter(k => !drawnKeys.has(k));
+                    if (fresh.length === 0) fresh = [...allKeys];
+                    bag = shuffleWithRng(fresh);
+                }
+
+                let pickIdx = bag.findIndex(k => !lastKeys.has(k) && !drawnKeys.has(k));
+                if (pickIdx === -1) pickIdx = bag.findIndex(k => !drawnKeys.has(k));
+                if (pickIdx === -1) pickIdx = 0;
+
+                const chosenKey = bag.splice(pickIdx, 1)[0];
+                const itemObj = poolMap.get(chosenKey);
+                if (itemObj) {
+                    drawn.push({
+                        isSvg: itemObj.isSvg,
+                        items: shuffleWithRng(itemObj.items)
+                    });
+                    drawnKeys.add(itemObj.key);
+                } else {
+                    break;
+                }
+            }
+
+            deck.bags[bagKey] = bag;
+            deck.lastUsed[bagKey] = Array.from(drawnKeys);
+            return drawn;
+        };
+
+        // KOLOM 1 - 5: Ambil 5 rumpun unik dengan sistem Anti-Repeat antar sesi
+        let firstFive = [];
+        if (typeKey === 'demo') {
+            firstFive = shuffleWithRng([
+                ...drawAntiRepeat('easy', 2),
+                ...drawAntiRepeat('hard', 1),
+                ...drawAntiRepeat('geo3', 2)
+            ]).slice(0, 5);
+        } else {
+            const targetCat = (typeKey === 'easy' || typeKey === 'hard' || typeKey === 'geo3') ? typeKey : 'geo3';
+            firstFive = drawAntiRepeat(targetCat, 5);
         }
+
+        saveV2Deck(deck);
 
         // KOLOM 6 - 10: WAJIB MENGULANG RUMPUN KOLOM 1 - 5 (Hanya posisi A-E diacak)
-        for (let c = 0; c < 5; c++) {
-            sets.push({
-                isSvg: sets[c].isSvg,
-                items: shuffleWithRng(sets[c].items)
-            });
-        }
+        const secondFive = firstFive.map(base => ({
+            isSvg: base.isSvg,
+            items: shuffleWithRng(base.items)
+        }));
 
-        return sets;
+        return [...firstFive, ...secondFive];
     };
 
     // =========================================================================
