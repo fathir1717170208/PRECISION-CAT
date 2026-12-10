@@ -1310,21 +1310,6 @@
        ========================================================================= */
     function installUpgrades() {
         // 1. Hook buildPacketColumnSets -> Gunakan Engine Anti-Repeat >= 95% & Full Pool
-        if (typeof window.buildPacketColumnSets === 'function') {
-            const origBuildSets = window.buildPacketColumnSets;
-            window.buildPacketColumnSets = function (typeKey, packetId) {
-                try {
-                    const sets = QuestionEngine.buildVariedColumnSets(typeKey, packetId, { previewOnly: false });
-                    if (Array.isArray(sets) && sets.length === 10) {
-                        return sets;
-                    }
-                } catch (err) {
-                    console.warn('[Precision Upgrade] Fallback ke buildPacketColumnSets bawaan:', err);
-                }
-                return origBuildSets(typeKey, packetId);
-            };
-        }
-
         // 2. Hook startExamSession -> Tampilkan Halaman Tutorial & Pemanasan 20 Detik dulu
         if (typeof window.startExamSession === 'function') {
             const origStartExam = window.startExamSession;
