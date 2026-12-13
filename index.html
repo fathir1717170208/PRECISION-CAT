@@ -528,6 +528,53 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #B5A793;
         }
+        /* ===================================================================== */
+        /* PERBESAR SIMBOL & KOTAK SOAL UJIAN CAT (MUAT 1 LAYAR LAPTOP)          */
+        /* ===================================================================== */
+        /* 1. Perbesar 4 kotak soal utama & simbol di dalamnya (~2.5x lebih besar) */
+        #exam-stimulus-grid {
+            max-width: 44rem !important; /* Lebar grid 4 soal diperbesar */
+            gap: 1rem !important;
+        }
+
+        #exam-stimulus-grid > div {
+            font-size: clamp(3.5rem, 7vw, 5.5rem) !important;
+            line-height: 1 !important;
+        }
+
+        /* 2. Perbesar 5 kotak kunci acuan (A - E) agar seimbang */
+        #exam-reference-grid > div > div:first-child {
+            width: 4.75rem !important;
+            height: 4.75rem !important;
+            font-size: clamp(2rem, 3.8vw, 3rem) !important;
+            line-height: 1 !important;
+        }
+
+        /* 3. Rapikan jarak vertikal agar timer sampai tombol A-E muat tanpa scroll */
+        #view-exam {
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+        }
+
+        #exam-active-question-box {
+            gap: 1rem !important;
+        }
+
+        #exam-active-question-box > * + * {
+            margin-top: 1rem !important;
+        }
+
+        /* Penyesuaian khusus layar HP agar tidak kepenuhan */
+        @media (max-width: 640px) {
+            #exam-stimulus-grid > div {
+                font-size: 2.75rem !important;
+            }
+            #exam-reference-grid > div > div:first-child {
+                width: 3.25rem !important;
+                height: 3.25rem !important;
+                font-size: 1.75rem !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F9F7F3] bg-precision-grid text-[#1F1A17] selection:bg-[#B45309] selection:text-white">
